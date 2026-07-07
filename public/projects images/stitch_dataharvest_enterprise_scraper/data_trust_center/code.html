@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Data Trust Center - DataHarvest</title>
+<!-- Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Space+Grotesk:wght@400;500;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet"/>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-container-lowest": "#0e0e0e",
+                        "secondary": "#c9c6c5",
+                        "surface-tint": "#00e479",
+                        "on-secondary-fixed-variant": "#474646",
+                        "secondary-fixed-dim": "#c9c6c5",
+                        "surface-variant": "#353534",
+                        "primary": "#f1ffef",
+                        "primary-fixed-dim": "#00e479",
+                        "inverse-primary": "#006d37",
+                        "on-secondary-fixed": "#1c1b1b",
+                        "tertiary-fixed": "#ffe08d",
+                        "tertiary-fixed-dim": "#e5c364",
+                        "on-error-container": "#ffdad6",
+                        "error-container": "#93000a",
+                        "surface": "#131313",
+                        "on-tertiary-fixed-variant": "#584400",
+                        "primary-fixed": "#60ff99",
+                        "surface-dim": "#131313",
+                        "on-background": "#e5e2e1",
+                        "secondary-fixed": "#e5e2e1",
+                        "on-tertiary-container": "#795f01",
+                        "on-secondary": "#313030",
+                        "background": "#131313",
+                        "secondary-container": "#4a4949",
+                        "outline-variant": "#3b4b3d",
+                        "surface-bright": "#3a3939",
+                        "on-error": "#690005",
+                        "surface-container-high": "#2a2a2a",
+                        "on-tertiary-fixed": "#241a00",
+                        "on-primary-fixed-variant": "#005228",
+                        "surface-container": "#201f1f",
+                        "on-primary-container": "#007139",
+                        "tertiary-container": "#ffdb79",
+                        "error": "#ffb4ab",
+                        "primary-container": "#00ff88",
+                        "tertiary": "#fffaf7",
+                        "on-surface-variant": "#b9cbb9",
+                        "on-tertiary": "#3d2f00",
+                        "on-secondary-container": "#bab8b7",
+                        "outline": "#849585",
+                        "on-surface": "#e5e2e1",
+                        "inverse-on-surface": "#313030",
+                        "on-primary": "#003919",
+                        "surface-container-highest": "#353534",
+                        "inverse-surface": "#e5e2e1",
+                        "surface-container-low": "#1c1b1b",
+                        "on-primary-fixed": "#00210c"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "fontFamily": {
+                        "headline": ["Space Grotesk", "sans-serif"],
+                        "body": ["Inter", "sans-serif"],
+                        "label": ["Inter", "sans-serif"],
+                        "data": ["JetBrains Mono", "monospace"]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-family: 'Material Symbols Outlined';
+            font-weight: normal;
+            font-style: normal;
+            font-size: 24px;
+            line-height: 1;
+            letter-spacing: normal;
+            text-transform: none;
+            display: inline-block;
+            white-space: nowrap;
+            word-wrap: normal;
+            direction: ltr;
+            -webkit-font-feature-settings: 'liga';
+            -webkit-font-smoothing: antialiased;
+        }
+        
+        /* Kinetic Terminal specific utilities */
+        .glass-overlay {
+            background-color: rgba(53, 53, 52, 0.6); /* surface-variant at 60% */
+            backdrop-filter: blur(24px);
+        }
+        
+        .glow-critical {
+            box-shadow: 0 0 4px rgba(0, 228, 121, 0.1);
+        }
+        
+        /* Hide scrollbar for cleaner look */
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: #353534; border-radius: 4px; }
+    </style>
+</head>
+<body class="bg-surface text-on-surface font-body min-h-screen selection:bg-primary-container selection:text-on-primary antialiased flex flex-col">
+<!-- TopAppBar Shared Component -->
+<header class="bg-[#0d0d0d] dark:bg-zinc-950 font-['Space_Grotesk'] tracking-tight text-sm uppercase font-medium docked full-width top-0 h-16 bg-zinc-900/40 border-b border-zinc-800/20 flat no-shadows tonal-stacking flex justify-between items-center px-8 w-full max-w-full z-50 fixed">
+<div class="flex items-center gap-8">
+<div class="text-xl font-bold tracking-tighter text-[#00ff88] font-['Space_Grotesk']">
+                DataHarvest
+            </div>
+<nav class="hidden md:flex gap-6">
+<!-- Overview -->
+<a class="text-zinc-400 hover:text-zinc-100 transition-colors hover:bg-emerald-400/10 hover:text-[#00ff88] transition-all Active: opacity-80 scale-95 transition-transform flex items-center h-16 px-1" href="#">
+                    Overview
+                </a>
+<!-- Spiders -->
+<a class="text-zinc-400 hover:text-zinc-100 transition-colors hover:bg-emerald-400/10 hover:text-[#00ff88] transition-all Active: opacity-80 scale-95 transition-transform flex items-center h-16 px-1" href="#">
+                    Spiders
+                </a>
+<!-- Jobs -->
+<a class="text-zinc-400 hover:text-zinc-100 transition-colors hover:bg-emerald-400/10 hover:text-[#00ff88] transition-all Active: opacity-80 scale-95 transition-transform flex items-center h-16 px-1" href="#">
+                    Jobs
+                </a>
+<!-- Data Quality (ACTIVE) -->
+<a class="text-[#00ff88] border-b-2 border-[#00ff88] pb-1 hover:bg-emerald-400/10 hover:text-[#00ff88] transition-all Active: opacity-80 scale-95 transition-transform flex items-center h-16 px-1" href="#">
+                    Data Quality
+                </a>
+<!-- Alerts -->
+<a class="text-zinc-400 hover:text-zinc-100 transition-colors hover:bg-emerald-400/10 hover:text-[#00ff88] transition-all Active: opacity-80 scale-95 transition-transform flex items-center h-16 px-1" href="#">
+                    Alerts
+                </a>
+<!-- Config Center -->
+<a class="text-zinc-400 hover:text-zinc-100 transition-colors hover:bg-emerald-400/10 hover:text-[#00ff88] transition-all Active: opacity-80 scale-95 transition-transform flex items-center h-16 px-1" href="#">
+                    Config Center
+                </a>
+</nav>
+</div>
+<div class="flex items-center gap-6">
+<span class="text-xs tracking-widest text-[#00ff88] dark:text-emerald-400 opacity-80 flex items-center gap-2">
+<span class="w-1.5 h-1.5 rounded-full bg-[#00ff88] animate-pulse"></span>
+                PIPELINE ACTIVE
+            </span>
+<div class="flex items-center gap-4 text-zinc-400">
+<button class="hover:text-zinc-100 transition-colors hover:bg-emerald-400/10 hover:text-[#00ff88] p-1 rounded-full"><span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">terminal</span></button>
+<button class="hover:text-zinc-100 transition-colors hover:bg-emerald-400/10 hover:text-[#00ff88] p-1 rounded-full"><span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">settings</span></button>
+<button class="hover:text-zinc-100 transition-colors hover:bg-emerald-400/10 hover:text-[#00ff88] p-1 rounded-full"><span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">account_circle</span></button>
+</div>
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="flex-1 mt-16 p-8 lg:p-12 overflow-y-auto max-w-screen-2xl mx-auto w-full">
+<!-- Page Header -->
+<header class="mb-12">
+<div class="font-data text-xs tracking-widest text-on-surface-variant mb-4 uppercase">
+                // DATA QUALITY
+            </div>
+<h1 class="font-headline text-5xl font-bold tracking-tight text-on-surface mb-3">
+                Data Trust Center
+            </h1>
+<p class="font-body text-base text-on-surface-variant max-w-2xl">
+                10,284 products under continuous validation. Zero silent failures by design.
+            </p>
+</header>
+<!-- Top Status Cards -->
+<section class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-12">
+<!-- Card 1 -->
+<div class="bg-surface-container-low rounded p-6 flex flex-col justify-between hover:bg-surface-container transition-colors duration-300">
+<div class="flex justify-between items-start mb-6">
+<div>
+<h2 class="font-headline text-lg font-medium text-on-surface mb-1">Schema Validation</h2>
+<div class="font-data text-sm text-on-surface-variant">2,847 records</div>
+</div>
+<span class="material-symbols-outlined text-[32px] text-primary-container" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+</div>
+<div>
+<div class="font-data text-2xl text-on-surface mb-1 glow-critical inline-block">99.7% pass rate</div>
+<div class="font-label text-xs text-primary-container">0 violations detected</div>
+</div>
+</div>
+<!-- Card 2 -->
+<div class="bg-surface-container-low rounded p-6 flex flex-col justify-between hover:bg-surface-container transition-colors duration-300">
+<div class="flex justify-between items-start mb-6">
+<div>
+<h2 class="font-headline text-lg font-medium text-on-surface mb-1">Duplicate Detection</h2>
+<div class="font-data text-sm text-on-surface-variant">YAML active</div>
+</div>
+<span class="material-symbols-outlined text-[32px] text-primary-container" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+</div>
+<div>
+<div class="font-data text-2xl text-on-surface mb-1">0 duplicates</div>
+<div class="font-label text-xs text-primary-container">Continuous scanning enabled</div>
+</div>
+</div>
+<!-- Card 3 -->
+<div class="bg-surface-container-low rounded p-6 flex flex-col justify-between hover:bg-surface-container transition-colors duration-300">
+<div class="flex justify-between items-start mb-6">
+<div>
+<h2 class="font-headline text-lg font-medium text-on-surface mb-1">Fail-Loud System</h2>
+<div class="font-data text-sm text-on-surface-variant">30-day window</div>
+</div>
+<span class="material-symbols-outlined text-[32px] text-primary-container" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+</div>
+<div>
+<div class="font-data text-2xl text-on-surface mb-1">0 silent failures</div>
+<div class="font-label text-xs text-primary-container">Alerts firing within 30s SLA</div>
+</div>
+</div>
+</section>
+<!-- Main Table: Live Product Data Sample -->
+<section class="mb-12">
+<div class="flex justify-between items-end mb-4">
+<h3 class="font-headline text-xl font-medium text-on-surface">Live Product Data Sample</h3>
+<span class="font-data text-xs text-on-surface-variant flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-primary-container inline-block"></span> STREAMING
+                </span>
+</div>
+<div class="bg-surface-container rounded overflow-hidden">
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-surface-container-highest border-b border-outline-variant/20">
+<th class="py-3 px-4 font-label text-xs uppercase tracking-wider text-on-surface-variant font-medium">Product</th>
+<th class="py-3 px-4 font-label text-xs uppercase tracking-wider text-on-surface-variant font-medium">Category</th>
+<th class="py-3 px-4 font-label text-xs uppercase tracking-wider text-on-surface-variant font-medium text-right">Price</th>
+<th class="py-3 px-4 font-label text-xs uppercase tracking-wider text-on-surface-variant font-medium text-right">Stock</th>
+<th class="py-3 px-4 font-label text-xs uppercase tracking-wider text-on-surface-variant font-medium">Source</th>
+<th class="py-3 px-4 font-label text-xs uppercase tracking-wider text-on-surface-variant font-medium">Method</th>
+<th class="py-3 px-4 font-label text-xs uppercase tracking-wider text-on-surface-variant font-medium text-center">Valid</th>
+</tr>
+</thead>
+<tbody class="font-data text-sm text-on-surface">
+<tr class="bg-surface-container-low hover:bg-surface-container transition-colors group">
+<td class="py-3 px-4 truncate max-w-[200px]">Samsung 65" QLED 4K</td>
+<td class="py-3 px-4 text-on-surface-variant">Electronics</td>
+<td class="py-3 px-4 text-right">$1,297.99</td>
+<td class="py-3 px-4 text-right">42</td>
+<td class="py-3 px-4">amazon_us</td>
+<td class="py-3 px-4 text-on-surface-variant">bs4_parser</td>
+<td class="py-3 px-4 text-center"><span class="material-symbols-outlined text-primary-container text-[20px]" style="font-variation-settings: 'FILL' 1;">check</span></td>
+</tr>
+<tr class="bg-surface hover:bg-surface-container transition-colors group">
+<td class="py-3 px-4 truncate max-w-[200px]">Apple iPhone 15 Pro</td>
+<td class="py-3 px-4 text-on-surface-variant">Mobile Devices</td>
+<td class="py-3 px-4 text-right">$999.00</td>
+<td class="py-3 px-4 text-right">18</td>
+<td class="py-3 px-4">bestbuy_api</td>
+<td class="py-3 px-4 text-on-surface-variant">rest_json</td>
+<td class="py-3 px-4 text-center"><span class="material-symbols-outlined text-primary-container text-[20px]" style="font-variation-settings: 'FILL' 1;">check</span></td>
+</tr>
+<tr class="bg-surface-container-low hover:bg-surface-container transition-colors group">
+<td class="py-3 px-4 truncate max-w-[200px]">Nike Air Force 1 '07</td>
+<td class="py-3 px-4 text-on-surface-variant">Footwear</td>
+<td class="py-3 px-4 text-right">$115.00</td>
+<td class="py-3 px-4 text-right">124</td>
+<td class="py-3 px-4">nike_direct</td>
+<td class="py-3 px-4 text-on-surface-variant">graphql_edge</td>
+<td class="py-3 px-4 text-center"><span class="material-symbols-outlined text-primary-container text-[20px]" style="font-variation-settings: 'FILL' 1;">check</span></td>
+</tr>
+<tr class="bg-surface hover:bg-surface-container transition-colors group">
+<td class="py-3 px-4 truncate max-w-[200px]">Sony WH-1000XM5</td>
+<td class="py-3 px-4 text-on-surface-variant">Audio</td>
+<td class="py-3 px-4 text-right">$398.00</td>
+<td class="py-3 px-4 text-right">0</td>
+<td class="py-3 px-4">target_web</td>
+<td class="py-3 px-4 text-on-surface-variant">playwright_js</td>
+<td class="py-3 px-4 text-center"><span class="material-symbols-outlined text-primary-container text-[20px]" style="font-variation-settings: 'FILL' 1;">check</span></td>
+</tr>
+<tr class="bg-surface-container-low hover:bg-surface-container transition-colors group">
+<td class="py-3 px-4 truncate max-w-[200px]">Dyson V15 Detect</td>
+<td class="py-3 px-4 text-on-surface-variant">Home Appliances</td>
+<td class="py-3 px-4 text-right">$749.99</td>
+<td class="py-3 px-4 text-right">8</td>
+<td class="py-3 px-4">walmart_feed</td>
+<td class="py-3 px-4 text-on-surface-variant">xml_stream</td>
+<td class="py-3 px-4 text-center"><span class="material-symbols-outlined text-primary-container text-[20px]" style="font-variation-settings: 'FILL' 1;">check</span></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</section>
+<!-- Bottom Table: Cross-Platform Price Comparison -->
+<section>
+<div class="flex items-end gap-4 mb-4">
+<h3 class="font-headline text-xl font-medium text-on-surface">Cross-Platform Price Comparison</h3>
+<span class="font-body text-sm text-on-surface-variant bg-surface-container-high px-2 py-0.5 rounded-sm">Target: Samsung 65" QLED 4K</span>
+</div>
+<div class="bg-surface-container rounded overflow-hidden">
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-surface-container-highest border-b border-outline-variant/20">
+<th class="py-3 px-4 font-label text-xs uppercase tracking-wider text-on-surface-variant font-medium">Source</th>
+<th class="py-3 px-4 font-label text-xs uppercase tracking-wider text-on-surface-variant font-medium text-right">Price</th>
+<th class="py-3 px-4 font-label text-xs uppercase tracking-wider text-on-surface-variant font-medium text-right">Stock</th>
+<th class="py-3 px-4 font-label text-xs uppercase tracking-wider text-on-surface-variant font-medium">Updated</th>
+<th class="py-3 px-4 font-label text-xs uppercase tracking-wider text-on-surface-variant font-medium text-right">vs Min Price</th>
+</tr>
+</thead>
+<tbody class="font-data text-sm text-on-surface">
+<tr class="bg-surface-container-low hover:bg-surface-container transition-colors group">
+<td class="py-3 px-4">bestbuy_api</td>
+<td class="py-3 px-4 text-right">$1,399.99</td>
+<td class="py-3 px-4 text-right">15</td>
+<td class="py-3 px-4 text-on-surface-variant">2 mins ago</td>
+<td class="py-3 px-4 text-right text-error">+$102.00</td>
+</tr>
+<tr class="bg-primary-container/10 border-l-2 border-primary-container hover:bg-primary-container/20 transition-colors group">
+<td class="py-3 px-4 font-medium text-primary-fixed">amazon_us</td>
+<td class="py-3 px-4 text-right font-medium text-primary-fixed">$1,297.99</td>
+<td class="py-3 px-4 text-right">42</td>
+<td class="py-3 px-4 text-primary-fixed/70">Just now</td>
+<td class="py-3 px-4 text-right font-medium text-primary-fixed">BEST</td>
+</tr>
+<tr class="bg-surface-container-low hover:bg-surface-container transition-colors group">
+<td class="py-3 px-4">walmart_feed</td>
+<td class="py-3 px-4 text-right">$1,349.00</td>
+<td class="py-3 px-4 text-right">3</td>
+<td class="py-3 px-4 text-on-surface-variant">15 mins ago</td>
+<td class="py-3 px-4 text-right text-error">+$51.01</td>
+</tr>
+<tr class="bg-surface hover:bg-surface-container transition-colors group">
+<td class="py-3 px-4">target_web</td>
+<td class="py-3 px-4 text-right">$1,399.99</td>
+<td class="py-3 px-4 text-right text-on-surface-variant">Out of Stock</td>
+<td class="py-3 px-4 text-on-surface-variant">1 hour ago</td>
+<td class="py-3 px-4 text-right text-error">+$102.00</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</section>
+</main>
+</body></html>

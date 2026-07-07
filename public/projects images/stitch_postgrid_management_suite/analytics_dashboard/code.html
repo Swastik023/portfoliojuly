@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Analytics Dashboard - PostGrid</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700;900&amp;family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+  tailwind.config = {
+    darkMode: "class",
+    theme: {
+      extend: {
+        "colors": {
+                "on-secondary": "#003352",
+                "tertiary-container": "#ffd4d6",
+                "on-primary": "#003919",
+                "secondary-fixed-dim": "#93ccff",
+                "secondary-fixed": "#cde5ff",
+                "surface": "#131313",
+                "inverse-surface": "#e5e2e1",
+                "surface-container-lowest": "#0e0e0e",
+                "on-surface-variant": "#b9cbb9",
+                "on-error": "#690005",
+                "on-tertiary-fixed": "#40000f",
+                "background": "#131313",
+                "surface-bright": "#3a3939",
+                "primary-container": "#00ff88",
+                "on-secondary-fixed-variant": "#004b74",
+                "on-primary-fixed": "#00210c",
+                "on-secondary-fixed": "#001d32",
+                "primary": "#f1ffef",
+                "secondary-container": "#0378b6",
+                "inverse-primary": "#006d37",
+                "surface-container": "#201f1f",
+                "on-tertiary": "#67001e",
+                "on-background": "#e5e2e1",
+                "surface-container-highest": "#353534",
+                "outline-variant": "#3b4b3d",
+                "on-tertiary-fixed-variant": "#91002d",
+                "error": "#ffb4ab",
+                "on-secondary-container": "#f5f8ff",
+                "on-surface": "#e5e2e1",
+                "secondary": "#93ccff",
+                "primary-fixed": "#60ff99",
+                "on-primary-container": "#007139",
+                "surface-container-high": "#2a2a2a",
+                "inverse-on-surface": "#313030",
+                "tertiary-fixed-dim": "#ffb2b9",
+                "surface-dim": "#131313",
+                "outline": "#849585",
+                "surface-variant": "#353534",
+                "surface-tint": "#00e479",
+                "on-tertiary-container": "#bc2045",
+                "surface-container-low": "#1c1b1b",
+                "error-container": "#93000a",
+                "on-error-container": "#ffdad6",
+                "primary-fixed-dim": "#00e479",
+                "on-primary-fixed-variant": "#005228",
+                "tertiary-fixed": "#ffdadb",
+                "tertiary": "#fffaf9"
+        },
+        "borderRadius": {
+                "DEFAULT": "0.125rem",
+                "lg": "0.25rem",
+                "xl": "0.5rem",
+                "full": "0.75rem"
+        },
+        "spacing": {},
+        "fontFamily": {
+                "headline": [
+                        "Space Grotesk"
+                ],
+                "body": [
+                        "Inter"
+                ],
+                "label": [
+                        "Inter"
+                ]
+        }
+},
+    },
+  }
+</script>
+<style>
+    body {
+        background-color: theme('colors.background');
+        color: theme('colors.on-background');
+        font-family: theme('fontFamily.body');
+    }
+    .font-headline { font-family: 'Space Grotesk', sans-serif; }
+    .font-mono { font-family: 'JetBrains Mono', monospace; }
+</style>
+</head>
+<body class="min-h-screen flex flex-col antialiased">
+<!-- TopNavBar -->
+<nav class="flex justify-between items-center w-full px-8 h-20 bg-[#1c1b1b] bg-[#131313] py-4 shadow-none border-none docked full-width top-0 z-50">
+<div class="text-2xl font-black tracking-tighter text-[#00ff88] italic font-['Space_Grotesk']">PostGrid</div>
+<div class="hidden md:flex gap-8 items-center">
+<a class="text-zinc-500 hover:text-zinc-100 transition-colors duration-200 hover:bg-[#353534] rounded-md transition-all scale-95 duration-100 active:opacity-80 px-3 py-2 font-['Space_Grotesk'] tracking-tight text-sm uppercase" href="#">Calendar</a>
+<a class="text-zinc-500 hover:text-zinc-100 transition-colors duration-200 hover:bg-[#353534] rounded-md transition-all scale-95 duration-100 active:opacity-80 px-3 py-2 font-['Space_Grotesk'] tracking-tight text-sm uppercase" href="#">Queue</a>
+<a class="text-[#00ff88] font-bold border-b-2 border-[#00ff88] pb-1 hover:bg-[#353534] rounded-md transition-all scale-95 duration-100 active:opacity-80 px-3 py-2 font-['Space_Grotesk'] tracking-tight text-sm uppercase" href="#">Analytics</a>
+<a class="text-zinc-500 hover:text-zinc-100 transition-colors duration-200 hover:bg-[#353534] rounded-md transition-all scale-95 duration-100 active:opacity-80 px-3 py-2 font-['Space_Grotesk'] tracking-tight text-sm uppercase" href="#">Platforms</a>
+<a class="text-zinc-500 hover:text-zinc-100 transition-colors duration-200 hover:bg-[#353534] rounded-md transition-all scale-95 duration-100 active:opacity-80 px-3 py-2 font-['Space_Grotesk'] tracking-tight text-sm uppercase" href="#">Automation</a>
+<a class="text-zinc-500 hover:text-zinc-100 transition-colors duration-200 hover:bg-[#353534] rounded-md transition-all scale-95 duration-100 active:opacity-80 px-3 py-2 font-['Space_Grotesk'] tracking-tight text-sm uppercase" href="#">Settings</a>
+</div>
+<div class="flex items-center gap-4 text-[#00ff88]">
+<button class="hover:bg-[#353534] rounded-full p-2 transition-all scale-95 duration-100 active:opacity-80">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<button class="hover:bg-[#353534] rounded-full p-2 transition-all scale-95 duration-100 active:opacity-80">
+<span class="material-symbols-outlined">account_circle</span>
+</button>
+</div>
+</nav>
+<div class="flex flex-1">
+<!-- SideNavBar -->
+<aside class="fixed left-0 top-20 h-[calc(100vh-5rem)] w-24 z-40 flex flex-col py-6 items-center bg-[#131313] dark:bg-[#131313] docked left-0 h-screen w-20 flex flex-col items-center bg-[#1c1b1b] flat no shadows hidden md:flex border-r-0">
+<button class="text-zinc-600 w-full flex flex-col items-center py-4 opacity-60 hover:opacity-100 hover:bg-[#353534]/50 transition-all duration-300 hover:shadow-[0_0_15px_rgba(0,255,136,0.2)] mb-2">
+<span class="material-symbols-outlined mb-1 text-[#00ff88]">terminal</span>
+<span class="font-['JetBrains_Mono'] text-xs text-[#00ff88]">X</span>
+</button>
+<button class="text-zinc-600 w-full flex flex-col items-center py-4 opacity-60 hover:opacity-100 hover:bg-[#353534]/50 transition-all duration-300 hover:shadow-[0_0_15px_rgba(0,255,136,0.2)] mb-2">
+<span class="material-symbols-outlined mb-1 text-[#00ff88]">share</span>
+<span class="font-['JetBrains_Mono'] text-xs text-[#00ff88]">LinkedIn</span>
+</button>
+<button class="text-zinc-600 w-full flex flex-col items-center py-4 opacity-60 hover:opacity-100 hover:bg-[#353534]/50 transition-all duration-300 hover:shadow-[0_0_15px_rgba(0,255,136,0.2)] mb-2">
+<span class="material-symbols-outlined mb-1 text-[#00ff88]">photo_camera</span>
+<span class="font-['JetBrains_Mono'] text-xs text-[#00ff88]">Instagram</span>
+</button>
+<button class="text-zinc-600 w-full flex flex-col items-center py-4 opacity-60 hover:opacity-100 hover:bg-[#353534]/50 transition-all duration-300 hover:shadow-[0_0_15px_rgba(0,255,136,0.2)] mb-2">
+<span class="material-symbols-outlined mb-1 text-[#00ff88]">public</span>
+<span class="font-['JetBrains_Mono'] text-xs text-[#00ff88]">Facebook</span>
+</button>
+<button class="text-zinc-600 w-full flex flex-col items-center py-4 opacity-60 hover:opacity-100 hover:bg-[#353534]/50 transition-all duration-300 hover:shadow-[0_0_15px_rgba(0,255,136,0.2)] mb-2">
+<span class="material-symbols-outlined mb-1 text-[#00ff88]">play_circle</span>
+<span class="font-['JetBrains_Mono'] text-xs text-[#00ff88]">YouTube</span>
+</button>
+<div class="mt-auto flex flex-col items-center w-full px-2">
+<div class="text-[10px] font-mono text-zinc-500 mb-1">PLATFORM_STATUS</div>
+<div class="text-[9px] font-mono text-[#00ff88] mb-4">Active_Nodes: 5/5</div>
+<button class="bg-gradient-to-br from-primary to-primary-container text-on-primary font-bold text-xs py-2 px-2 rounded w-full text-center truncate hover:shadow-[0_0_15px_rgba(0,255,136,0.5)] transition-all">Add Account</button>
+</div>
+</aside>
+<!-- Main Content -->
+<main class="flex-1 md:ml-24 p-8 pt-6">
+<!-- Header -->
+<header class="mb-12 flex justify-between items-end border-b-0 border-surface-container-lowest">
+<div>
+<p class="font-mono text-primary-container text-sm mb-2 opacity-80">// ANALYTICS</p>
+<h1 class="font-headline text-[36px] font-bold text-primary leading-tight">Cross-Platform Performance</h1>
+<p class="text-on-surface-variant font-body text-sm mt-1">Unified view — no per-platform login required.</p>
+</div>
+<div class="bg-surface-container-low px-4 py-2 rounded-md font-mono text-sm text-secondary">
+                Period: April 14-21 2026
+            </div>
+</header>
+<!-- Bento Grid Layout -->
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+<!-- Left Column: Metrics & Chart (Spans 2 cols) -->
+<div class="lg:col-span-2 flex flex-col gap-6">
+<!-- Top Performance Cards -->
+<div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+<div class="bg-surface-container-low p-6 rounded-lg transition-colors hover:bg-surface-container-high group flex flex-col justify-between">
+<p class="text-on-surface-variant text-xs font-mono mb-2 uppercase">Best Post Reach</p>
+<p class="font-headline text-3xl font-bold text-primary mb-1">2,841</p>
+<p class="text-xs text-secondary-fixed-dim">LinkedIn</p>
+</div>
+<div class="bg-surface-container-low p-6 rounded-lg transition-colors hover:bg-surface-container-high group flex flex-col justify-between">
+<p class="text-on-surface-variant text-xs font-mono mb-2 uppercase">Best Engagement</p>
+<p class="font-headline text-3xl font-bold text-primary-container mb-1">7.8%</p>
+<p class="text-xs text-secondary-fixed-dim truncate" title="System design post">System design post</p>
+</div>
+<div class="bg-surface-container-low p-6 rounded-lg transition-colors hover:bg-surface-container-high group flex flex-col justify-between">
+<p class="text-on-surface-variant text-xs font-mono mb-2 uppercase">Total Reach</p>
+<p class="font-headline text-3xl font-bold text-primary mb-1">12.4K</p>
+<p class="text-xs text-secondary-fixed-dim">This week</p>
+</div>
+<div class="bg-surface-container-low p-6 rounded-lg transition-colors hover:bg-surface-container-high group flex flex-col justify-between">
+<p class="text-on-surface-variant text-xs font-mono mb-2 uppercase">Posts Published</p>
+<p class="font-headline text-3xl font-bold text-primary mb-1">8</p>
+<p class="text-xs text-primary-container flex items-center gap-1"><span class="material-symbols-outlined text-sm">check_circle</span> zero failures</p>
+</div>
+</div>
+<!-- Main Chart -->
+<div class="bg-surface-container-low p-6 rounded-lg">
+<h2 class="font-headline text-xl mb-6 text-primary border-b-0">Engagement Rate by Platform</h2>
+<div class="relative pt-4 pb-8 pl-16 pr-4">
+<!-- Industry Average Line -->
+<div class="absolute left-16 top-0 bottom-8 border-l border-dashed border-outline opacity-50 z-0" style="left: calc(4rem + 30%);"></div>
+<div class="absolute top-2 text-[10px] font-mono text-outline z-10" style="left: calc(4rem + 30%); transform: translateX(-50%);">IND. AVG (2.1%)</div>
+<!-- Bars -->
+<div class="flex flex-col gap-5 relative z-10 mt-6">
+<!-- LinkedIn -->
+<div class="flex items-center group">
+<div class="w-16 text-right pr-4 text-xs font-mono text-secondary">LI</div>
+<div class="flex-1 relative">
+<div class="h-6 bg-surface-container-highest rounded-r overflow-hidden relative">
+<div class="h-full bg-primary-container w-[80%] absolute left-0 top-0 shadow-[0_0_10px_rgba(0,255,136,0.3)]"></div>
+</div>
+<span class="absolute right-0 top-1/2 -translate-y-1/2 -mr-8 text-xs font-bold text-primary-container">5.1%</span>
+</div>
+</div>
+<!-- Instagram -->
+<div class="flex items-center group">
+<div class="w-16 text-right pr-4 text-xs font-mono text-on-surface-variant">IG</div>
+<div class="flex-1 relative">
+<div class="h-6 bg-surface-container-highest rounded-r overflow-hidden relative">
+<div class="h-full bg-surface-variant w-[75%] absolute left-0 top-0"></div>
+</div>
+<span class="absolute right-0 top-1/2 -translate-y-1/2 -mr-8 text-xs text-on-surface-variant">4.8%</span>
+</div>
+</div>
+<!-- Twitter -->
+<div class="flex items-center group">
+<div class="w-16 text-right pr-4 text-xs font-mono text-on-surface-variant">TW</div>
+<div class="flex-1 relative">
+<div class="h-6 bg-surface-container-highest rounded-r overflow-hidden relative">
+<div class="h-full bg-surface-variant w-[60%] absolute left-0 top-0"></div>
+</div>
+<span class="absolute right-0 top-1/2 -translate-y-1/2 -mr-8 text-xs text-on-surface-variant">3.8%</span>
+</div>
+</div>
+<!-- Facebook -->
+<div class="flex items-center group">
+<div class="w-16 text-right pr-4 text-xs font-mono text-on-surface-variant">FB</div>
+<div class="flex-1 relative">
+<div class="h-6 bg-surface-container-highest rounded-r overflow-hidden relative">
+<div class="h-full bg-surface-variant w-[45%] absolute left-0 top-0"></div>
+</div>
+<span class="absolute right-0 top-1/2 -translate-y-1/2 -mr-8 text-xs text-on-surface-variant">2.9%</span>
+</div>
+</div>
+</div>
+</div>
+<div class="mt-4 text-right">
+<span class="text-xs font-mono text-primary-container bg-primary-container/10 px-2 py-1 rounded">All platforms above average</span>
+</div>
+</div>
+<!-- Top Posts Table -->
+<div class="bg-surface-container-lowest p-6 rounded-lg">
+<h2 class="font-headline text-lg mb-4 text-primary">Top Posts</h2>
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="text-xs font-mono text-on-surface-variant border-b border-surface-container-highest">
+<th class="pb-3 pl-2">Post</th>
+<th class="pb-3">Platform</th>
+<th class="pb-3">Time</th>
+<th class="pb-3 text-right">Reach</th>
+<th class="pb-3 text-right">Likes</th>
+<th class="pb-3 text-right">Comments</th>
+<th class="pb-3 text-right pr-2">Rate</th>
+</tr>
+</thead>
+<tbody class="text-sm">
+<tr class="border-b border-surface-container-highest hover:bg-surface-container-low transition-colors bg-surface-container-low/50">
+<td class="py-4 pl-2 font-medium text-primary truncate max-w-[200px]">How I eliminated deploy failures</td>
+<td class="py-4 text-secondary">LinkedIn</td>
+<td class="py-4 text-on-surface-variant font-mono text-xs">Mon 10am</td>
+<td class="py-4 text-right font-mono">2,841</td>
+<td class="py-4 text-right font-mono">187</td>
+<td class="py-4 text-right font-mono">34</td>
+<td class="py-4 text-right pr-2 font-bold text-primary-container">7.8%</td>
+</tr>
+<tr class="border-b border-surface-container-highest hover:bg-surface-container-low transition-colors">
+<td class="py-4 pl-2 text-primary truncate max-w-[200px]">Kubernetes blue-green explained</td>
+<td class="py-4 text-on-surface-variant">Twitter</td>
+<td class="py-4 text-on-surface-variant font-mono text-xs">Tue 2pm</td>
+<td class="py-4 text-right font-mono">1,402</td>
+<td class="py-4 text-right font-mono">82</td>
+<td class="py-4 text-right font-mono">12</td>
+<td class="py-4 text-right pr-2 text-on-surface-variant font-mono">3.9%</td>
+</tr>
+<tr class="hover:bg-surface-container-low transition-colors">
+<td class="py-4 pl-2 text-primary truncate max-w-[200px]">AI CommodityChain</td>
+<td class="py-4 text-on-surface-variant">Instagram</td>
+<td class="py-4 text-on-surface-variant font-mono text-xs">Wed 9am</td>
+<td class="py-4 text-right font-mono">1,890</td>
+<td class="py-4 text-right font-mono">145</td>
+<td class="py-4 text-right font-mono">22</td>
+<td class="py-4 text-right pr-2 text-on-surface-variant font-mono">4.8%</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+<!-- Right Column: Deep Dive & Insights -->
+<div class="flex flex-col gap-6">
+<!-- Deep Dive Panel -->
+<div class="bg-surface-container-high p-6 rounded-lg shadow-[0_32px_64px_rgba(229,226,225,0.04)] relative overflow-hidden backdrop-blur-xl bg-opacity-70">
+<div class="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-primary-container to-primary"></div>
+<h3 class="font-mono text-xs text-secondary-fixed-dim mb-4 uppercase tracking-widest">Top Post Deep Dive</h3>
+<div class="mb-6">
+<p class="font-headline text-lg text-primary leading-tight mb-2">"How I eliminated deploy failures"</p>
+<div class="flex gap-2 items-center text-xs font-mono text-on-surface-variant">
+<span class="bg-secondary/20 text-secondary px-2 py-0.5 rounded">LinkedIn</span>
+<span>Mon 10:00 AM</span>
+</div>
+</div>
+<!-- Mini Reach Chart -->
+<div class="mb-8">
+<p class="text-xs text-on-surface-variant mb-2">Reach over 24h</p>
+<div class="h-24 w-full bg-surface-container-lowest rounded relative overflow-hidden flex items-end px-1 pt-4 pb-1 gap-1">
+<!-- Abstract bar chart -->
+<div class="w-full bg-primary-container/20 h-[10%] rounded-t"></div>
+<div class="w-full bg-primary-container/30 h-[20%] rounded-t"></div>
+<div class="w-full bg-primary-container/40 h-[35%] rounded-t"></div>
+<div class="w-full bg-primary-container/50 h-[50%] rounded-t"></div>
+<div class="w-full bg-primary-container/60 h-[70%] rounded-t"></div>
+<div class="w-full bg-primary-container/80 h-[85%] rounded-t"></div>
+<div class="w-full bg-primary-container h-[100%] rounded-t shadow-[0_0_10px_rgba(0,255,136,0.5)]"></div>
+<div class="absolute top-1 left-2 text-[9px] font-mono text-on-surface-variant">200</div>
+<div class="absolute top-1 right-2 text-[9px] font-mono text-primary-container font-bold">2,841</div>
+</div>
+</div>
+<!-- Engagement Breakdown -->
+<div>
+<p class="text-xs text-on-surface-variant mb-3">Engagement Breakdown</p>
+<div class="flex flex-col gap-3">
+<div class="flex justify-between items-center bg-surface-container-lowest p-2 rounded">
+<span class="text-sm flex items-center gap-2"><span class="material-symbols-outlined text-[16px] text-secondary">thumb_up</span> Likes</span>
+<div class="flex items-center gap-3">
+<span class="font-mono text-primary">187</span>
+<span class="text-[10px] text-on-surface-variant w-8 text-right">40%</span>
+</div>
+</div>
+<div class="flex justify-between items-center bg-surface-container-lowest p-2 rounded">
+<span class="text-sm flex items-center gap-2"><span class="material-symbols-outlined text-[16px] text-secondary">chat_bubble</span> Comments</span>
+<div class="flex items-center gap-3">
+<span class="font-mono text-primary">34</span>
+<span class="text-[10px] text-on-surface-variant w-8 text-right">7%</span>
+</div>
+</div>
+<div class="flex justify-between items-center bg-surface-container-lowest p-2 rounded">
+<span class="text-sm flex items-center gap-2"><span class="material-symbols-outlined text-[16px] text-secondary">share</span> Shares</span>
+<div class="flex items-center gap-3">
+<span class="font-mono text-primary">23</span>
+<span class="text-[10px] text-on-surface-variant w-8 text-right">5%</span>
+</div>
+</div>
+<div class="flex justify-between items-center bg-surface-container-lowest p-2 rounded">
+<span class="text-sm flex items-center gap-2"><span class="material-symbols-outlined text-[16px] text-primary-container">touch_app</span> Clicks</span>
+<div class="flex items-center gap-3">
+<span class="font-mono text-primary-container font-bold">213</span>
+<span class="text-[10px] text-on-surface-variant w-8 text-right">48%</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Insights Card -->
+<div class="bg-surface-container-low p-6 rounded-lg border border-outline-variant/15 mt-auto relative overflow-hidden group hover:bg-surface-container-high transition-colors">
+<div class="absolute right-[-20px] top-[-20px] w-24 h-24 bg-primary-container/5 rounded-full blur-2xl group-hover:bg-primary-container/10 transition-all"></div>
+<div class="flex items-center gap-2 mb-3">
+<span class="material-symbols-outlined text-primary-container">lightbulb</span>
+<h4 class="font-headline text-sm text-primary">Content Insight</h4>
+</div>
+<div class="space-y-4">
+<div class="bg-surface-container-lowest p-3 rounded border-l-2 border-secondary font-mono text-xs text-on-surface-variant leading-relaxed">
+<span class="text-secondary font-bold">PATTERN:</span> Technical deep-dives on LinkedIn perform 2.3x better on Tue-Wed.
+                        </div>
+<div class="bg-primary-container/10 p-3 rounded border-l-2 border-primary-container text-sm text-primary leading-relaxed">
+<span class="font-bold text-primary-container block mb-1 text-xs uppercase font-mono">Recommendation:</span>
+                            Schedule technical posts Tue-Wed 10-11am on LinkedIn.
+                        </div>
+</div>
+<button class="mt-4 w-full bg-surface-container-highest hover:bg-surface-variant text-primary text-xs py-2 rounded transition-colors font-mono">APPLY_SCHEDULE</button>
+</div>
+</div>
+</div>
+</main>
+</div>
+</body></html>

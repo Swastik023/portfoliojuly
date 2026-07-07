@@ -1,0 +1,298 @@
+# Deep Research: Free / Open-Source WebGL + Animation Resources for Your “Reliability Proof Console”
+
+Your best direction is **not** “full 3D creative portfolio.” For your profile, the safest premium direction is:
+
+> **Dark recruiter-readable portfolio + one signature interactive hero + dashboard/proof animations + case-study motion.**
+
+Use the 3D/mouse/scroll effects as **engineering atmosphere**, not as the main content.
+
+---
+
+## 1. Best free / open-source code resources
+
+| Resource                                   | Exact link                                                                                                          |                                                                                                                                                                                        License / reuse safety |  Difficulty | Safe for your portfolio?              | Best use                                         |
+| ------------------------------------------ | ------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------: | ----------: | ------------------------------------- | ------------------------------------------------ |
+| **Three.js official repo**                 | `https://github.com/mrdoob/three.js`                                                                                |                                                                                       MIT license shown in repo. Three.js is a general-purpose 3D library for WebGL/WebGPU/SVG/CSS3D renderers. ([GitHub][1]) | Medium–Hard | **Yes**                               | Custom 3D hero, particles, floating objects      |
+| **Three.js examples**                      | `https://threejs.org/examples/`                                                                                     |                                                                                                                                        Covered by Three.js project license; verify asset licenses separately. |      Medium | **Yes**                               | Learn particles, shaders, cameras, controls      |
+| **Three.js points / particles**            | `https://threejs.org/examples/#webgl_points_waves`                                                                  |                                                                                                                                              MIT via Three.js repo; assets still need checking. ([GitHub][1]) |      Medium | **Yes**                               | Observability particle field                     |
+| **React Three Fiber**                      | `https://github.com/pmndrs/react-three-fiber`                                                                       |                                                                                                 MIT license. It is a React renderer for Three.js and lets scenes be built declaratively in JSX. ([GitHub][2]) |      Medium | **Very good**                         | Best 3D option for React/Next                    |
+| **R3F examples**                           | `https://r3f.docs.pmnd.rs/getting-started/examples`                                                                 |                                                                                                                                                  R3F repo MIT; examples are good learning base. ([GitHub][2]) |      Medium | **Yes**                               | Learn reusable R3F patterns                      |
+| **Drei**                                   | `https://github.com/pmndrs/drei`                                                                                    |                                                                                                                           MIT license. It provides ready-made helpers and abstractions for R3F. ([GitHub][3]) | Easy–Medium | **Very good**                         | Float, Html, Text, Stars, ScrollControls         |
+| **14islands r3f-scroll-rig**               | `https://github.com/14islands/r3f-scroll-rig`                                                                       |                                                                                       MIT license. Built for syncing DOM + R3F + smooth scroll; supports Next.js and performance optimizations. ([GitHub][4]) |        Hard | **Use later, not first**              | “Going inside website” scroll-depth effect       |
+| **Lenis**                                  | `https://github.com/darkroomengineering/lenis`                                                                      |                                                                                  MIT license. Lightweight smooth-scroll library built for WebGL scroll syncing, parallax, and GSAP integration. ([GitHub][5]) | Easy–Medium | **Yes**                               | Smooth premium scroll feel                       |
+| **GSAP ScrollTrigger**                     | `https://gsap.com/docs/v3/Plugins/ScrollTrigger/`                                                                   |                           GSAP announced in 2025 that the whole toolset is free, including commercial use. ScrollTrigger is optimized for scroll-based animation and has responsive `matchMedia`. ([GSAP][6]) |      Medium | **Yes**                               | Case-study scroll storytelling                   |
+| **GSAP demos/showcase**                    | `https://gsap.com/showcase/`                                                                                        |                                                                                                                                                           Use as inspiration; check each demo/source license. |      Medium | **Yes, conceptually**                 | Scroll reveals, SplitText, dashboard transitions |
+| **Motion / Framer Motion successor**       | `https://github.com/motiondivision/motion`                                                                          |                                                                                                                                    MIT license; open-source animation library for React/JS/Vue. ([GitHub][7]) |        Easy | **Very good**                         | Cards, buttons, section reveals                  |
+| **CodePen public pens**                    | `https://blog.codepen.io/documentation/licensing/`                                                                  |                                                                                                               CodePen states public Pens are automatically MIT licensed; private Pens are not. ([CodePen][8]) | Easy–Medium | **Yes, with attribution**             | Quick prototypes and small effects               |
+| **Codrops scroll-based Three.js tutorial** | `https://tympanus.net/codrops/2022/01/05/crafting-scroll-based-animations-in-three-js/`                             | Article provides demo/download, but treat as learning unless license is explicit. It covers fixed WebGL background, scroll camera movement, cursor parallax, and section-triggered animations. ([Codrops][9]) |      Medium | **Use as learning, rewrite yourself** | Scroll-driven camera effect                      |
+| **Codrops motion hover effects**           | `https://tympanus.net/codrops/2019/10/21/how-to-create-motion-hover-effects-with-image-distortions-using-three-js/` |                                                     Code repo has a custom Codrops license: can be integrated/built upon for personal/commercial projects, but not resold/redistributed as-is. ([GitHub][10]) |        Hard | **Yes, adapted carefully**            | Hover distortion on project previews             |
+| **Lottie-web**                             | `https://github.com/airbnb/lottie-web`                                                                              |                                                                                                  MIT license. Renders After Effects animations as JSON and supports SVG/canvas/html renderers. ([GitHub][11]) |        Easy | **Yes**                               | Lightweight status icons, loaders                |
+| **Rive Web runtime**                       | `https://github.com/rive-app/rive-wasm`                                                                             |                                                                                                      MIT license for runtime. Rive supports interactive state-machine animations for web/apps. ([GitHub][12]) |      Medium | **Yes, for small widgets**            | Interactive status indicators                    |
+| **Spline React**                           | `https://github.com/splinetool/react-spline`                                                                        |                                                                                                                                React component is MIT, but Spline platform is not open-source. ([GitHub][13]) |        Easy | **Maybe**                             | Quick 3D object if you design it yourself        |
+| **Spline free plan**                       | `https://spline.design/pricing`                                                                                     |                                                                                                    Free plan exists but web exports include watermark; no-watermark exports require paid plan. ([Spline][14]) |        Easy | **Risky for premium portfolio**       | Avoid unless paid/no watermark                   |
+
+---
+
+## 2. Best tools for your stack
+
+| Tool                   | Use it for                   | Use when                                          | Avoid when                                     | Performance risk | Mobile risk | Learning | Fit for you |
+| ---------------------- | ---------------------------- | ------------------------------------------------- | ---------------------------------------------- | ---------------: | ----------: | -------: | ----------- |
+| **Three.js**           | Raw WebGL/3D                 | You need full control                             | You want fast React integration                |             High |        High |     Hard | 7/10        |
+| **React Three Fiber**  | Three.js inside React/Next   | You want reusable 3D components                   | You do not know Three basics at all            |      Medium–High |        High |   Medium | **9/10**    |
+| **Drei**               | R3F helpers                  | You need Float, Text, Html, Stars, ScrollControls | You want everything custom                     |           Medium |      Medium |     Easy | **9/10**    |
+| **GSAP ScrollTrigger** | Scroll storytelling          | Case studies, pipeline reveal, proof cards        | Simple button/card animation                   |           Medium |      Medium |   Medium | **8/10**    |
+| **Lenis**              | Smooth scroll                | Premium scroll feel, parallax sync                | Forms/modals are complex or mobile feels laggy |       Low–Medium |      Medium |     Easy | **8/10**    |
+| **Motion**             | React UI animation           | Cards, modals, hover, layout transitions          | Heavy scroll scenes                            |              Low |         Low |     Easy | **10/10**   |
+| **Spline**             | Fast 3D design               | You want quick hero object                        | You need open-source/code-level control        |           Medium |      Medium |     Easy | 5/10        |
+| **Rive**               | Interactive vector animation | Status toggles, small dashboards                  | Full 3D scenes                                 |              Low |         Low |   Medium | 7/10        |
+| **Lottie**             | Lightweight vector loops     | Icons, tiny status animations                     | Interactive 3D/mouse depth                     |              Low |         Low |     Easy | 7/10        |
+
+**Best stack for you:**
+
+```txt
+Next.js + Tailwind/CSS variables
+Motion for UI animations
+Lenis for smooth scrolling
+GSAP ScrollTrigger for 1–2 scroll story sections
+React Three Fiber + Drei for one hero particle/console background
+Lottie/Rive only for small status indicators
+```
+
+Do **not** start with heavy Three.js everywhere.
+
+---
+
+## 3. Portfolio-specific animation ideas for your profile
+
+| Idea                                   | What user sees                                                                                                            | Why recruiter will like it                             | Stack                                 |  Difficulty | Perf impact | Inspiration                                                   |
+| -------------------------------------- | ------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------ | ------------------------------------- | ----------: | ----------: | ------------------------------------------------------------- |
+| **Mouse-reactive Reliability Console** | Hero dashboard cards subtly tilt/glow toward cursor; status cards update from `checking` → `healthy`                      | Feels premium but still explains your role instantly   | Motion + CSS + optional R3F particles | Easy–Medium |         Low | Motion repo + Lenis/Motion patterns ([GitHub][7])             |
+| **Observability Particle Field**       | Tiny signal particles move in background; mouse creates soft ripple; particles connect to “logs / metrics / traces” nodes | Looks futuristic and matches monitoring/reliability    | R3F + Drei points                     |      Medium |      Medium | Three.js points examples + R3F ([GitHub][1])                  |
+| **CI/CD Pipeline Flow**                | Commit → test → build → deploy → monitor pipeline animates across hero/case study                                         | Recruiter instantly understands DevOps value           | SVG + Motion or GSAP                  |        Easy |         Low | GSAP ScrollTrigger docs ([GSAP][15])                          |
+| **Kubernetes Pod Health Visualizer**   | Small pod cards pulse green/yellow/red; failed pod recovers after rollout                                                 | Shows practical K8s understanding                      | React + Motion                        |        Easy |         Low | No heavy WebGL needed                                         |
+| **Alert Noise Reduction Animation**    | Funnel animation: `200+ raw alerts` → grouping/filtering → `<20 actionable`                                               | Strong proof metric, very recruiter-friendly           | SVG + Motion/GSAP                     |        Easy |         Low | Motion + GSAP                                                 |
+| **AI Validation Graph**                | Model output flows through schema check, grounding check, golden-set check, pass/fail result                              | Perfect for AI validation identity                     | React + Motion + small Lottie/Rive    |      Medium |         Low | Rive/Lottie for state-machine/status animation ([GitHub][12]) |
+| **Log Stream Animation**               | Terminal shows realistic short logs: deploy check, pod health, JSON validation                                            | Makes portfolio feel technical without being confusing | CSS + Motion                          |        Easy |         Low | Terminal UI, no need for WebGL                                |
+| **Scroll-driven Camera Depth**         | On scroll, you move “inside” a 3D engineering system: hero → pipeline → case studies                                      | Very memorable if controlled                           | R3F + Drei/GSAP/Lenis                 |        Hard |        High | Codrops scroll-based Three.js tutorial ([Codrops][9])         |
+| **Floating Proof Cards**               | Proof cards float slightly in depth; hover brings them forward                                                            | Premium and safe                                       | Motion + CSS 3D transform             |        Easy |         Low | Motion                                                        |
+| **Project Image Distortion Hover**     | On hover, project screenshot gets subtle RGB/liquid reveal                                                                | Beautiful for case-study cards                         | Three.js shader or CSS fallback       |        Hard | Medium–High | Codrops motion hover effects ([Codrops][16])                  |
+
+### Best idea-to-value ranking for you
+
+1. **Mouse-reactive Reliability Console** — highest recruiter value, lowest risk.
+2. **CI/CD + Alert Noise Reduction animations** — directly supports your proof.
+3. **Subtle R3F observability particle field** — gives the premium futuristic feel.
+
+---
+
+## 4. What not to use
+
+Avoid these because they can make your portfolio look cool but reduce trust:
+
+| Avoid                             | Why                                                             |
+| --------------------------------- | --------------------------------------------------------------- |
+| Heavy 3D scene as full navigation | Recruiters may not understand your identity in 10 seconds       |
+| 5+ shaders on one page            | Slow, battery-heavy, mobile risk                                |
+| Long preloader                    | Recruiter may leave before seeing content                       |
+| Game-style controls               | Makes you look like a creative/game dev, not DevOps/reliability |
+| Neon cyberpunk overload           | Can look childish or template-like                              |
+| Random floating tech logos        | Low trust; show proof instead                                   |
+| Full-screen canvas covering text  | Hurts readability and accessibility                             |
+| Horizontal scroll dependency      | Often breaks mobile/recruiter scanning                          |
+| Cursor effects on mobile          | No cursor; causes wasted code and bugs                          |
+| Fake terminal logs                | Use realistic, short logs only                                  |
+| Copying a Codrops demo as-is      | License/reputation risk; adapt conceptually                     |
+| Spline free watermark             | Looks less premium unless upgraded/no watermark                 |
+
+---
+
+## 5. Recommended 7-day implementation plan
+
+| Day       | Goal                 | What to build                                                         | Output                          |
+| --------- | -------------------- | --------------------------------------------------------------------- | ------------------------------- |
+| **Day 1** | Pick effect          | Choose one hero effect only: Reliability Console + subtle particles   | Decision doc + references       |
+| **Day 2** | Prototype            | Build isolated hero animation in `/playground` or `/components/lab`   | Working prototype               |
+| **Day 3** | Integrate hero       | Add hero text, role badges, status dashboard, CTA buttons             | Recruiter-readable hero         |
+| **Day 4** | Optimize             | Lazy-load R3F, reduce particle count, add mobile fallback             | Fast hero                       |
+| **Day 5** | Add proof animation  | Build alert funnel + CI/CD pipeline animation                         | Proof strip + case-study motion |
+| **Day 6** | Mobile/accessibility | Add `prefers-reduced-motion`, keyboard focus, no custom cursor mobile | Safe responsive site            |
+| **Day 7** | Polish/deploy        | Test Lighthouse, Vercel deploy, check all CTAs                        | Production-ready portfolio      |
+
+---
+
+## 6. Exact implementation direction
+
+### Hero
+
+Build a split hero:
+
+Left:
+
+```txt
+Swastik Agnihotri
+DevOps • QA Automation • Reliability • AI Validation
+
+I build and validate systems with a focus on stable deployments,
+clean APIs, monitoring, and reliable AI outputs.
+```
+
+Right:
+
+```txt
+Reliability Proof Console
+
+Build        Passed
+Deploy       Healthy
+API          <1s
+Alerts       Actionable
+AI Output    Validated
+```
+
+Animation:
+
+* dashboard cards fade/slide in
+* mouse spotlight follows cursor
+* subtle background particles
+* no heavy preloader
+* CTA visible immediately
+
+### Case-study motion
+
+Use scroll-triggered reveals, not crazy effects:
+
+```txt
+CrawlMindAI
+Problem → Built → Validated → Result/Learning
+
+AgentGuard
+Prompt → Output → Schema check → Grounding check → Pass/Fail
+
+CI/CD + Kubernetes Validation
+Commit → Build → Test → Deploy → Rollout → Monitor
+```
+
+### Skills animation
+
+Use grouped cards:
+
+```txt
+Kubernetes & Containers
+Deployments, pods, services, rollout status, logs, events, readiness/liveness checks
+
+Observability
+Prometheus, Grafana, alerts, logs, latency, pod restarts
+
+AI Quality
+JSON validation, hallucination checks, golden-set evaluation, RAG validation
+```
+
+Use hover spotlight only. Do not animate every logo.
+
+---
+
+## 7. Search terms to find more free examples
+
+Use these exact searches:
+
+```txt
+site:github.com react three fiber portfolio particles
+site:github.com three.js particles mouse interaction MIT
+site:github.com next.js framer motion portfolio open source
+site:tympanus.net/codrops three.js scroll animation
+site:tympanus.net/codrops webgl shader hover effect
+site:codepen.io GSAP ScrollTrigger dashboard animation
+site:codepen.io three.js particles mouse
+site:codepen.io react three fiber scroll
+r3f drei particles portfolio github
+r3f scroll camera movement gsap github
+```
+
+For every repo you find, check:
+
+```txt
+LICENSE
+README license section
+package.json license
+asset/image/font licenses
+```
+
+---
+
+## 8. Final recommended stack
+
+Use this:
+
+```txt
+Core:
+Next.js + React + Tailwind/CSS variables
+
+UI animation:
+Motion
+
+Scroll:
+Lenis
+
+Scroll storytelling:
+GSAP ScrollTrigger
+
+3D:
+React Three Fiber + Drei
+
+Small status animations:
+Lottie or Rive only if needed
+
+Avoid:
+Spline free watermark
+Full WebGL site
+Heavy shader everywhere
+```
+
+Why this stack fits you:
+
+* React/Next friendly
+* premium dark UI possible
+* strong mouse movement possible
+* not too heavy if controlled
+* recruiter-friendly
+* easy to explain in interviews: “I used R3F for a lightweight observability-inspired hero, Motion for UI microinteractions, and GSAP/Lenis for controlled scroll storytelling.”
+
+---
+
+# Top 3 animation approaches you should actually implement
+
+## 1. Mouse-reactive Reliability Proof Console
+
+Use **Motion + CSS** first. Add R3F particles only in the background.
+
+This should be your main hero. It gives beauty + instant trust.
+
+## 2. Animated CI/CD + Alert Reduction Case Study
+
+Use **SVG + Motion/GSAP**.
+
+This directly supports your DevOps/reliability claims and makes your metrics memorable.
+
+## 3. Subtle Observability Particle Field
+
+Use **React Three Fiber + Drei**.
+
+Particles represent logs/metrics/traces/signals. Keep it low opacity, behind content, and disable/reduce on mobile.
+
+**Do not build a full 3D website first. Build a premium proof dashboard with one controlled 3D signature.**
+
+[1]: https://github.com/mrdoob/three.js "GitHub - mrdoob/three.js: JavaScript 3D Library. · GitHub"
+[2]: https://github.com/pmndrs/react-three-fiber "GitHub - pmndrs/react-three-fiber:  A React renderer for Three.js · GitHub"
+[3]: https://github.com/pmndrs/drei "GitHub - pmndrs/drei:  useful helpers for react-three-fiber · GitHub"
+[4]: https://github.com/14islands/r3f-scroll-rig "GitHub - 14islands/r3f-scroll-rig: A react-three-fiber scroll-rig for syncing 3D meshes and DOM elements. · GitHub"
+[5]: https://github.com/darkroomengineering/lenis "GitHub - darkroomengineering/lenis: Smooth scroll as it should be · GitHub"
+[6]: https://gsap.com/blog/3-13/ "3.13 release | GSAP | Docs & Learning"
+[7]: https://github.com/motiondivision/motion "GitHub - motiondivision/motion: A modern animation library for React and JavaScript · GitHub"
+[8]: https://blog.codepen.io/documentation/licensing/ "Licensing – CodePen"
+[9]: https://tympanus.net/codrops/2022/01/05/crafting-scroll-based-animations-in-three-js/ "Crafting Scroll Based Animations in Three.js | Codrops"
+[10]: https://github.com/clementroche/motion-hover-effects "GitHub - clementroche/motion-hover-effects · GitHub"
+[11]: https://github.com/airbnb/lottie-web "GitHub - airbnb/lottie-web: Render After Effects animations natively on Web, Android and iOS, and React Native. http://airbnb.io/lottie/ · GitHub"
+[12]: https://github.com/rive-app/rive-wasm "GitHub - rive-app/rive-wasm: Wasm/JS runtime for Rive · GitHub"
+[13]: https://github.com/splinetool/react-spline "GitHub - splinetool/react-spline: React component for Spline scenes. · GitHub"
+[14]: https://spline.design/pricing "Spline Pricing - Interactive 3D experiences in real-time in the browser"
+[15]: https://gsap.com/docs/v3/Plugins/ScrollTrigger/ "ScrollTrigger | GSAP | Docs & Learning"
+[16]: https://tympanus.net/codrops/2019/10/21/how-to-create-motion-hover-effects-with-image-distortions-using-three-js/ "How to Create Motion Hover Effects with Image Distortions using Three.js | Codrops"

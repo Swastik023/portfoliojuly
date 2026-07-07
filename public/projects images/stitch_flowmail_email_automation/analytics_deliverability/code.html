@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>FlowMail - Analytics &amp; Deliverability</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&amp;family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-container": "#201f1f",
+                        "inverse-on-surface": "#313030",
+                        "primary-fixed-dim": "#00e479",
+                        "on-error": "#690005",
+                        "on-surface": "#e5e2e1",
+                        "tertiary-fixed": "#ffe08d",
+                        "surface-container-low": "#1c1b1b",
+                        "secondary": "#7eda96",
+                        "on-primary-container": "#007139",
+                        "secondary-fixed": "#9af7b0",
+                        "surface-dim": "#131313",
+                        "on-background": "#e5e2e1",
+                        "background": "#131313",
+                        "on-secondary-fixed": "#00210c",
+                        "tertiary": "#fffaf7",
+                        "on-error-container": "#ffdad6",
+                        "on-primary-fixed-variant": "#005228",
+                        "on-secondary": "#003919",
+                        "on-secondary-fixed-variant": "#005228",
+                        "inverse-surface": "#e5e2e1",
+                        "error-container": "#93000a",
+                        "surface-variant": "#353534",
+                        "on-tertiary-fixed-variant": "#584400",
+                        "primary": "#f1ffef",
+                        "error": "#ffb4ab",
+                        "primary-fixed": "#60ff99",
+                        "surface-container-high": "#2a2a2a",
+                        "outline": "#849585",
+                        "on-tertiary-container": "#795f01",
+                        "on-primary-fixed": "#00210c",
+                        "surface-container-lowest": "#0e0e0e",
+                        "secondary-container": "#027038",
+                        "surface-tint": "#00e479",
+                        "inverse-primary": "#006d37",
+                        "on-tertiary": "#3d2f00",
+                        "on-primary": "#003919",
+                        "tertiary-fixed-dim": "#e5c364",
+                        "primary-container": "#00ff88",
+                        "surface-container-highest": "#353534",
+                        "outline-variant": "#3b4b3d",
+                        "tertiary-container": "#ffdb79",
+                        "on-tertiary-fixed": "#241a00",
+                        "on-secondary-container": "#94f0ab",
+                        "surface-bright": "#3a3939",
+                        "surface": "#131313",
+                        "secondary-fixed-dim": "#7eda96",
+                        "on-surface-variant": "#b9cbb9"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "fontFamily": {
+                        "headline": ["Space Grotesk", "sans-serif"],
+                        "body": ["Inter", "sans-serif"],
+                        "label": ["Inter", "sans-serif"],
+                        "mono": ["JetBrains Mono", "monospace"]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        body { font-family: 'Inter', sans-serif; }
+        h1, h2, h3, h4, h5, h6, .font-headline { font-family: 'Space Grotesk', sans-serif; }
+        .font-mono { font-family: 'JetBrains Mono', monospace; }
+        .material-symbols-outlined { font-variation-settings: 'FILL' 0; }
+        .icon-fill { font-variation-settings: 'FILL' 1; }
+    </style>
+</head>
+<body class="bg-surface text-on-surface h-screen overflow-hidden flex font-body">
+<!-- SideNavBar -->
+<nav class="bg-[#1c1b1b] flex flex-col h-full py-8 docked left-0 h-screen w-64 border-r border-neutral-900/50 flex-shrink-0 relative z-20">
+<div class="px-6 mb-8 flex items-center gap-3">
+<div class="w-8 h-8 rounded bg-primary-container flex items-center justify-center">
+<span class="material-symbols-outlined text-on-primary-container text-sm">terminal</span>
+</div>
+<div>
+<h2 class="font-['Space_Grotesk'] text-sm font-bold text-on-surface">FlowMail Pro</h2>
+<p class="text-[10px] text-neutral-500 font-mono tracking-wider uppercase">Terminal Engine v2.4</p>
+</div>
+</div>
+<div class="px-4 mb-6">
+<button class="w-full bg-primary-container text-on-primary-container rounded DEFAULT py-2 px-4 flex items-center justify-center gap-2 font-medium hover:bg-primary transition-colors text-sm">
+<span class="material-symbols-outlined text-[18px]">add</span>
+                New Sequence
+            </button>
+</div>
+<div class="flex-1 flex flex-col gap-1 mt-2">
+<a class="text-neutral-500 hover:text-neutral-200 px-4 py-3 flex items-center gap-3 font-['Space_Grotesk'] text-sm uppercase tracking-widest hover:bg-[#131313]/50 transition-all duration-300 hover:translate-x-1 group" href="#">
+<span class="material-symbols-outlined text-[18px] group-hover:text-[#00ff88]">account_tree</span>
+                Sequences
+            </a>
+<a class="text-neutral-500 hover:text-neutral-200 px-4 py-3 flex items-center gap-3 font-['Space_Grotesk'] text-sm uppercase tracking-widest hover:bg-[#131313]/50 transition-all duration-300 hover:translate-x-1 group" href="#">
+<span class="material-symbols-outlined text-[18px] group-hover:text-[#00ff88]">terminal</span>
+                Event Stream
+            </a>
+<a class="bg-[#131313] text-[#00ff88] border-l-4 border-[#00ff88] px-4 py-3 flex items-center gap-3 font-['Space_Grotesk'] text-sm uppercase tracking-widest" href="#">
+<span class="material-symbols-outlined text-[18px]">query_stats</span>
+                Deliverability
+            </a>
+<a class="text-neutral-500 hover:text-neutral-200 px-4 py-3 flex items-center gap-3 font-['Space_Grotesk'] text-sm uppercase tracking-widest hover:bg-[#131313]/50 transition-all duration-300 hover:translate-x-1 group" href="#">
+<span class="material-symbols-outlined text-[18px] group-hover:text-[#00ff88]">call_split</span>
+                A/B Testing
+            </a>
+<a class="text-neutral-500 hover:text-neutral-200 px-4 py-3 flex items-center gap-3 font-['Space_Grotesk'] text-sm uppercase tracking-widest hover:bg-[#131313]/50 transition-all duration-300 hover:translate-x-1 group" href="#">
+<span class="material-symbols-outlined text-[18px] group-hover:text-[#00ff88]">layers</span>
+                Templates
+            </a>
+</div>
+<div class="mt-auto flex flex-col gap-1 px-4">
+<a class="text-neutral-500 hover:text-neutral-200 py-2 flex items-center gap-3 font-['Space_Grotesk'] text-xs uppercase tracking-widest" href="#">
+<span class="material-symbols-outlined text-[16px]">menu_book</span>
+                Docs
+            </a>
+<a class="text-neutral-500 hover:text-neutral-200 py-2 flex items-center gap-3 font-['Space_Grotesk'] text-xs uppercase tracking-widest" href="#">
+<span class="material-symbols-outlined text-[16px]">settings_input_component</span>
+                Status
+            </a>
+</div>
+</nav>
+<!-- Main Content Canvas -->
+<main class="flex-1 flex flex-col h-full overflow-hidden relative">
+<!-- TopNavBar -->
+<header class="bg-[#131313]/80 backdrop-blur-xl docked full-width top-0 z-50 border-b border-white/5 flat no shadows flex justify-between items-center px-6 py-4 w-full absolute">
+<div class="flex items-center gap-8">
+<h1 class="text-2xl font-bold tracking-tighter text-[#00ff88] font-headline hidden md:block">FlowMail</h1>
+<nav class="hidden md:flex items-center gap-6">
+<a class="text-neutral-400 font-['Space_Grotesk'] tracking-tight hover:text-[#00ff88] transition-colors duration-200 text-sm" href="#">Dashboard</a>
+<a class="text-neutral-400 font-['Space_Grotesk'] tracking-tight hover:text-[#00ff88] transition-colors duration-200 text-sm" href="#">Automations</a>
+<a class="text-neutral-400 font-['Space_Grotesk'] tracking-tight hover:text-[#00ff88] transition-colors duration-200 text-sm" href="#">Audience</a>
+<a class="text-[#00ff88] font-bold font-['Space_Grotesk'] tracking-tight text-sm" href="#">Analytics</a>
+</nav>
+</div>
+<div class="flex items-center gap-4">
+<div class="relative hidden lg:block">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-neutral-500 text-sm">search</span>
+<input class="bg-surface-container-lowest border-b-2 border-outline/30 focus:border-primary-container text-on-surface pl-9 pr-4 py-1.5 text-sm font-mono placeholder:text-neutral-600 outline-none w-64 transition-colors" placeholder="Search logs..." type="text"/>
+</div>
+<button class="text-neutral-400 hover:text-primary-container transition-colors">
+<span class="material-symbols-outlined text-[20px]">notifications</span>
+</button>
+<button class="text-neutral-400 hover:text-primary-container transition-colors">
+<span class="material-symbols-outlined text-[20px]">settings</span>
+</button>
+<div class="w-8 h-8 rounded bg-surface-container-high border border-outline-variant overflow-hidden">
+<img alt="User profile" class="w-full h-full object-cover" data-alt="portrait of professional woman with neutral expression on dark background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDuwOUIGBT-DcMWALYUPiLix13EPEr5z8bPWi-IKZlI95RywAQOlkNWGvMVoWvcc1e8Ol3faqnPSovA7wwdbtPVryLTBJv6tQe7MoOvsjnBGMAwxvTBN5RRAML-un7RhGsc4CaDeAb8JPT0nRYDf1ivx6Or9ZgjNkLgm_6hYmKXB5CKllWUlcRBs-PJdfKIB2VQ35hp_GclJdhUP8agX4yHuNlZKdl_Uk2h2qJ52-OedMqNzayg-ap6wiDa2710l_rZk0CkekzV3Tc"/>
+</div>
+</div>
+</header>
+<!-- Scrollable Content Area -->
+<div class="flex-1 overflow-y-auto pt-20 pb-8 px-8">
+<!-- Header Section -->
+<div class="mb-8 flex justify-between items-end">
+<div>
+<p class="text-primary-container font-mono text-xs uppercase tracking-widest mb-2">Metrics / Last 30 Days</p>
+<h2 class="font-headline text-3xl font-semibold tracking-tight">Sequence Performance Overview</h2>
+</div>
+<div class="flex gap-3">
+<button class="px-4 py-2 bg-surface-container-high text-on-surface text-sm font-medium rounded hover:bg-surface-container-highest transition-colors border border-outline-variant/30 flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px]">calendar_today</span>
+                        Last 30 Days
+                    </button>
+<button class="px-4 py-2 bg-surface-container-high text-on-surface text-sm font-medium rounded hover:bg-surface-container-highest transition-colors border border-outline-variant/30 flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px]">download</span>
+                        Export
+                    </button>
+</div>
+</div>
+<!-- Dashboard Grid -->
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+<!-- Main Table Span 2 -->
+<div class="lg:col-span-2 flex flex-col gap-6">
+<!-- Table Card -->
+<div class="bg-surface-container-high rounded p-1 border border-outline-variant/10 shadow-[0_24px_48px_rgba(0,0,0,0.2)]">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="text-neutral-400 font-mono text-xs uppercase tracking-wider border-b border-surface-container-low">
+<th class="py-4 px-4 font-normal">Sequence</th>
+<th class="py-4 px-4 font-normal text-right">Enrolled</th>
+<th class="py-4 px-4 font-normal text-right">Emails</th>
+<th class="py-4 px-4 font-normal text-right">Open Rate</th>
+<th class="py-4 px-4 font-normal text-right">Click Rate</th>
+<th class="py-4 px-4 font-normal text-right">Conv</th>
+<th class="py-4 px-4 font-normal text-right">Revenue</th>
+</tr>
+</thead>
+<tbody class="text-sm">
+<tr class="border-b border-surface-container-low/50 hover:bg-surface-container-highest/50 transition-colors">
+<td class="py-3 px-4 font-medium flex items-center gap-2">
+<div class="w-2 h-2 rounded-full bg-neutral-500"></div>
+                                        Onboarding
+                                    </td>
+<td class="py-3 px-4 text-right font-mono text-neutral-300">12,450</td>
+<td class="py-3 px-4 text-right font-mono text-neutral-300">37,350</td>
+<td class="py-3 px-4 text-right font-mono text-neutral-300">62.4%</td>
+<td class="py-3 px-4 text-right font-mono text-neutral-300">18.2%</td>
+<td class="py-3 px-4 text-right font-mono text-neutral-300">4.1%</td>
+<td class="py-3 px-4 text-right font-mono text-neutral-300">$14,200</td>
+</tr>
+<tr class="bg-surface-container-lowest/80 border-l-2 border-primary-container relative">
+<td class="py-3 px-4 font-medium flex items-center gap-2 text-primary-fixed">
+<div class="w-2 h-2 rounded-full bg-primary-container animate-pulse"></div>
+                                        Cart Recovery
+                                    </td>
+<td class="py-3 px-4 text-right font-mono text-primary-fixed-dim">8,920</td>
+<td class="py-3 px-4 text-right font-mono text-primary-fixed-dim">17,840</td>
+<td class="py-3 px-4 text-right font-mono font-bold text-primary-container">74.8%</td>
+<td class="py-3 px-4 text-right font-mono text-primary-fixed-dim">32.5%</td>
+<td class="py-3 px-4 text-right font-mono font-bold text-primary-container">12.8%</td>
+<td class="py-3 px-4 text-right font-mono font-bold text-primary-container">$84,500</td>
+</tr>
+<tr class="border-b border-surface-container-low/50 hover:bg-surface-container-highest/50 transition-colors">
+<td class="py-3 px-4 font-medium flex items-center gap-2">
+<div class="w-2 h-2 rounded-full bg-neutral-500"></div>
+                                        Win-back
+                                    </td>
+<td class="py-3 px-4 text-right font-mono text-neutral-300">45,100</td>
+<td class="py-3 px-4 text-right font-mono text-neutral-300">90,200</td>
+<td class="py-3 px-4 text-right font-mono text-neutral-300">28.1%</td>
+<td class="py-3 px-4 text-right font-mono text-neutral-300">4.2%</td>
+<td class="py-3 px-4 text-right font-mono text-neutral-300">1.5%</td>
+<td class="py-3 px-4 text-right font-mono text-neutral-300">$32,100</td>
+</tr>
+<tr class="border-b border-surface-container-low/50 hover:bg-surface-container-highest/50 transition-colors">
+<td class="py-3 px-4 font-medium flex items-center gap-2">
+<div class="w-2 h-2 rounded-full bg-neutral-500"></div>
+                                        Post-purchase
+                                    </td>
+<td class="py-3 px-4 text-right font-mono text-neutral-300">18,300</td>
+<td class="py-3 px-4 text-right font-mono text-neutral-300">36,600</td>
+<td class="py-3 px-4 text-right font-mono text-neutral-300">58.9%</td>
+<td class="py-3 px-4 text-right font-mono text-neutral-300">12.4%</td>
+<td class="py-3 px-4 text-right font-mono text-neutral-300">8.2%</td>
+<td class="py-3 px-4 text-right font-mono text-neutral-300">$45,800</td>
+</tr>
+<tr class="hover:bg-surface-container-highest/50 transition-colors">
+<td class="py-3 px-4 font-medium flex items-center gap-2">
+<div class="w-2 h-2 rounded-full bg-neutral-500"></div>
+                                        Re-engagement
+                                    </td>
+<td class="py-3 px-4 text-right font-mono text-neutral-300">112,000</td>
+<td class="py-3 px-4 text-right font-mono text-neutral-300">336,000</td>
+<td class="py-3 px-4 text-right font-mono text-neutral-300">14.2%</td>
+<td class="py-3 px-4 text-right font-mono text-neutral-300">1.8%</td>
+<td class="py-3 px-4 text-right font-mono text-neutral-300">0.4%</td>
+<td class="py-3 px-4 text-right font-mono text-neutral-300">$18,400</td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- Bottom Widgets Row -->
+<div class="grid grid-cols-2 gap-6">
+<!-- Deliverability Stats -->
+<div class="bg-surface-container-high rounded p-6 shadow-[0_24px_48px_rgba(0,0,0,0.2)]">
+<div class="flex justify-between items-start mb-6">
+<h3 class="font-headline text-lg font-medium">Deliverability</h3>
+<div class="flex items-center gap-2 bg-surface-container-lowest px-2 py-1 rounded text-xs border border-outline-variant/30">
+<div class="w-2 h-2 rounded-full bg-primary-container"></div>
+<span class="font-mono text-neutral-300">SendGrid Connected</span>
+</div>
+</div>
+<div class="flex items-center gap-6">
+<div class="relative w-24 h-24">
+<svg class="w-full h-full transform -rotate-90" viewbox="0 0 36 36">
+<path class="text-surface-container-lowest" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" fill="none" stroke="currentColor" stroke-width="3"></path>
+<path class="text-primary-container" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" fill="none" stroke="currentColor" stroke-dasharray="99.4, 100" stroke-linecap="round" stroke-width="3"></path>
+</svg>
+<div class="absolute inset-0 flex items-center justify-center flex-col">
+<span class="font-headline font-bold text-xl">99.4</span>
+<span class="text-[10px] text-neutral-500 font-mono">%</span>
+</div>
+</div>
+<div class="flex flex-col gap-3 flex-1">
+<div>
+<div class="flex justify-between text-xs text-neutral-400 mb-1 font-mono">
+<span>Bounced</span>
+<span>0.4%</span>
+</div>
+<div class="w-full bg-surface-container-lowest h-1 rounded overflow-hidden">
+<div class="bg-error w-[4%] h-full"></div>
+</div>
+</div>
+<div>
+<div class="flex justify-between text-xs text-neutral-400 mb-1 font-mono">
+<span>Spam Complaints</span>
+<span>0.1%</span>
+</div>
+<div class="w-full bg-surface-container-lowest h-1 rounded overflow-hidden">
+<div class="bg-tertiary-fixed w-[1%] h-full"></div>
+</div>
+</div>
+<div>
+<div class="flex justify-between text-xs text-neutral-400 mb-1 font-mono">
+<span>Unsubscribed</span>
+<span>0.1%</span>
+</div>
+<div class="w-full bg-surface-container-lowest h-1 rounded overflow-hidden">
+<div class="bg-outline w-[1%] h-full"></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Timing Optimization -->
+<div class="bg-surface-container-high rounded p-6 shadow-[0_24px_48px_rgba(0,0,0,0.2)]">
+<h3 class="font-headline text-lg font-medium mb-1">Timing Optimization</h3>
+<p class="text-xs text-neutral-400 mb-6 font-mono">Global aggregate data</p>
+<div class="bg-surface-container-lowest p-4 rounded border border-outline-variant/20 flex items-center gap-4 mb-4">
+<div class="w-10 h-10 rounded bg-primary-container/10 flex items-center justify-center flex-shrink-0">
+<span class="material-symbols-outlined text-primary-container">light_mode</span>
+</div>
+<div>
+<p class="text-sm font-medium text-on-surface">Best Send Time</p>
+<p class="text-xs text-primary-fixed-dim font-mono mt-1">Morning 9-11am EST</p>
+</div>
+<div class="ml-auto text-right">
+<p class="font-headline text-xl font-bold text-primary-container">52%</p>
+<p class="text-[10px] text-neutral-500 font-mono uppercase">Open Rate</p>
+</div>
+</div>
+<div class="flex justify-between items-end h-12 gap-1 mt-4">
+<!-- Minimal Bar Chart -->
+<div class="w-full bg-surface-container-lowest h-[20%] rounded-t border-t border-outline-variant/30 relative group"><div class="absolute -top-6 left-1/2 -translate-x-1/2 text-[10px] font-mono opacity-0 group-hover:opacity-100 transition-opacity">12a</div></div>
+<div class="w-full bg-surface-container-lowest h-[15%] rounded-t border-t border-outline-variant/30"></div>
+<div class="w-full bg-surface-container-lowest h-[30%] rounded-t border-t border-outline-variant/30"></div>
+<div class="w-full bg-primary-container/60 h-[80%] rounded-t border-t border-primary-container relative group"><div class="absolute -top-6 left-1/2 -translate-x-1/2 text-[10px] font-mono text-primary-container opacity-0 group-hover:opacity-100 transition-opacity">9a</div></div>
+<div class="w-full bg-primary-container h-full rounded-t border-t border-primary-container shadow-[0_0_10px_rgba(0,255,136,0.5)]"></div>
+<div class="w-full bg-primary-container/80 h-[90%] rounded-t border-t border-primary-container relative group"><div class="absolute -top-6 left-1/2 -translate-x-1/2 text-[10px] font-mono text-primary-container opacity-0 group-hover:opacity-100 transition-opacity">11a</div></div>
+<div class="w-full bg-surface-container-lowest h-[60%] rounded-t border-t border-outline-variant/30"></div>
+<div class="w-full bg-surface-container-lowest h-[50%] rounded-t border-t border-outline-variant/30 relative group"><div class="absolute -top-6 left-1/2 -translate-x-1/2 text-[10px] font-mono opacity-0 group-hover:opacity-100 transition-opacity">3p</div></div>
+<div class="w-full bg-surface-container-lowest h-[45%] rounded-t border-t border-outline-variant/30"></div>
+<div class="w-full bg-surface-container-lowest h-[30%] rounded-t border-t border-outline-variant/30"></div>
+<div class="w-full bg-surface-container-lowest h-[25%] rounded-t border-t border-outline-variant/30"></div>
+<div class="w-full bg-surface-container-lowest h-[15%] rounded-t border-t border-outline-variant/30"></div>
+</div>
+<div class="flex justify-between text-[10px] text-neutral-600 font-mono mt-2 uppercase">
+<span>12am</span>
+<span>Noon</span>
+<span>11pm</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Right Panel: Funnel -->
+<div class="lg:col-span-1 bg-surface-container-high rounded p-6 border-t-2 border-primary-container shadow-[0_24px_48px_rgba(0,0,0,0.3)] flex flex-col">
+<div class="mb-8">
+<p class="text-xs text-primary-fixed-dim font-mono uppercase tracking-widest mb-1">Deep Dive</p>
+<h3 class="font-headline text-2xl font-bold">Cart Recovery</h3>
+<p class="text-sm text-neutral-400 mt-2">Conversion funnel performance over the last 30 days.</p>
+</div>
+<div class="flex-1 flex flex-col gap-2">
+<!-- Funnel Step 1 -->
+<div class="bg-surface-container-lowest rounded p-4 relative overflow-hidden border border-outline-variant/20">
+<div class="absolute top-0 left-0 bottom-0 w-full bg-surface-container-low opacity-50 z-0"></div>
+<div class="relative z-10 flex justify-between items-center">
+<div>
+<p class="text-xs text-neutral-500 font-mono uppercase tracking-wider mb-1">Enrolled</p>
+<p class="font-headline text-xl font-medium">8,920</p>
+</div>
+<span class="material-symbols-outlined text-neutral-600 text-3xl">login</span>
+</div>
+</div>
+<!-- Funnel Step 2 -->
+<div class="bg-surface-container-lowest rounded p-4 relative overflow-hidden border border-outline-variant/20 ml-2">
+<div class="absolute top-0 left-0 bottom-0 w-[95%] bg-surface-container-low opacity-50 z-0"></div>
+<div class="relative z-10 flex justify-between items-center">
+<div>
+<p class="text-xs text-neutral-500 font-mono uppercase tracking-wider mb-1">Sent</p>
+<p class="font-headline text-xl font-medium">17,840</p>
+</div>
+<div class="text-right">
+<p class="text-xs text-neutral-400 font-mono">100%</p>
+</div>
+</div>
+</div>
+<!-- Funnel Step 3 -->
+<div class="bg-surface-container-lowest rounded p-4 relative overflow-hidden border border-outline-variant/20 ml-4">
+<div class="absolute top-0 left-0 bottom-0 w-[74.8%] bg-primary-container/10 z-0 border-r border-primary-container/30"></div>
+<div class="relative z-10 flex justify-between items-center">
+<div>
+<p class="text-xs text-neutral-500 font-mono uppercase tracking-wider mb-1">Opened</p>
+<p class="font-headline text-xl font-medium">13,344</p>
+</div>
+<div class="text-right">
+<p class="text-xs text-primary-fixed-dim font-mono font-bold">74.8%</p>
+</div>
+</div>
+</div>
+<!-- Funnel Step 4 -->
+<div class="bg-surface-container-lowest rounded p-4 relative overflow-hidden border border-outline-variant/20 ml-8">
+<div class="absolute top-0 left-0 bottom-0 w-[32.5%] bg-primary-container/20 z-0 border-r border-primary-container/50"></div>
+<div class="relative z-10 flex justify-between items-center">
+<div>
+<p class="text-xs text-neutral-500 font-mono uppercase tracking-wider mb-1">Clicked</p>
+<p class="font-headline text-xl font-medium">4,336</p>
+</div>
+<div class="text-right">
+<p class="text-xs text-primary-fixed-dim font-mono font-bold">32.5%</p>
+</div>
+</div>
+</div>
+<!-- Funnel Step 5 -->
+<div class="bg-surface-container-lowest rounded p-4 relative overflow-hidden border border-outline-variant/20 ml-12">
+<div class="absolute top-0 left-0 bottom-0 w-[12.8%] bg-primary-container/40 z-0 border-r border-primary-container"></div>
+<div class="relative z-10 flex justify-between items-center">
+<div>
+<p class="text-xs text-neutral-500 font-mono uppercase tracking-wider mb-1">Converted</p>
+<p class="font-headline text-xl font-medium">1,141</p>
+</div>
+<div class="text-right">
+<p class="text-xs text-primary-container font-mono font-bold">12.8%</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Revenue Highlight -->
+<div class="mt-8 bg-gradient-to-br from-primary-container to-secondary-fixed-dim rounded p-6 shadow-[0_10px_30px_rgba(0,255,136,0.15)] text-on-primary-container relative overflow-hidden">
+<span class="material-symbols-outlined absolute -right-4 -bottom-4 text-[100px] opacity-10 icon-fill">payments</span>
+<p class="text-xs font-mono uppercase tracking-widest mb-1 opacity-80">Attributed Revenue</p>
+<p class="font-headline text-4xl font-bold tracking-tight">$84,500</p>
+<p class="text-sm mt-2 font-medium opacity-90 flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px]">trending_up</span>
+                            +14.2% vs last month
+                        </p>
+</div>
+</div>
+</div>
+</div>
+</main>
+</body></html>

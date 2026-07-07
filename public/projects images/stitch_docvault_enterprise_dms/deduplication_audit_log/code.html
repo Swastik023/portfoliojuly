@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>DocVault - Deduplication &amp; Audit Log</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;700;900&amp;family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-family: 'Material Symbols Outlined';
+            font-weight: normal;
+            font-style: normal;
+            font-size: 24px;
+            line-height: 1;
+            letter-spacing: normal;
+            text-transform: none;
+            display: inline-block;
+            white-space: nowrap;
+            word-wrap: normal;
+            direction: ltr;
+            -webkit-font-feature-settings: 'liga';
+            -webkit-font-smoothing: antialiased;
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "primary-dim": "#00ed7e",
+                        "surface-container-highest": "#262626",
+                        "tertiary-fixed": "#00dcff",
+                        "primary": "#a4ffb9",
+                        "on-secondary": "#005e3e",
+                        "tertiary-fixed-dim": "#00cdee",
+                        "on-error-container": "#ffa8a3",
+                        "on-secondary-fixed-variant": "#006946",
+                        "primary-container": "#00fd87",
+                        "on-tertiary": "#005361",
+                        "on-tertiary-container": "#004956",
+                        "on-tertiary-fixed-variant": "#005361",
+                        "surface-tint": "#a4ffb9",
+                        "on-primary-fixed-variant": "#006632",
+                        "on-primary-container": "#005b2c",
+                        "on-secondary-fixed": "#004930",
+                        "surface-variant": "#262626",
+                        "tertiary-dim": "#00cdee",
+                        "on-primary-fixed": "#004621",
+                        "surface-container-high": "#201f1f",
+                        "secondary-fixed-dim": "#63ecaf",
+                        "secondary-fixed": "#72fbbd",
+                        "primary-fixed-dim": "#00ed7e",
+                        "on-background": "#ffffff",
+                        "tertiary-container": "#00dcff",
+                        "primary-fixed": "#00fd87",
+                        "secondary": "#72fbbd",
+                        "error-dim": "#d7383b",
+                        "surface": "#0e0e0e",
+                        "error": "#ff716c",
+                        "inverse-on-surface": "#565554",
+                        "on-tertiary-fixed": "#00333d",
+                        "on-primary": "#006532",
+                        "on-surface-variant": "#adaaaa",
+                        "secondary-container": "#006c49",
+                        "surface-dim": "#0e0e0e",
+                        "surface-container-lowest": "#000000",
+                        "outline-variant": "#494847",
+                        "surface-container": "#1a1919",
+                        "inverse-surface": "#fcf8f8",
+                        "on-secondary-container": "#e1ffeb",
+                        "outline": "#777575",
+                        "background": "#0e0e0e",
+                        "tertiary": "#7ee6ff",
+                        "error-container": "#9f0519",
+                        "inverse-primary": "#006e37",
+                        "surface-container-low": "#131313",
+                        "surface-bright": "#2c2c2c",
+                        "on-error": "#490006",
+                        "on-surface": "#ffffff",
+                        "secondary-dim": "#63ecaf"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "fontFamily": {
+                        "headline": ["Space Grotesk", "sans-serif"],
+                        "body": ["Inter", "sans-serif"],
+                        "label": ["Inter", "sans-serif"],
+                        "mono": ["ui-monospace", "SFMono-Regular", "Menlo", "Monaco", "Consolas", "Liberation Mono", "Courier New", "monospace"]
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased min-h-screen flex">
+<!-- SideNavBar -->
+<nav class="flex flex-col h-screen py-4 space-y-2 bg-[#131313] text-[#00ff88] border-r border-[#494847]/20 shadow-[20px_0_40px_rgba(0,0,0,0.4)] font-['Space_Grotesk'] text-xs font-bold tracking-widest uppercase docked left-0 w-64 flex-shrink-0 z-40 hidden md:flex">
+<div class="px-6 pb-6 mb-4 border-b border-[#494847]/20">
+<div class="text-[#00ff88] font-mono text-2xl font-black tracking-tighter mb-2">DocVault</div>
+<div class="text-on-surface-variant text-[10px] tracking-widest">v2.4.0-stable</div>
+</div>
+<div class="flex-1 px-4 space-y-2">
+<a class="flex items-center space-x-3 px-4 py-3 rounded text-[#adaaaa] hover:bg-[#201f1f] hover:text-white hover:translate-x-1 transition-transform duration-150" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">folder_open</span>
+<span>Repository</span>
+</a>
+<a class="flex items-center space-x-3 px-4 py-3 rounded text-[#adaaaa] hover:bg-[#201f1f] hover:text-white hover:translate-x-1 transition-transform duration-150" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">terminal</span>
+<span>Terminal</span>
+</a>
+<a class="flex items-center space-x-3 px-4 py-3 rounded text-[#adaaaa] hover:bg-[#201f1f] hover:text-white hover:translate-x-1 transition-transform duration-150" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">account_tree</span>
+<span>Workflows</span>
+</a>
+<a class="flex items-center space-x-3 px-4 py-3 rounded text-[#adaaaa] hover:bg-[#201f1f] hover:text-white hover:translate-x-1 transition-transform duration-150" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">shield</span>
+<span>Security</span>
+</a>
+<a class="flex items-center space-x-3 px-4 py-3 rounded bg-[#1a1919] text-[#00ff88] border-l-4 border-[#00ff88]" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">inventory_2</span>
+<span>Archive</span>
+</a>
+</div>
+<div class="px-4 pt-4 border-t border-[#494847]/20">
+<button class="w-full bg-gradient-to-br from-primary to-primary-container text-on-primary-fixed font-bold py-3 px-4 rounded flex items-center justify-center space-x-2 hover:opacity-90 transition-opacity">
+<span class="material-symbols-outlined">add</span>
+<span>Ingest Document</span>
+</button>
+</div>
+</nav>
+<!-- Main Content Canvas -->
+<main class="flex-1 flex flex-col h-screen overflow-hidden">
+<!-- TopNavBar -->
+<header class="flex items-center justify-between px-6 h-16 w-full z-50 bg-[#0e0e0e] text-[#00ff88] font-['Space_Grotesk'] tracking-tight display-sm uppercase border-b border-[#131313]">
+<div class="flex items-center space-x-8 md:hidden">
+<div class="text-[#00ff88] font-mono text-2xl font-black tracking-tighter">DocVault</div>
+</div>
+<!-- Web Nav Links -->
+<div class="hidden md:flex items-center h-full space-x-8 text-sm">
+<a class="h-full flex items-center text-[#adaaaa] hover:text-[#ffffff] transition-colors hover:bg-[#201f1f] px-4" href="#">Dashboard</a>
+<a class="h-full flex items-center text-[#adaaaa] hover:text-[#ffffff] transition-colors hover:bg-[#201f1f] px-4" href="#">Inbox</a>
+<a class="h-full flex items-center text-[#adaaaa] hover:text-[#ffffff] transition-colors hover:bg-[#201f1f] px-4" href="#">Categories</a>
+<a class="h-full flex items-center text-[#00ff88] border-b-2 border-[#00ff88] px-4 bg-[#201f1f]/50" href="#">Duplicates</a>
+<a class="h-full flex items-center text-[#adaaaa] hover:text-[#ffffff] transition-colors hover:bg-[#201f1f] px-4" href="#">Audit Log</a>
+</div>
+<div class="flex items-center space-x-4">
+<button class="text-on-surface-variant hover:text-on-surface transition-colors p-2 hover:bg-[#201f1f] rounded">
+<span class="material-symbols-outlined">search</span>
+</button>
+<button class="text-on-surface-variant hover:text-on-surface transition-colors p-2 hover:bg-[#201f1f] rounded">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<button class="text-on-surface-variant hover:text-on-surface transition-colors p-2 hover:bg-[#201f1f] rounded">
+<span class="material-symbols-outlined">settings</span>
+</button>
+<div class="h-8 w-8 rounded bg-surface-container-high border border-outline-variant/30 flex items-center justify-center overflow-hidden ml-2">
+<span class="material-symbols-outlined text-primary text-sm">admin_panel_settings</span>
+</div>
+</div>
+</header>
+<!-- Scrollable Canvas -->
+<div class="flex-1 overflow-y-auto p-8 lg:p-12 space-y-12">
+<!-- Page Header -->
+<div class="space-y-4 max-w-4xl">
+<div class="font-headline text-primary-dim text-xs tracking-[0.2em] uppercase">// DEDUPLICATION ENGINE</div>
+<h1 class="font-headline text-4xl font-bold tracking-tight text-on-surface">Duplicate Detection &amp; Audit</h1>
+<p class="font-body text-on-surface-variant text-lg">SHA-256 content hashing — true duplicates caught regardless of filename. <span class="text-primary font-mono">12.4 GB</span> storage saved.</p>
+</div>
+<!-- Top Stats -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+<div class="bg-surface-container-low p-6 rounded-lg border border-outline-variant/20 flex flex-col justify-between h-32 relative overflow-hidden group hover:bg-surface-container transition-colors">
+<div class="absolute -right-4 -top-4 w-24 h-24 bg-primary/5 rounded-full blur-2xl group-hover:bg-primary/10 transition-colors"></div>
+<div class="font-label text-on-surface-variant text-xs tracking-wider uppercase z-10 flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-sm">check_circle</span>
+                        Duplicates Caught
+                    </div>
+<div class="font-headline text-3xl font-bold text-on-surface z-10">341 <span class="text-sm font-body font-normal text-on-surface-variant ml-2">this month</span></div>
+</div>
+<div class="bg-surface-container-low p-6 rounded-lg border border-outline-variant/20 flex flex-col justify-between h-32 relative overflow-hidden group hover:bg-surface-container transition-colors">
+<div class="absolute -right-4 -top-4 w-24 h-24 bg-primary/5 rounded-full blur-2xl group-hover:bg-primary/10 transition-colors"></div>
+<div class="font-label text-on-surface-variant text-xs tracking-wider uppercase z-10 flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-sm">save</span>
+                        Storage Saved
+                    </div>
+<div class="font-headline text-3xl font-bold text-primary z-10">12.4 GB</div>
+</div>
+<div class="bg-surface-container-low p-6 rounded-lg border border-outline-variant/20 flex flex-col justify-between h-32 relative overflow-hidden group hover:bg-surface-container transition-colors">
+<div class="absolute -right-4 -top-4 w-24 h-24 bg-primary/5 rounded-full blur-2xl group-hover:bg-primary/10 transition-colors"></div>
+<div class="font-label text-on-surface-variant text-xs tracking-wider uppercase z-10 flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-sm">verified_user</span>
+                        Silent Passes
+                    </div>
+<div class="font-headline text-3xl font-bold text-on-surface z-10">0 <span class="text-sm font-body font-normal text-on-surface-variant ml-2">errors</span></div>
+</div>
+</div>
+<!-- Main Content Area: Bento Grid -->
+<div class="grid grid-cols-1 xl:grid-cols-3 gap-6">
+<!-- Duplicate Detection Example (Col Span 2) -->
+<div class="xl:col-span-2 bg-surface-container-low rounded-lg border border-outline-variant/20 flex flex-col relative overflow-hidden">
+<div class="p-6 border-b border-outline-variant/20 flex justify-between items-center bg-surface-container/50">
+<h2 class="font-headline text-lg font-bold text-on-surface flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">warning</span>
+                            Duplicate Detected — Example
+                        </h2>
+<span class="px-3 py-1 bg-surface-container-lowest border border-outline-variant/30 rounded font-mono text-xs text-on-surface-variant">SYS_ALERT_04X</span>
+</div>
+<div class="p-8 flex-1 flex flex-col relative">
+<!-- Hash Comparison Visual (Background effect) -->
+<div class="absolute inset-0 flex items-center justify-center pointer-events-none opacity-5">
+<div class="font-mono text-9xl text-primary font-black tracking-tighter">=</div>
+</div>
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-8 relative z-10">
+<!-- Original -->
+<div class="bg-surface-container-lowest border border-outline-variant/20 p-5 rounded">
+<div class="font-label text-xs text-on-surface-variant tracking-wider uppercase mb-4 flex justify-between">
+<span>Original File</span>
+<span class="text-tertiary">14 days ago</span>
+</div>
+<div class="flex items-start gap-4 mb-6">
+<div class="p-3 bg-surface-container-low rounded text-on-surface-variant">
+<span class="material-symbols-outlined text-3xl">description</span>
+</div>
+<div>
+<div class="font-body font-medium text-on-surface break-all">report_Q1_2024_final.xlsx</div>
+<div class="font-mono text-sm text-on-surface-variant mt-1">2.1 MB</div>
+</div>
+</div>
+<div class="bg-surface p-3 rounded border border-outline-variant/10">
+<div class="font-label text-[10px] text-on-surface-variant uppercase mb-1">SHA-256 Hash</div>
+<div class="font-mono text-xs text-primary truncate">3b8c1d4e8f9a2b5c7d0e1f4a9b...</div>
+</div>
+</div>
+<!-- Equals Badge (Absolute Center on Desktop) -->
+<div class="hidden lg:flex absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 z-20 flex-col items-center">
+<div class="w-12 h-12 rounded-full bg-surface-container-high border-2 border-primary flex items-center justify-center text-primary text-2xl font-bold shadow-[0_0_20px_rgba(164,255,185,0.2)]">
+                                    =
+                                </div>
+<div class="mt-2 px-3 py-1 bg-primary/10 border border-primary/30 rounded text-primary font-label text-xs uppercase font-bold tracking-wider backdrop-blur-sm">
+                                    Identical
+                                </div>
+</div>
+<!-- Duplicate -->
+<div class="bg-surface-container-lowest border border-outline-variant/20 p-5 rounded relative overflow-hidden">
+<div class="absolute top-0 right-0 w-2 h-full bg-error/20"></div>
+<div class="font-label text-xs text-on-surface-variant tracking-wider uppercase mb-4 flex justify-between">
+<span class="text-error-dim">Incoming Duplicate</span>
+<span>Just now</span>
+</div>
+<div class="flex items-start gap-4 mb-6">
+<div class="p-3 bg-surface-container-low rounded text-on-surface-variant">
+<span class="material-symbols-outlined text-3xl">description</span>
+</div>
+<div>
+<div class="font-body font-medium text-on-surface break-all">report_Q1_2024.xlsx</div>
+<div class="font-mono text-sm text-on-surface-variant mt-1">2.1 MB</div>
+</div>
+</div>
+<div class="bg-surface p-3 rounded border border-outline-variant/10">
+<div class="font-label text-[10px] text-on-surface-variant uppercase mb-1">SHA-256 Hash</div>
+<div class="font-mono text-xs text-primary truncate">3b8c1d4e8f9a2b5c7d0e1f4a9b...</div>
+</div>
+</div>
+</div>
+<!-- Actions -->
+<div class="mt-8 pt-6 border-t border-outline-variant/20 flex flex-wrap gap-4 items-center justify-between">
+<div class="flex gap-3">
+<button class="px-5 py-2.5 bg-gradient-to-br from-primary to-primary-container text-on-primary-fixed font-bold font-label rounded hover:opacity-90 transition-opacity">Keep Original</button>
+<button class="px-5 py-2.5 bg-transparent border border-outline text-on-surface font-medium font-label rounded hover:border-outline-variant hover:bg-surface-container transition-all">View Diff</button>
+</div>
+<div class="flex gap-3">
+<button class="px-4 py-2.5 text-on-surface-variant text-sm font-label hover:text-on-surface transition-colors">Add to Whitelist</button>
+<button class="px-5 py-2.5 bg-transparent border border-error-dim text-error font-medium font-label rounded hover:bg-error-container/20 transition-colors">Delete Duplicate</button>
+</div>
+</div>
+</div>
+</div>
+<!-- Why SHA-256 Matters -->
+<div class="bg-surface-container-low rounded-lg border border-outline-variant/20 p-6 flex flex-col">
+<h3 class="font-headline text-lg font-bold text-on-surface mb-6 flex items-center gap-2">
+<span class="material-symbols-outlined text-tertiary">fingerprint</span>
+                        Why Hashing Matters
+                    </h3>
+<div class="flex-1 space-y-6">
+<p class="font-body text-sm text-on-surface-variant leading-relaxed">
+                            Filename matching is unreliable. We compute a cryptographic SHA-256 hash for every file to guarantee content identity.
+                        </p>
+<ul class="space-y-4">
+<li class="flex items-start gap-3">
+<span class="material-symbols-outlined text-primary text-xl mt-0.5">check</span>
+<div>
+<div class="font-medium text-on-surface text-sm">Different names - same content</div>
+<div class="font-body text-xs text-on-surface-variant mt-1">Catches 'invoice_final.pdf' vs 'invoice_v2.pdf'</div>
+</div>
+</li>
+<li class="flex items-start gap-3">
+<span class="material-symbols-outlined text-primary text-xl mt-0.5">check</span>
+<div>
+<div class="font-medium text-on-surface text-sm">Compressed differently</div>
+<div class="font-body text-xs text-on-surface-variant mt-1">Identifies identical raw data within zips.</div>
+</div>
+</li>
+<li class="flex items-start gap-3">
+<span class="material-symbols-outlined text-primary text-xl mt-0.5">check</span>
+<div>
+<div class="font-medium text-on-surface text-sm">Renamed/Re-uploaded</div>
+<div class="font-body text-xs text-on-surface-variant mt-1">Catches user re-submissions.</div>
+</div>
+</li>
+<li class="flex items-start gap-3">
+<span class="material-symbols-outlined text-primary text-xl mt-0.5">check</span>
+<div>
+<div class="font-medium text-on-surface text-sm">Forwarded as attachment</div>
+<div class="font-body text-xs text-on-surface-variant mt-1">Strips email metadata to find core document.</div>
+</div>
+</li>
+</ul>
+</div>
+</div>
+</div>
+<!-- Audit Log Table -->
+<div class="bg-surface-container-low rounded-lg border border-outline-variant/20 overflow-hidden flex flex-col">
+<div class="p-5 border-b border-outline-variant/20 bg-surface-container/50 flex justify-between items-center">
+<h3 class="font-headline text-lg font-bold text-on-surface">Categorization Audit Trail</h3>
+<button class="text-primary text-sm font-label font-medium hover:text-primary-container flex items-center gap-1">
+                        Export Log <span class="material-symbols-outlined text-sm">download</span>
+</button>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left font-body text-sm whitespace-nowrap">
+<thead class="bg-surface-container border-b border-outline-variant/20 text-on-surface-variant font-label text-xs uppercase tracking-wider">
+<tr>
+<th class="px-6 py-4 font-medium">Timestamp</th>
+<th class="px-6 py-4 font-medium">File</th>
+<th class="px-6 py-4 font-medium">Rules Checked</th>
+<th class="px-6 py-4 font-medium">Match</th>
+<th class="px-6 py-4 font-medium">Category</th>
+<th class="px-6 py-4 font-medium">Confidence</th>
+<th class="px-6 py-4 font-medium text-right">Action</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant/10 text-on-surface">
+<tr class="hover:bg-surface-container-high transition-colors bg-surface/30">
+<td class="px-6 py-4 font-mono text-xs text-on-surface-variant">2024-05-12 08:14:22</td>
+<td class="px-6 py-4 font-medium">invoice_891.pdf</td>
+<td class="px-6 py-4 text-on-surface-variant">OCR / Regex / Vendor_DB</td>
+<td class="px-6 py-4"><span class="text-primary font-mono text-xs">VND-AcmeCorp</span></td>
+<td class="px-6 py-4"><span class="px-2 py-1 bg-surface-container border border-outline-variant/30 rounded text-xs">Finance</span></td>
+<td class="px-6 py-4"><span class="text-primary font-mono text-xs">99%</span></td>
+<td class="px-6 py-4 text-right"><span class="text-on-surface-variant font-mono text-xs hover:text-primary cursor-pointer">VIEW</span></td>
+</tr>
+<tr class="hover:bg-surface-container-high transition-colors">
+<td class="px-6 py-4 font-mono text-xs text-on-surface-variant">2024-05-12 08:12:05</td>
+<td class="px-6 py-4 font-medium">contract_v3.pdf</td>
+<td class="px-6 py-4 text-on-surface-variant">NLP / Signature_Detect</td>
+<td class="px-6 py-4"><span class="text-tertiary font-mono text-xs">SIG-Found</span></td>
+<td class="px-6 py-4"><span class="px-2 py-1 bg-surface-container border border-outline-variant/30 rounded text-xs">Legal</span></td>
+<td class="px-6 py-4"><span class="text-primary font-mono text-xs">97%</span></td>
+<td class="px-6 py-4 text-right"><span class="text-on-surface-variant font-mono text-xs hover:text-primary cursor-pointer">VIEW</span></td>
+</tr>
+<tr class="hover:bg-surface-container-high transition-colors bg-surface/30">
+<td class="px-6 py-4 font-mono text-xs text-on-surface-variant">2024-05-12 08:10:44</td>
+<td class="px-6 py-4 font-medium text-error-dim">report_Q1.xlsx</td>
+<td class="px-6 py-4 text-on-surface-variant">SHA-256</td>
+<td class="px-6 py-4"><span class="text-error font-mono text-xs">HASH_MATCH</span></td>
+<td class="px-6 py-4">
+<span class="px-2 py-1 bg-error-container/20 border border-error-dim/30 text-error rounded text-xs flex items-center gap-1 w-max">
+<span class="material-symbols-outlined text-[12px]">warning</span> Duplicate
+                                    </span>
+</td>
+<td class="px-6 py-4"><span class="text-error font-mono text-xs">100%</span></td>
+<td class="px-6 py-4 text-right"><span class="text-on-surface-variant font-mono text-xs hover:text-error cursor-pointer">RESOLVE</span></td>
+</tr>
+<tr class="hover:bg-surface-container-high transition-colors">
+<td class="px-6 py-4 font-mono text-xs text-on-surface-variant">2024-05-12 08:05:11</td>
+<td class="px-6 py-4 font-medium">scan_0023.pdf</td>
+<td class="px-6 py-4 text-on-surface-variant">OCR / Low_Quality</td>
+<td class="px-6 py-4"><span class="text-on-surface-variant font-mono text-xs">NO_MATCH</span></td>
+<td class="px-6 py-4">
+<span class="px-2 py-1 bg-surface-container border border-outline-variant/30 text-on-surface-variant rounded text-xs flex items-center gap-1 w-max">
+<span class="material-symbols-outlined text-[12px]">hourglass_empty</span> Queue
+                                    </span>
+</td>
+<td class="px-6 py-4"><span class="text-on-surface-variant font-mono text-xs">45%</span></td>
+<td class="px-6 py-4 text-right"><span class="text-on-surface-variant font-mono text-xs hover:text-primary cursor-pointer">REVIEW</span></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<!-- Footer Spacing -->
+<div class="h-12"></div>
+</div>
+</main>
+</body></html>

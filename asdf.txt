@@ -1,0 +1,42 @@
+For Hexaview/Adobe, the **content of the LWD email matters much more than fancy formatting**.
+
+Ideally, the email should have:
+
+✅ HR's official email address (e.g. `@infraxera.com`)
+✅ Your full name
+✅ Statement that resignation is accepted
+✅ Last Working Day (30 June 2026)
+✅ HR name and designation in signature
+✅ Company name (Infraxera)
+
+Nice to have, but not mandatory:
+
+* Company logo in email signature
+* Company address
+* Contact number
+* Website
+
+Example:
+
+```text
+Subject: Confirmation of Resignation Acceptance and Last Working Day
+
+Dear Swastik,
+
+This is to confirm that your resignation has been accepted and you are currently serving your notice period with Infraxera.
+
+Your last working day with the organization will be 30 June 2026.
+
+We appreciate your contributions during your tenure and wish you success in your future endeavors.
+
+Regards,
+
+Ankush Sachan
+Human Resources
+Infraxera
+www.infraxera.com
+```
+
+That is already sufficient for most recruiters.
+
+The **biggest authenticity signal** is not the logo—it's that the email comes from an official `@infraxera.com` HR email account. A plain email from an official company domain is usually accepted during recruitment.

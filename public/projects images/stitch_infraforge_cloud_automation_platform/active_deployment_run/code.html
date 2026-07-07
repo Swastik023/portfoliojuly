@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>InfraForge - Run #1848</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&amp;family=JetBrains+Mono:wght@400;500;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+  tailwind.config = {
+    darkMode: "class",
+    theme: {
+      extend: {
+        "colors": {
+                "surface-container-low": "#1c1b1b",
+                "surface-tint": "#00e479",
+                "on-error": "#690005",
+                "on-primary": "#003919",
+                "on-secondary-fixed": "#1b1c1c",
+                "on-secondary": "#303031",
+                "surface-container-highest": "#353534",
+                "outline": "#849585",
+                "on-tertiary": "#3d2f00",
+                "background": "#131313",
+                "primary-container": "#00ff88",
+                "primary-fixed-dim": "#00e479",
+                "on-secondary-container": "#b5b5b5",
+                "secondary-container": "#464747",
+                "surface": "#131313",
+                "tertiary-container": "#ffdb79",
+                "on-surface": "#e5e2e1",
+                "primary": "#f1ffef",
+                "inverse-surface": "#e5e2e1",
+                "surface-container-high": "#2a2a2a",
+                "on-primary-fixed": "#00210c",
+                "secondary-fixed-dim": "#c7c6c6",
+                "surface-bright": "#3a3939",
+                "surface-dim": "#131313",
+                "on-error-container": "#ffdad6",
+                "on-tertiary-container": "#795f01",
+                "tertiary-fixed-dim": "#e5c364",
+                "surface-variant": "#353534",
+                "tertiary": "#fffaf7",
+                "on-background": "#e5e2e1",
+                "surface-container-lowest": "#0e0e0e",
+                "secondary": "#c7c6c6",
+                "on-primary-fixed-variant": "#005228",
+                "surface-container": "#201f1f",
+                "primary-fixed": "#60ff99",
+                "error": "#ffb4ab",
+                "on-primary-container": "#007139",
+                "inverse-primary": "#006d37",
+                "inverse-on-surface": "#313030",
+                "error-container": "#93000a",
+                "outline-variant": "#3b4b3d",
+                "on-tertiary-fixed": "#241a00",
+                "on-tertiary-fixed-variant": "#584400",
+                "secondary-fixed": "#e3e2e2",
+                "tertiary-fixed": "#ffe08d",
+                "on-secondary-fixed-variant": "#464747",
+                "on-surface-variant": "#b9cbb9"
+        },
+        "borderRadius": {
+                "DEFAULT": "0.125rem",
+                "lg": "0.25rem",
+                "xl": "0.5rem",
+                "full": "0.75rem"
+        },
+        "spacing": {},
+        "fontFamily": {
+                "headline": [
+                        "Inter"
+                ],
+                "body": [
+                        "Inter"
+                ],
+                "label": [
+                        "Inter"
+                ]
+        }
+},
+    },
+  }
+</script>
+<style>
+  body {
+    font-family: 'Inter', sans-serif;
+  }
+  .tech-mono {
+    font-family: 'JetBrains Mono', monospace;
+  }
+</style>
+</head>
+<body class="bg-background text-on-surface min-h-screen flex flex-col selection:bg-primary-container selection:text-on-primary">
+<!-- TopNavBar -->
+<nav class="bg-[#0d0d0d] docked full-width top-0 z-50 h-16 flex justify-between items-center px-6 w-full hidden md:flex" style="box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);">
+<div class="flex items-center gap-8">
+<div class="text-xl font-black text-white tracking-tight">InfraForge</div>
+<div class="flex gap-6 items-center">
+<a class="text-gray-400 hover:text-white transition-colors hover:bg-[#1c1b1b] hover:text-[#00ff88] px-3 py-2 rounded-DEFAULT scale-98 duration-150 transition-all font-bold text-sm" href="#">Workspaces</a>
+<a class="text-[#00ff88] border-b-2 border-[#00ff88] pb-1 hover:bg-[#1c1b1b] hover:text-[#00ff88] px-3 py-2 rounded-DEFAULT scale-98 duration-150 transition-all font-bold text-sm" href="#">Runs</a>
+<a class="text-gray-400 hover:text-white transition-colors hover:bg-[#1c1b1b] hover:text-[#00ff88] px-3 py-2 rounded-DEFAULT scale-98 duration-150 transition-all font-bold text-sm" href="#">Registry</a>
+<a class="text-gray-400 hover:text-white transition-colors hover:bg-[#1c1b1b] hover:text-[#00ff88] px-3 py-2 rounded-DEFAULT scale-98 duration-150 transition-all font-bold text-sm" href="#">Cost Analysis</a>
+<a class="text-gray-400 hover:text-white transition-colors hover:bg-[#1c1b1b] hover:text-[#00ff88] px-3 py-2 rounded-DEFAULT scale-98 duration-150 transition-all font-bold text-sm" href="#">Security</a>
+<a class="text-gray-400 hover:text-white transition-colors hover:bg-[#1c1b1b] hover:text-[#00ff88] px-3 py-2 rounded-DEFAULT scale-98 duration-150 transition-all font-bold text-sm" href="#">Settings</a>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<div class="bg-surface-container-low rounded-full px-3 py-1.5 flex items-center gap-2 border border-outline-variant/20">
+<span class="material-symbols-outlined text-outline text-sm">search</span>
+<input class="bg-transparent border-none focus:ring-0 text-sm w-32 placeholder-outline text-on-surface p-0" placeholder="Search..." type="text"/>
+</div>
+<div class="flex items-center gap-2 bg-surface-container-low px-3 py-1.5 rounded-full border border-outline-variant/20 cursor-pointer hover:bg-surface-container-high transition-colors">
+<img alt="Organization Avatar" class="w-6 h-6 rounded-full object-cover" data-alt="close up of abstract dark metallic mesh with subtle neon green lighting reflecting off the surface" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAAL04DqPB1Ko5DJZ-M5qFg6wlEVNt5sN9K7SsrSaTX6b1bMPC40m4Soncxv6egFZQ6XMjQA7TxOEWhuIdrrXCXFiADNqf8j4C1eeWjvtHL0emg-6P1OlhluZcoZQMneqCzDI4qQZ5zj6utbBY_1TCJlykc2jVaAL3YkxpBQxbYuH1o5zQViRtUoXVJpHJnUeE71r7JhuG7KXFyCMq--7Y5fbwX6i02cB0V8AKJmzkJC6FH7XzS-sPobXH3cx9_XmK0D4t9AR2e5JUP"/>
+<span class="text-sm font-semibold tech-mono">infoz-devops</span>
+</div>
+</div>
+</nav>
+<div class="flex flex-1 overflow-hidden h-[calc(100vh-4rem)]">
+<!-- SideNavBar -->
+<aside class="bg-[#0d0d0d] docked left-0 h-full w-[240px] flex flex-col py-4 gap-y-6 hidden md:flex z-40 border-r border-surface-container-low" style="box-shadow: 0px 20px 40px rgba(0,0,0,0.4);">
+<div class="px-6 pb-4 mb-2 flex items-center gap-3">
+<div class="w-8 h-8 rounded bg-surface-container-highest flex items-center justify-center border border-outline-variant/20">
+<span class="material-symbols-outlined text-primary-container text-lg">layers</span>
+</div>
+<div>
+<div class="text-[0.65rem] font-bold tracking-wider text-outline uppercase">WORKSPACES</div>
+<div class="text-sm font-bold text-white">InfraForge</div>
+</div>
+</div>
+<nav class="flex-1 flex flex-col gap-1 px-4 overflow-y-auto">
+<div class="text-[0.65rem] font-bold tracking-wider text-outline uppercase px-2 mb-2 mt-4">RECENT RUNS</div>
+<a class="flex items-center gap-3 py-2 px-2 rounded-DEFAULT text-gray-500 pl-2 hover:text-[#00ff88] hover:bg-[#201f1f] transition-all gentle-glow-on-hover group" href="#">
+<span class="material-symbols-outlined text-[1.1rem] group-hover:text-primary-container transition-colors">space_dashboard</span>
+<span class="tech-mono text-xs">Workspaces</span>
+</a>
+<a class="flex items-center gap-3 py-2 px-2 rounded-DEFAULT text-[#00ff88] font-bold border-l-2 border-[#00ff88] pl-2 hover:bg-[#201f1f] transition-all gentle-glow-on-hover bg-surface-container-low/50" href="#">
+<span class="material-symbols-outlined text-[1.1rem]">terminal</span>
+<span class="tech-mono text-xs">Recent Runs</span>
+</a>
+<a class="flex items-center gap-3 py-2 px-2 rounded-DEFAULT text-gray-500 pl-2 hover:text-[#00ff88] hover:bg-[#201f1f] transition-all gentle-glow-on-hover group" href="#">
+<span class="material-symbols-outlined text-[1.1rem] group-hover:text-primary-container transition-colors">account_tree</span>
+<span class="tech-mono text-xs">Infrastructure</span>
+</a>
+<a class="flex items-center gap-3 py-2 px-2 rounded-DEFAULT text-gray-500 pl-2 hover:text-[#00ff88] hover:bg-[#201f1f] transition-all gentle-glow-on-hover group" href="#">
+<span class="material-symbols-outlined text-[1.1rem] group-hover:text-primary-container transition-colors">layers</span>
+<span class="tech-mono text-xs">Templates</span>
+</a>
+<a class="flex items-center gap-3 py-2 px-2 rounded-DEFAULT text-gray-500 pl-2 hover:text-[#00ff88] hover:bg-[#201f1f] transition-all gentle-glow-on-hover group" href="#">
+<span class="material-symbols-outlined text-[1.1rem] group-hover:text-primary-container transition-colors">vpn_key</span>
+<span class="tech-mono text-xs">API Keys</span>
+</a>
+<a class="flex items-center gap-3 py-2 px-2 rounded-DEFAULT text-gray-500 pl-2 hover:text-[#00ff88] hover:bg-[#201f1f] transition-all gentle-glow-on-hover group" href="#">
+<span class="material-symbols-outlined text-[1.1rem] group-hover:text-primary-container transition-colors">list_alt</span>
+<span class="tech-mono text-xs">Logs</span>
+</a>
+<div class="mt-6 px-2">
+<button class="w-full bg-surface-container-highest border-t-2 border-primary-container text-primary-container py-2 rounded-lg text-xs font-bold hover:bg-surface-container-high transition-colors shadow-[0_4px_12px_rgba(0,255,136,0.1)] flex items-center justify-center gap-2">
+<span class="material-symbols-outlined text-sm">add</span>
+                     Deploy New Node
+                 </button>
+</div>
+<div class="mt-auto pt-6 border-t border-surface-container-low">
+<a class="flex items-center gap-3 py-2 px-2 rounded-DEFAULT text-gray-500 hover:text-white hover:bg-surface-container-low transition-colors group" href="#">
+<span class="material-symbols-outlined text-[1.1rem] group-hover:text-white transition-colors">help</span>
+<span class="text-xs font-medium">Support</span>
+</a>
+<a class="flex items-center gap-3 py-2 px-2 rounded-DEFAULT text-gray-500 hover:text-white hover:bg-surface-container-low transition-colors group" href="#">
+<span class="material-symbols-outlined text-[1.1rem] group-hover:text-white transition-colors">description</span>
+<span class="text-xs font-medium">Documentation</span>
+</a>
+</div>
+</nav>
+</aside>
+<!-- Main Content Canvas -->
+<main class="flex-1 overflow-y-auto bg-surface p-6 lg:p-10 flex flex-col gap-8">
+<!-- Run Header -->
+<header class="flex flex-col gap-4">
+<div class="flex justify-between items-start">
+<div class="flex items-center gap-4">
+<div class="bg-primary-container/10 border border-primary-container/30 px-3 py-1 rounded-full flex items-center gap-2">
+<div class="w-2 h-2 rounded-full bg-primary-fixed animate-pulse"></div>
+<span class="text-primary-container font-bold text-xs uppercase tracking-wider">APPLYING</span>
+</div>
+<h1 class="text-3xl font-bold text-white tracking-tight">Run #1848 <span class="text-outline font-normal">— production</span></h1>
+</div>
+<div class="flex gap-3">
+<button class="bg-surface-container-low border border-outline-variant/30 text-on-surface px-4 py-2 rounded-lg text-sm font-semibold hover:bg-surface-container-highest transition-colors flex items-center gap-2">
+<span class="material-symbols-outlined text-sm">cancel</span> Cancel Run
+                    </button>
+</div>
+</div>
+<div class="flex items-center gap-3 text-sm text-outline border-l-2 border-outline-variant/50 pl-4 py-1">
+<span class="material-symbols-outlined text-[1rem]">commit</span>
+<span class="tech-mono text-on-surface">feat: add auto-scaling worker nodes</span>
+<span class="tech-mono text-xs opacity-70">(swastik@infoz.io)</span>
+</div>
+</header>
+<!-- Pipeline Status -->
+<section class="bg-surface-container-lowest p-6 rounded-xl border border-surface-container-low relative overflow-hidden">
+<div class="absolute top-0 left-0 h-1 bg-surface-container-low w-full">
+<div class="h-full bg-primary-container w-[67%] transition-all duration-1000 ease-in-out shadow-[0_0_10px_rgba(0,255,136,0.5)]"></div>
+</div>
+<div class="flex justify-between items-center relative z-10">
+<!-- Stage 1 -->
+<div class="flex flex-col items-center gap-2 flex-1">
+<div class="w-10 h-10 rounded-full bg-surface-container-high border border-outline-variant/30 flex items-center justify-center text-primary-container">
+<span class="material-symbols-outlined">check</span>
+</div>
+<span class="text-xs font-bold text-on-surface uppercase tracking-wider">Plan</span>
+</div>
+<!-- Line -->
+<div class="h-px bg-outline-variant/30 flex-1 hidden md:block"></div>
+<!-- Stage 2 -->
+<div class="flex flex-col items-center gap-2 flex-1">
+<div class="w-10 h-10 rounded-full bg-surface-container-high border border-outline-variant/30 flex items-center justify-center text-primary-container">
+<span class="material-symbols-outlined">check</span>
+</div>
+<span class="text-xs font-bold text-on-surface uppercase tracking-wider">Security</span>
+</div>
+<!-- Line -->
+<div class="h-px bg-outline-variant/30 flex-1 hidden md:block"></div>
+<!-- Stage 3 -->
+<div class="flex flex-col items-center gap-2 flex-1 relative">
+<div class="absolute -inset-2 bg-primary-container/5 rounded-full blur-md"></div>
+<div class="w-10 h-10 rounded-full bg-surface-container-highest border border-primary-container shadow-[0_0_15px_rgba(0,255,136,0.2)] flex items-center justify-center text-primary-container relative z-10">
+<span class="material-symbols-outlined animate-spin" style="font-variation-settings: 'FILL' 1;">sync</span>
+</div>
+<span class="text-xs font-bold text-primary-container uppercase tracking-wider">Apply</span>
+</div>
+<!-- Line -->
+<div class="h-px bg-outline-variant/30 flex-1 hidden md:block"></div>
+<!-- Stage 4 -->
+<div class="flex flex-col items-center gap-2 flex-1 opacity-50">
+<div class="w-10 h-10 rounded-full bg-surface border border-outline-variant/30 flex items-center justify-center text-outline">
+<span class="material-symbols-outlined">pending</span>
+</div>
+<span class="text-xs font-bold text-outline uppercase tracking-wider">Verify</span>
+</div>
+</div>
+</section>
+<!-- Bento Grid Layout -->
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+<!-- Main Content Area (Left 2 columns) -->
+<div class="lg:col-span-2 flex flex-col gap-6">
+<!-- Live Log Terminal -->
+<div class="bg-[#050505] rounded-xl border border-surface-container-low flex flex-col h-[400px] overflow-hidden">
+<div class="bg-surface-container-lowest px-4 py-2 border-b border-surface-container-low flex justify-between items-center">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-outline text-sm">terminal</span>
+<span class="text-xs font-bold text-outline uppercase tracking-wider">Live Log</span>
+</div>
+<div class="flex gap-2">
+<div class="w-2 h-2 rounded-full bg-surface-container-highest"></div>
+<div class="w-2 h-2 rounded-full bg-surface-container-highest"></div>
+<div class="w-2 h-2 rounded-full bg-surface-container-highest"></div>
+</div>
+</div>
+<div class="p-4 overflow-y-auto flex-1 tech-mono text-sm leading-relaxed text-outline">
+<div class="text-outline">Initializing backend...</div>
+<div class="text-outline">Successfully configured the backend "s3"! Terraform will automatically use this backend unless the backend configuration changes.</div>
+<br/>
+<div class="text-primary-container">aws_autoscaling_policy.scale_down: Modifying... [id=scale-down-policy]</div>
+<div class="text-outline-variant pl-4">adjustment_type: "ChangeInCapacity"</div>
+<div class="text-outline-variant pl-4">cooldown:        "300"</div>
+<div class="text-primary-container">aws_autoscaling_policy.scale_down: Modifications complete after 2s [id=scale-down-policy]</div>
+<br/>
+<div class="flex items-start gap-3">
+<div class="w-1 bg-primary-container h-5 mt-1 rounded-full animate-pulse"></div>
+<div>
+<div class="text-white">aws_eks_node_group.workers: Modifying... [id=eks-worker-group]</div>
+<div class="text-outline-variant pl-4">scaling_config.0.desired_size: "3" =&gt; "5"</div>
+<div class="text-outline-variant pl-4">scaling_config.0.max_size:     "5" =&gt; "10"</div>
+<div class="text-primary-container animate-pulse mt-1">Still modifying... [10s elapsed]</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Resources Table -->
+<div class="bg-surface-container-lowest rounded-xl border border-surface-container-low overflow-hidden">
+<div class="px-6 py-4 border-b border-surface-container-low flex justify-between items-center bg-surface-container-low/30">
+<h3 class="text-sm font-bold text-on-surface uppercase tracking-wider">Resources to Apply</h3>
+<span class="text-xs tech-mono text-outline">2 to add, 1 to change, 0 to destroy</span>
+</div>
+<div class="flex flex-col">
+<!-- Row 1 -->
+<div class="px-6 py-3 flex items-center justify-between border-b border-surface-container-low/50 hover:bg-surface-container-low/20 transition-colors">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-primary-container text-sm animate-spin">sync</span>
+<span class="tech-mono text-sm text-white">aws_eks_node_group.workers</span>
+</div>
+<span class="text-xs font-semibold text-primary-container bg-primary-container/10 px-2 py-0.5 rounded">modifying</span>
+</div>
+<!-- Row 2 -->
+<div class="px-6 py-3 flex items-center justify-between border-b border-surface-container-low/50 hover:bg-surface-container-low/20 transition-colors bg-surface-container-low/10">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-outline text-sm">check_circle</span>
+<span class="tech-mono text-sm text-outline">aws_autoscaling_policy.scale_up</span>
+</div>
+<span class="text-xs font-semibold text-outline bg-surface-container-high px-2 py-0.5 rounded">done</span>
+</div>
+<!-- Row 3 -->
+<div class="px-6 py-3 flex items-center justify-between hover:bg-surface-container-low/20 transition-colors">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-outline text-sm">check_circle</span>
+<span class="tech-mono text-sm text-outline">aws_autoscaling_policy.scale_down</span>
+</div>
+<span class="text-xs font-semibold text-outline bg-surface-container-high px-2 py-0.5 rounded">done</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Right Panel (Sidebar info) -->
+<div class="flex flex-col gap-6">
+<!-- Environment Health -->
+<div class="bg-surface-container-lowest rounded-xl border border-surface-container-low p-6">
+<h3 class="text-sm font-bold text-on-surface uppercase tracking-wider mb-4 flex items-center gap-2">
+<span class="material-symbols-outlined text-outline text-sm">health_and_safety</span>
+                        Environment Health
+                    </h3>
+<div class="flex flex-col gap-3">
+<div class="flex justify-between items-center">
+<span class="text-sm text-outline">API Server</span>
+<div class="flex items-center gap-2">
+<div class="w-1.5 h-1.5 rounded-full bg-primary-fixed"></div>
+<span class="text-xs font-semibold text-primary-container">Healthy</span>
+</div>
+</div>
+<div class="flex justify-between items-center">
+<span class="text-sm text-outline">Worker Nodes</span>
+<div class="flex items-center gap-2">
+<div class="w-1.5 h-1.5 rounded-full bg-primary-fixed"></div>
+<span class="text-xs font-semibold text-primary-container">Healthy</span>
+</div>
+</div>
+<div class="flex justify-between items-center">
+<span class="text-sm text-outline">Load Balancer</span>
+<div class="flex items-center gap-2">
+<div class="w-1.5 h-1.5 rounded-full bg-primary-fixed"></div>
+<span class="text-xs font-semibold text-primary-container">Healthy</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Cost Impact -->
+<div class="bg-surface-container-lowest rounded-xl border border-surface-container-low p-6 relative overflow-hidden group">
+<div class="absolute -right-4 -top-4 opacity-5 group-hover:opacity-10 transition-opacity">
+<span class="material-symbols-outlined text-8xl text-primary-container">payments</span>
+</div>
+<h3 class="text-sm font-bold text-on-surface uppercase tracking-wider mb-2">Cost Impact</h3>
+<div class="text-3xl font-black text-white tracking-tight mb-1">+$0.00 <span class="text-sm font-normal text-outline">/mo</span></div>
+<p class="text-xs text-outline tech-mono">run delta</p>
+</div>
+<!-- Security Scan -->
+<div class="bg-surface-container-lowest rounded-xl border border-surface-container-low p-6 bg-gradient-to-br from-surface-container-lowest to-surface-container-low/50">
+<div class="flex items-start justify-between mb-4">
+<div class="w-10 h-10 rounded bg-surface-container-high border border-outline-variant/30 flex items-center justify-center text-primary-container">
+<span class="material-symbols-outlined">security</span>
+</div>
+<span class="text-xs font-bold text-primary-container bg-primary-container/10 px-2 py-1 rounded border border-primary-container/20">PASSED</span>
+</div>
+<h4 class="text-sm font-bold text-white mb-1">tfsec Run #1848</h4>
+<p class="text-xs text-outline tech-mono">Clean scan. 0 critical, 0 high issues.</p>
+</div>
+</div>
+</div>
+<!-- Bottom Strip -->
+<footer class="flex flex-wrap gap-4 pt-4 border-t border-surface-container-low mt-auto">
+<div class="flex items-center gap-2 bg-surface-container-low px-3 py-1.5 rounded-md border border-outline-variant/20">
+<span class="material-symbols-outlined text-outline text-sm">radar</span>
+<span class="text-xs font-semibold text-outline">Drift:</span>
+<span class="text-xs font-bold text-primary-container">Clean</span>
+</div>
+<div class="flex items-center gap-2 bg-surface-container-low px-3 py-1.5 rounded-md border border-outline-variant/20">
+<span class="material-symbols-outlined text-outline text-sm">lock</span>
+<span class="text-xs font-semibold text-outline">State Lock:</span>
+<span class="text-xs font-bold text-primary-container">Safe</span>
+</div>
+</footer>
+</main>
+</div>
+</body></html>

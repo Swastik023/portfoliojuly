@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>FlowMail - Sequence Builder</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&amp;family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        .font-headline { font-family: 'Space Grotesk', sans-serif; }
+        .font-body { font-family: 'Inter', sans-serif; }
+        .font-mono { font-family: 'JetBrains Mono', monospace; }
+        /* Ghost Border utility */
+        .ghost-border { border: 1px solid rgba(59, 75, 61, 0.15); } /* outline-variant at 15% */
+        
+        /* Node connection lines */
+        .node-connector {
+            position: absolute;
+            left: 50%;
+            top: 100%;
+            width: 2px;
+            height: 32px;
+            background-color: rgba(59, 75, 61, 0.4); /* outline-variant */
+            transform: translateX(-50%);
+            z-index: 0;
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "surface-container": "#201f1f",
+                      "inverse-on-surface": "#313030",
+                      "primary-fixed-dim": "#00e479",
+                      "on-error": "#690005",
+                      "on-surface": "#e5e2e1",
+                      "tertiary-fixed": "#ffe08d",
+                      "surface-container-low": "#1c1b1b",
+                      "secondary": "#7eda96",
+                      "on-primary-container": "#007139",
+                      "secondary-fixed": "#9af7b0",
+                      "surface-dim": "#131313",
+                      "on-background": "#e5e2e1",
+                      "background": "#131313",
+                      "on-secondary-fixed": "#00210c",
+                      "tertiary": "#fffaf7",
+                      "on-error-container": "#ffdad6",
+                      "on-primary-fixed-variant": "#005228",
+                      "on-secondary": "#003919",
+                      "on-secondary-fixed-variant": "#005228",
+                      "inverse-surface": "#e5e2e1",
+                      "error-container": "#93000a",
+                      "surface-variant": "#353534",
+                      "on-tertiary-fixed-variant": "#584400",
+                      "primary": "#f1ffef",
+                      "error": "#ffb4ab",
+                      "primary-fixed": "#60ff99",
+                      "surface-container-high": "#2a2a2a",
+                      "outline": "#849585",
+                      "on-tertiary-container": "#795f01",
+                      "on-primary-fixed": "#00210c",
+                      "surface-container-lowest": "#0e0e0e",
+                      "secondary-container": "#027038",
+                      "surface-tint": "#00e479",
+                      "inverse-primary": "#006d37",
+                      "on-tertiary": "#3d2f00",
+                      "on-primary": "#003919",
+                      "tertiary-fixed-dim": "#e5c364",
+                      "primary-container": "#00ff88",
+                      "surface-container-highest": "#353534",
+                      "outline-variant": "#3b4b3d",
+                      "tertiary-container": "#ffdb79",
+                      "on-tertiary-fixed": "#241a00",
+                      "on-secondary-container": "#94f0ab",
+                      "surface-bright": "#3a3939",
+                      "surface": "#131313",
+                      "secondary-fixed-dim": "#7eda96",
+                      "on-surface-variant": "#b9cbb9"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.125rem",
+                      "lg": "0.25rem",
+                      "xl": "0.5rem",
+                      "full": "0.75rem"
+              },
+              "spacing": {},
+              "fontFamily": {
+                      "headline": ["Space Grotesk"],
+                      "body": ["Inter"],
+                      "label": ["Inter"],
+                      "mono": ["JetBrains Mono"]
+              }
+            },
+          },
+        }
+    </script>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased min-h-screen flex flex-col selection:bg-primary-container selection:text-on-primary-container">
+<!-- TopNavBar -->
+<nav class="bg-[#131313]/80 backdrop-blur-xl docked full-width top-0 z-50 border-b border-white/5 flex justify-between items-center px-6 py-4 w-full">
+<div class="flex items-center gap-8">
+<div class="text-2xl font-bold tracking-tighter text-[#00ff88] font-['Space_Grotesk']">
+                FlowMail
+            </div>
+<div class="hidden md:flex items-center gap-6">
+<a class="text-neutral-400 hover:text-[#00ff88] transition-colors duration-200 font-['Space_Grotesk'] tracking-tight" href="#">Dashboard</a>
+<a class="text-[#00ff88] font-bold font-['Space_Grotesk'] tracking-tight" href="#">Automations</a>
+<a class="text-neutral-400 hover:text-[#00ff88] transition-colors duration-200 font-['Space_Grotesk'] tracking-tight" href="#">Audience</a>
+<a class="text-neutral-400 hover:text-[#00ff88] transition-colors duration-200 font-['Space_Grotesk'] tracking-tight" href="#">Analytics</a>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<button class="text-neutral-400 hover:text-[#00ff88] transition-colors duration-200 flex items-center justify-center">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+</button>
+<button class="text-neutral-400 hover:text-[#00ff88] transition-colors duration-200 flex items-center justify-center">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+</button>
+<div class="w-8 h-8 rounded-full overflow-hidden bg-surface-container-high border border-outline-variant">
+<img alt="User profile" class="w-full h-full object-cover" data-alt="close up professional headshot of a person with neutral lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA_48WKb1JdTH67hA-3ubFhFCnCoEr14njcP404sTZo4RUEd_HZOFTeHy8gndBht1tOmQcGGbaSlX4NC67wsRkUeoUm4VPdJ9SA3SxAmdbOQQxb3YO93zrFKA7VJT8-69wx8h637VTRYsngSGikVUNO4v3ADtaRWauibIehKTu7WQKkFKBr2sSmWvLrrbQsBgsxuc9a3g-273RTlm0gZptlvKKDHHZ7om4JB2M7esE6rsBs1MTqXXnE_oNnThY8MCvwH3oBrKADY6Q"/>
+</div>
+</div>
+</nav>
+<!-- Main Content Canvas -->
+<main class="flex-grow flex flex-col p-6 gap-6 md:pl-12 lg:pl-16">
+<!-- Top Metrics Row -->
+<section class="grid grid-cols-2 md:grid-cols-5 gap-4">
+<div class="bg-surface-container-high p-5 rounded-lg ghost-border flex flex-col gap-1">
+<span class="text-sm tracking-widest text-on-surface-variant font-medium">Emails Sent Today</span>
+<span class="font-headline text-3xl font-bold text-on-surface">4,821</span>
+</div>
+<div class="bg-surface-container-high p-5 rounded-lg ghost-border flex flex-col gap-1">
+<span class="text-sm tracking-widest text-on-surface-variant font-medium">Delivery Rate</span>
+<span class="font-headline text-3xl font-bold text-primary-container">99.4%</span>
+</div>
+<div class="bg-surface-container-high p-5 rounded-lg ghost-border flex flex-col gap-1">
+<span class="text-sm tracking-widest text-on-surface-variant font-medium">Duplicate Sends</span>
+<span class="font-headline text-3xl font-bold text-on-surface">0</span>
+</div>
+<div class="bg-surface-container-high p-5 rounded-lg ghost-border flex flex-col gap-1">
+<span class="text-sm tracking-widest text-on-surface-variant font-medium">Avg Trigger Time</span>
+<span class="font-headline text-3xl font-bold text-on-surface">18s</span>
+</div>
+<div class="bg-surface-container-high p-5 rounded-lg ghost-border flex flex-col gap-1">
+<span class="text-sm tracking-widest text-on-surface-variant font-medium">Open Rate</span>
+<span class="font-headline text-3xl font-bold text-on-surface">42.3%</span>
+</div>
+</section>
+<!-- Two Column Layout -->
+<div class="flex flex-col lg:flex-row gap-6 flex-grow">
+<!-- LEFT: Sequence Builder (45%) -->
+<div class="w-full lg:w-[45%] flex flex-col gap-4">
+<header class="flex justify-between items-center bg-surface-container-low p-4 rounded-lg ghost-border">
+<h2 class="font-headline text-xl font-semibold text-on-surface">User Onboarding Sequence</h2>
+<div class="flex gap-2">
+<button class="bg-surface-container-highest text-on-surface px-3 py-1.5 rounded text-sm font-medium hover:bg-surface-variant transition-colors">Edit Settings</button>
+<button class="bg-primary-container text-on-primary-container px-4 py-1.5 rounded text-sm font-bold flex items-center gap-1 hover:bg-primary-fixed transition-colors">
+<span class="material-symbols-outlined text-[18px]">play_arrow</span> Publish
+                        </button>
+</div>
+</header>
+<div class="flex-grow bg-surface-container-low rounded-lg ghost-border p-8 flex flex-col items-center relative overflow-y-auto">
+<!-- Builder Canvas -->
+<div class="relative w-full max-w-sm flex flex-col items-center gap-8 pb-12">
+<!-- Box 1: Trigger -->
+<div class="relative w-full z-10">
+<div class="bg-surface-bright rounded-xl p-4 shadow-[0_24px_48px_rgba(0,0,0,0.4)] border border-outline-variant/30 flex items-start gap-4">
+<div class="bg-surface-container w-10 h-10 rounded flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-primary-container">bolt</span>
+</div>
+<div>
+<div class="text-xs text-on-surface-variant font-bold uppercase tracking-wider mb-1">Trigger</div>
+<div class="font-mono text-sm text-secondary-fixed">user_signup</div>
+</div>
+</div>
+<div class="node-connector"></div>
+</div>
+<!-- Box 2: Email -->
+<div class="relative w-full z-10">
+<div class="bg-surface-bright rounded-xl p-4 shadow-[0_24px_48px_rgba(0,0,0,0.4)] border-l-2 border-primary-container flex items-start gap-4">
+<div class="bg-surface-container w-10 h-10 rounded flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-on-surface">mail</span>
+</div>
+<div>
+<div class="text-xs text-on-surface-variant font-bold uppercase tracking-wider mb-1">Send Email</div>
+<div class="font-body text-sm font-medium text-on-surface">Welcome Email</div>
+</div>
+</div>
+<div class="node-connector"></div>
+</div>
+<!-- Box 3: Condition -->
+<div class="relative w-full z-10">
+<div class="bg-surface-container-highest rounded-xl p-4 border border-outline-variant/50 flex flex-col items-center gap-2">
+<span class="material-symbols-outlined text-tertiary-fixed text-3xl">change_history</span>
+<div class="text-center">
+<div class="text-xs text-on-surface-variant font-bold uppercase tracking-wider mb-1">Condition</div>
+<div class="font-body text-sm text-on-surface">Has logged in within 3 days?</div>
+</div>
+<div class="flex gap-4 w-full mt-2">
+<div class="flex-1 border-t border-outline-variant/40 relative pt-2 text-center text-xs text-on-surface-variant font-medium">Yes</div>
+<div class="flex-1 border-t border-outline-variant/40 relative pt-2 text-center text-xs text-on-surface-variant font-medium">No</div>
+</div>
+</div>
+<div class="node-connector"></div>
+</div>
+<!-- Box 4: Email (No Branch) -->
+<div class="relative w-full z-10">
+<div class="bg-surface-bright rounded-xl p-4 shadow-[0_24px_48px_rgba(0,0,0,0.4)] border border-outline-variant/30 flex items-start gap-4 ml-8">
+<div class="bg-surface-container w-10 h-10 rounded flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-on-surface">forward_to_inbox</span>
+</div>
+<div>
+<div class="text-xs text-on-surface-variant font-bold uppercase tracking-wider mb-1">Send Email</div>
+<div class="font-body text-sm font-medium text-on-surface">Check-in + Pro Tip</div>
+</div>
+</div>
+</div>
+<!-- Add Node Button -->
+<button class="w-10 h-10 rounded-full bg-surface-container-high border border-outline-variant border-dashed flex items-center justify-center text-on-surface-variant hover:text-primary-container hover:border-primary-container transition-colors z-10 mt-4">
+<span class="material-symbols-outlined">add</span>
+</button>
+</div>
+</div>
+<!-- Idempotency Panel -->
+<div class="bg-surface-container-low p-4 rounded-lg ghost-border flex items-center justify-between">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-on-surface-variant">lock</span>
+<div>
+<div class="font-body text-sm font-semibold text-on-surface">Idempotency Key Active</div>
+<div class="text-xs text-on-surface-variant mt-0.5">Prevents duplicate runs for same entity.</div>
+</div>
+</div>
+<div class="bg-[#003919] text-primary-container px-3 py-1 rounded text-xs font-bold tracking-wider uppercase border border-primary-container/20">
+                        Active
+                    </div>
+</div>
+</div>
+<!-- RIGHT: Event Stream (55%) -->
+<div class="w-full lg:w-[55%] flex flex-col gap-4 h-full">
+<header class="flex justify-between items-center bg-surface-container-low p-4 rounded-lg ghost-border">
+<div class="flex items-center gap-3">
+<h2 class="font-headline text-xl font-semibold text-on-surface">Event Stream</h2>
+<span class="relative flex h-3 w-3">
+<span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-primary-container opacity-75"></span>
+<span class="relative inline-flex rounded-full h-3 w-3 bg-primary-container"></span>
+</span>
+<span class="text-xs font-bold tracking-widest uppercase text-primary-container">Live</span>
+</div>
+<div class="flex gap-2">
+<button class="text-on-surface-variant hover:text-on-surface p-1">
+<span class="material-symbols-outlined text-[20px]">filter_list</span>
+</button>
+<button class="text-on-surface-variant hover:text-on-surface p-1">
+<span class="material-symbols-outlined text-[20px]">pause</span>
+</button>
+</div>
+</header>
+<div class="flex-grow bg-surface-container-lowest rounded-lg border border-outline-variant/30 p-4 overflow-hidden flex flex-col relative font-mono text-sm">
+<div class="text-on-surface-variant text-xs mb-4 pb-2 border-b border-outline-variant/20 tracking-wider">
+                        Listening for incoming events on ws://api.flowmail.dev/stream...
+                    </div>
+<div class="flex flex-col gap-1 overflow-y-auto">
+<div class="flex gap-4 py-1 hover:bg-surface-container/50 px-2 rounded">
+<span class="text-on-surface-variant shrink-0">[14:32:11]</span>
+<span class="text-secondary font-medium shrink-0">EVENT:</span>
+<span class="text-on-surface">user_signup</span>
+<span class="text-on-surface-variant text-xs ml-auto self-center truncate max-w-[200px]">{"id":"usr_98x", "email":"test@example.com"}</span>
+</div>
+<div class="flex gap-4 py-1 hover:bg-surface-container/50 px-2 rounded">
+<span class="text-on-surface-variant shrink-0">[14:32:09]</span>
+<span class="text-secondary font-medium shrink-0">EVENT:</span>
+<span class="text-on-surface">cart_abandoned</span>
+<span class="text-on-surface-variant text-xs ml-auto self-center truncate max-w-[200px]">{"id":"cart_22a", "value": 145.00}</span>
+</div>
+<div class="flex gap-4 py-1 bg-error-container/20 border-l-2 border-error px-2 rounded mt-2">
+<span class="text-error shrink-0">[14:31:58]</span>
+<span class="text-error font-medium shrink-0">EVENT:</span>
+<span class="text-error">user_signup RETRY</span>
+<span class="text-on-error-container text-xs ml-auto self-center font-bold tracking-wider">DUPLICATE FOUND - DROPPED</span>
+</div>
+<div class="flex gap-4 py-1 hover:bg-surface-container/50 px-2 rounded mt-2 text-on-surface-variant/50">
+<span class="shrink-0">[14:31:45]</span>
+<span class="font-medium shrink-0">SYSTEM:</span>
+<span>Worker node re-balanced</span>
+</div>
+<div class="flex gap-4 py-1 hover:bg-surface-container/50 px-2 rounded text-on-surface-variant/50">
+<span class="shrink-0">[14:31:30]</span>
+<span class="font-medium shrink-0">EVENT:</span>
+<span>page_view</span>
+</div>
+</div>
+<!-- Ambient overlay for terminal depth -->
+<div class="absolute bottom-0 left-0 w-full h-12 bg-gradient-to-t from-surface-container-lowest to-transparent pointer-events-none"></div>
+</div>
+</div>
+</div>
+</main>
+</body></html>

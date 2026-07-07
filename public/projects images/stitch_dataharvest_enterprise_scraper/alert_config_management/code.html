@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>DataHarvest - Alert &amp; Config Management</title>
+<!-- Google Fonts: Space Grotesk, Inter, JetBrains Mono -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;family=Space+Grotesk:wght@500;700&amp;display=swap" rel="stylesheet"/>
+<!-- Material Symbols Outlined -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS via CDN -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Provided Tailwind Configuration -->
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "surface-container-lowest": "#0e0e0e",
+                    "secondary": "#c9c6c5",
+                    "surface-tint": "#00e479",
+                    "on-secondary-fixed-variant": "#474646",
+                    "secondary-fixed-dim": "#c9c6c5",
+                    "surface-variant": "#353534",
+                    "primary": "#f1ffef",
+                    "primary-fixed-dim": "#00e479",
+                    "inverse-primary": "#006d37",
+                    "on-secondary-fixed": "#1c1b1b",
+                    "tertiary-fixed": "#ffe08d",
+                    "tertiary-fixed-dim": "#e5c364",
+                    "on-error-container": "#ffdad6",
+                    "error-container": "#93000a",
+                    "surface": "#131313",
+                    "on-tertiary-fixed-variant": "#584400",
+                    "primary-fixed": "#60ff99",
+                    "surface-dim": "#131313",
+                    "on-background": "#e5e2e1",
+                    "secondary-fixed": "#e5e2e1",
+                    "on-tertiary-container": "#795f01",
+                    "on-secondary": "#313030",
+                    "background": "#131313",
+                    "secondary-container": "#4a4949",
+                    "outline-variant": "#3b4b3d",
+                    "surface-bright": "#3a3939",
+                    "on-error": "#690005",
+                    "surface-container-high": "#2a2a2a",
+                    "on-tertiary-fixed": "#241a00",
+                    "on-primary-fixed-variant": "#005228",
+                    "surface-container": "#201f1f",
+                    "on-primary-container": "#007139",
+                    "tertiary-container": "#ffdb79",
+                    "error": "#ffb4ab",
+                    "primary-container": "#00ff88",
+                    "tertiary": "#fffaf7",
+                    "on-surface-variant": "#b9cbb9",
+                    "on-tertiary": "#3d2f00",
+                    "on-secondary-container": "#bab8b7",
+                    "outline": "#849585",
+                    "on-surface": "#e5e2e1",
+                    "inverse-on-surface": "#313030",
+                    "on-primary": "#003919",
+                    "surface-container-highest": "#353534",
+                    "inverse-surface": "#e5e2e1",
+                    "surface-container-low": "#1c1b1b",
+                    "on-primary-fixed": "#00210c"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.125rem",
+                    "lg": "0.25rem",
+                    "xl": "0.5rem",
+                    "full": "0.75rem"
+            },
+            "spacing": {},
+            "fontFamily": {
+                    "headline": [
+                            "Space Grotesk"
+                    ],
+                    "body": [
+                            "Inter"
+                    ],
+                    "label": [
+                            "Inter"
+                    ]
+            }
+    },
+        },
+      }
+    </script>
+<style>
+        /* Base styles mapping typography to body */
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #131313; /* surface */
+            color: #e5e2e1; /* on-surface */
+        }
+        /* Custom class for JetBrains Mono as it's missing from config fontFamily */
+        .font-code {
+            font-family: 'JetBrains Mono', monospace;
+        }
+        /* Custom scrollbar for editor */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #1c1b1b;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #353534;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #4a4949;
+        }
+    </style>
+</head>
+<body class="h-screen flex flex-col overflow-hidden text-sm">
+<!-- TopAppBar from JSON -->
+<nav class="fixed w-full top-0 h-16 z-50 bg-surface-container-lowest border-b border-outline-variant/20 flex justify-between items-center px-8">
+<div class="flex items-center gap-8">
+<div class="text-xl font-bold tracking-tighter text-primary-container font-headline">DataHarvest</div>
+<ul class="flex items-center gap-6 font-headline tracking-tight text-sm uppercase font-medium h-16">
+<li class="h-full flex items-center"><a class="text-on-surface-variant hover:text-on-surface transition-colors" href="#">Overview</a></li>
+<li class="h-full flex items-center"><a class="text-on-surface-variant hover:text-on-surface transition-colors" href="#">Spiders</a></li>
+<li class="h-full flex items-center"><a class="text-on-surface-variant hover:text-on-surface transition-colors" href="#">Jobs</a></li>
+<li class="h-full flex items-center"><a class="text-on-surface-variant hover:text-on-surface transition-colors" href="#">Data Quality</a></li>
+<!-- Active State applied to Alerts -->
+<li class="h-full flex items-center border-b-2 border-primary-container pt-[2px]"><a class="text-primary-container pb-1" href="#">Alerts</a></li>
+<li class="h-full flex items-center"><a class="text-on-surface-variant hover:text-on-surface transition-colors" href="#">Config Center</a></li>
+</ul>
+</div>
+<div class="flex items-center gap-6">
+<div class="flex items-center gap-2 bg-primary-container/10 px-3 py-1.5 rounded text-xs font-mono font-medium text-primary-container border border-primary-container/20">
+<span class="w-2 h-2 rounded-full bg-primary-container shadow-[0_0_8px_rgba(0,255,136,0.4)]"></span>
+                PIPELINE ACTIVE
+            </div>
+<div class="flex items-center gap-4 text-on-surface-variant">
+<button class="hover:bg-primary-container/10 hover:text-primary-container transition-all p-1 rounded"><span class="material-symbols-outlined text-[20px]">terminal</span></button>
+<button class="hover:bg-primary-container/10 hover:text-primary-container transition-all p-1 rounded"><span class="material-symbols-outlined text-[20px]">settings</span></button>
+<button class="hover:bg-primary-container/10 hover:text-primary-container transition-all p-1 rounded"><span class="material-symbols-outlined text-[20px]">account_circle</span></button>
+</div>
+</div>
+</nav>
+<!-- Main Canvas -->
+<main class="pt-20 px-8 pb-8 flex-grow flex gap-8 h-full max-w-[1600px] mx-auto w-full">
+<!-- LEFT COLUMN (45%): Alert Management -->
+<div class="w-[45%] flex flex-col gap-6 h-full">
+<header>
+<h1 class="font-headline text-2xl text-on-surface tracking-tight">Alert Management</h1>
+</header>
+<!-- Alert Rules Section -->
+<section class="bg-surface-container-low rounded-lg flex flex-col flex-grow min-h-[50%]">
+<div class="p-4 border-b border-outline-variant/20 flex justify-between items-center bg-surface-container-highest/30 rounded-t-lg">
+<h2 class="font-headline text-sm uppercase text-on-surface tracking-wide">Alert Rules</h2>
+<button class="text-primary-container text-xs hover:underline flex items-center gap-1 font-mono">
+<span class="material-symbols-outlined text-[16px]">add</span> NEW RULE
+                    </button>
+</div>
+<div class="p-4 flex flex-col gap-2 overflow-y-auto">
+<!-- Rule Rows (JetBrains Mono for data) -->
+<div class="group flex items-center justify-between p-3 rounded bg-surface-container-highest border border-outline-variant/10 hover:bg-surface-container-high transition-colors cursor-pointer">
+<div class="flex items-center gap-3">
+<span class="w-2 h-2 rounded-full bg-primary-container shadow-[0_0_6px_rgba(0,255,136,0.3)]"></span>
+<span class="font-code text-primary-container">price_drop_gt_3pct</span>
+</div>
+<div class="flex items-center gap-4 text-on-surface-variant font-code text-xs">
+<span>Every 5m</span>
+<span class="material-symbols-outlined text-[18px] opacity-0 group-hover:opacity-100 transition-opacity">chevron_right</span>
+</div>
+</div>
+<div class="group flex items-center justify-between p-3 rounded bg-surface-container-highest border border-outline-variant/10 hover:bg-surface-container-high transition-colors cursor-pointer">
+<div class="flex items-center gap-3">
+<span class="w-2 h-2 rounded-full bg-primary-container shadow-[0_0_6px_rgba(0,255,136,0.3)]"></span>
+<span class="font-code text-primary-container">schema_mismatch</span>
+</div>
+<div class="flex items-center gap-4 text-on-surface-variant font-code text-xs">
+<span>Real-time</span>
+<span class="material-symbols-outlined text-[18px] opacity-0 group-hover:opacity-100 transition-opacity">chevron_right</span>
+</div>
+</div>
+<div class="group flex items-center justify-between p-3 rounded bg-surface-container-highest border border-outline-variant/10 hover:bg-surface-container-high transition-colors cursor-pointer">
+<div class="flex items-center gap-3">
+<span class="w-2 h-2 rounded-full bg-primary-container shadow-[0_0_6px_rgba(0,255,136,0.3)]"></span>
+<span class="font-code text-primary-container">spider_failure</span>
+</div>
+<div class="flex items-center gap-4 text-on-surface-variant font-code text-xs">
+<span>On Event</span>
+<span class="material-symbols-outlined text-[18px] opacity-0 group-hover:opacity-100 transition-opacity">chevron_right</span>
+</div>
+</div>
+<div class="group flex items-center justify-between p-3 rounded bg-surface-container-highest border border-outline-variant/10 hover:bg-surface-container-high transition-colors cursor-pointer">
+<div class="flex items-center gap-3">
+<span class="w-2 h-2 rounded-full bg-primary-container shadow-[0_0_6px_rgba(0,255,136,0.3)]"></span>
+<span class="font-code text-primary-container">data_stale_gt_1hr</span>
+</div>
+<div class="flex items-center gap-4 text-on-surface-variant font-code text-xs">
+<span>Every 15m</span>
+<span class="material-symbols-outlined text-[18px] opacity-0 group-hover:opacity-100 transition-opacity">chevron_right</span>
+</div>
+</div>
+</div>
+</section>
+<!-- Incident History Section -->
+<section class="bg-surface-container-low rounded-lg flex flex-col shrink-0">
+<div class="p-4 border-b border-outline-variant/20 flex justify-between items-center bg-surface-container-highest/30 rounded-t-lg">
+<h2 class="font-headline text-sm uppercase text-on-surface tracking-wide">Incident History</h2>
+<span class="text-on-surface-variant text-xs font-mono">Last 24h</span>
+</div>
+<div class="p-4">
+<!-- Past Incident Card (Tonal Stacking) -->
+<div class="bg-surface-container rounded-lg p-4 border border-outline-variant/20 relative overflow-hidden">
+<!-- Yellow indicator accent using tertiary colors -->
+<div class="absolute left-0 top-0 bottom-0 w-1 bg-tertiary-container shadow-[0_0_10px_rgba(255,219,121,0.2)]"></div>
+<div class="flex justify-between items-start mb-3 pl-2">
+<div class="flex items-center gap-2 text-tertiary-container font-code text-sm">
+<span class="material-symbols-outlined text-[16px]">warning</span>
+<span>schema_mismatch</span>
+<span class="text-on-surface-variant">on</span>
+<span class="text-on-surface">myntra</span>
+</div>
+<span class="text-on-surface-variant font-code text-xs">Yesterday, 14:32</span>
+</div>
+<div class="pl-2 flex gap-6 font-mono text-xs text-on-surface-variant">
+<div class="flex flex-col gap-1">
+<span class="uppercase text-[10px] tracking-wider text-outline">Detected</span>
+<span class="text-on-surface">Caught in 28s</span>
+</div>
+<div class="flex flex-col gap-1">
+<span class="uppercase text-[10px] tracking-wider text-outline">Resolution</span>
+<span class="text-primary-container">Fixed in 4m via YAML</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+</div>
+<!-- RIGHT COLUMN (55%): Live Spider Configuration -->
+<div class="w-[55%] flex flex-col gap-6 h-full">
+<header class="flex justify-between items-end">
+<div>
+<h1 class="font-headline text-2xl text-on-surface tracking-tight">Live Spider Configuration</h1>
+<p class="text-on-surface-variant text-sm mt-1">Update YAML to adapt — no code changes needed</p>
+</div>
+<div class="font-code text-xs text-on-surface-variant flex items-center gap-2">
+<span class="material-symbols-outlined text-[16px]">folder</span>
+                    amazon_config.yaml
+                </div>
+</header>
+<!-- Code Editor Section -->
+<section class="bg-surface-container-low rounded-lg flex flex-col flex-grow border border-outline-variant/20 overflow-hidden">
+<!-- Editor Header -->
+<div class="flex items-center px-4 py-2 bg-surface-container border-b border-outline-variant/30 gap-2">
+<div class="w-3 h-3 rounded-full bg-surface-container-highest"></div>
+<div class="w-3 h-3 rounded-full bg-surface-container-highest"></div>
+<div class="w-3 h-3 rounded-full bg-surface-container-highest"></div>
+</div>
+<!-- Editor Body (High Contrast #050505 requested) -->
+<div class="bg-[#050505] flex-grow p-4 overflow-auto font-code text-sm leading-relaxed relative">
+<!-- Line Numbers -->
+<div class="absolute left-0 top-0 bottom-0 w-10 bg-[#050505] border-r border-outline-variant/10 text-right pr-2 py-4 text-on-surface-variant/50 select-none flex flex-col">
+<span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>10</span><span>11</span><span>12</span><span>13</span><span>14</span>
+</div>
+<!-- Code Content -->
+<div class="pl-8 text-secondary">
+<span class="text-primary-fixed">spider_name:</span> amazon_daily_scrape
+<span class="text-primary-fixed">target_url:</span> <span class="text-tertiary-container">"https://www.amazon.com/dp/{product_id}"</span>
+<span class="text-primary-fixed">concurrency:</span> <span class="text-surface-tint">15</span>
+<br/>
+<span class="text-primary-fixed">selectors:</span>
+<span class="text-primary-container bg-surface-container-highest/50 px-1 rounded">product_name:</span> <span class="text-tertiary-container">"#productTitle"</span>
+<span class="text-primary-container bg-surface-container-highest/50 px-1 rounded">price:</span> <span class="text-tertiary-container">".a-price-whole"</span>
+<span class="text-primary-container bg-surface-container-highest/50 px-1 rounded">stock:</span> <span class="text-tertiary-container">"#availability span"</span>
+<span class="text-primary-fixed">rating:</span> <span class="text-tertiary-container">".a-icon-star-small"</span>
+<br/>
+<span class="text-primary-fixed">validation:</span>
+<span class="text-primary-fixed">rules:</span>
+<span class="text-secondary">-</span> <span class="text-primary-container bg-surface-container-highest/50 px-1 rounded">require_fields:</span> [<span class="text-tertiary-container">"product_name"</span>, <span class="text-tertiary-container">"price"</span>]
+    <span class="text-secondary">-</span> <span class="text-primary-fixed">type_check:</span>
+<span class="text-primary-fixed">price:</span> float
+        <span class="text-primary-fixed">stock:</span> boolean
+                    </div>
+</div>
+<!-- Editor Action Bar -->
+<div class="p-4 bg-surface-container flex items-center justify-between border-t border-outline-variant/20">
+<div class="flex items-center gap-4">
+<div class="flex items-center gap-1.5 bg-primary-container/10 px-3 py-1 rounded-full text-primary-container text-xs font-medium font-code border border-primary-container/20">
+<span class="material-symbols-outlined text-[14px]">check_circle</span>
+                            Valid YAML
+                        </div>
+<span class="text-on-surface-variant font-code text-xs">Last saved: 3h ago</span>
+</div>
+<div class="flex items-center gap-3">
+<button class="px-4 py-2 text-on-surface-variant hover:text-primary transition-colors text-sm font-medium">Validate</button>
+<button class="px-6 py-2 bg-gradient-to-br from-primary-container to-primary-fixed-dim text-on-primary rounded font-medium text-sm hover:opacity-90 transition-opacity shadow-[0_0_15px_rgba(0,255,136,0.15)] flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px]">save</span>
+                            Save Changes
+                        </button>
+</div>
+</div>
+</section>
+<!-- Schema Validator Card -->
+<section class="bg-surface-container-low rounded-lg p-4 border border-outline-variant/20 flex items-center justify-between shrink-0">
+<div class="flex items-center gap-4">
+<div class="w-10 h-10 rounded bg-surface-container-highest flex items-center justify-center border border-outline-variant/30 text-primary-container">
+<span class="material-symbols-outlined">fact_check</span>
+</div>
+<div>
+<h3 class="font-headline text-sm text-on-surface">Schema Validator</h3>
+<p class="text-on-surface-variant font-code text-xs mt-0.5">Test run on sample HTML successful</p>
+</div>
+</div>
+<div class="flex gap-6 pr-4">
+<div class="flex flex-col text-right">
+<span class="font-code text-primary-container text-lg leading-none mb-1">8/8</span>
+<span class="text-outline text-[10px] uppercase tracking-wider">Fields Found</span>
+</div>
+<div class="flex flex-col text-right">
+<span class="font-code text-on-surface text-lg leading-none mb-1">100%</span>
+<span class="text-outline text-[10px] uppercase tracking-wider">Type Match</span>
+</div>
+<div class="flex flex-col text-right">
+<span class="font-code text-on-surface text-lg leading-none mb-1">0</span>
+<span class="text-outline text-[10px] uppercase tracking-wider">Nulls</span>
+</div>
+</div>
+</section>
+</div>
+</main>
+</body></html>

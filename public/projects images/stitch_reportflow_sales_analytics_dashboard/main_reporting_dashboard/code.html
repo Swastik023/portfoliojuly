@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>ReportFlow - Weekly Sales Summary</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-primary-container": "#007139",
+                    "outline-variant": "#3b4b3d",
+                    "surface-container": "#201f1f",
+                    "secondary-fixed": "#e5e2e1",
+                    "on-tertiary-fixed-variant": "#004f58",
+                    "secondary-fixed-dim": "#c8c6c5",
+                    "on-surface-variant": "#b9cbb9",
+                    "primary-fixed-dim": "#00e479",
+                    "primary-fixed": "#60ff99",
+                    "primary-container": "#00ff88",
+                    "surface-variant": "#353534",
+                    "inverse-on-surface": "#313030",
+                    "surface-bright": "#3a3939",
+                    "surface-container-high": "#2a2a2a",
+                    "inverse-primary": "#006d37",
+                    "surface-container-low": "#1c1b1b",
+                    "secondary-container": "#474746",
+                    "on-secondary-container": "#b7b5b4",
+                    "error-container": "#93000a",
+                    "tertiary-container": "#88edff",
+                    "primary": "#f1ffef",
+                    "on-surface": "#e5e2e1",
+                    "tertiary": "#f2fdff",
+                    "error": "#ffb4ab",
+                    "surface": "#131313",
+                    "secondary": "#c8c6c5",
+                    "surface-tint": "#00e479",
+                    "tertiary-fixed": "#9cf0ff",
+                    "surface-container-highest": "#353534",
+                    "on-primary-fixed-variant": "#005228",
+                    "background": "#131313",
+                    "on-primary-fixed": "#00210c",
+                    "surface-dim": "#131313",
+                    "on-tertiary": "#00363d",
+                    "on-tertiary-container": "#006c79",
+                    "inverse-surface": "#e5e2e1",
+                    "tertiary-fixed-dim": "#00daf3",
+                    "on-tertiary-fixed": "#001f24",
+                    "on-primary": "#003919",
+                    "on-secondary-fixed-variant": "#474746",
+                    "surface-container-lowest": "#0e0e0e",
+                    "on-error-container": "#ffdad6",
+                    "on-secondary": "#313030",
+                    "on-error": "#690005",
+                    "on-secondary-fixed": "#1c1b1b",
+                    "outline": "#849585",
+                    "on-background": "#e5e2e1"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.125rem",
+                    "lg": "0.25rem",
+                    "xl": "0.5rem",
+                    "full": "0.75rem"
+            },
+            "fontFamily": {
+                    "headline": ["Inter"],
+                    "body": ["Inter"],
+                    "label": ["Inter"],
+                    "mono": ["ui-monospace", "SFMono-Regular", "Menlo", "Monaco", "Consolas", "Liberation Mono", "Courier New", "monospace"]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body { font-family: 'Inter', sans-serif; background-color: #131313; color: #e5e2e1; }
+        .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+        .ghost-border { border: 1px solid rgba(59, 75, 61, 0.15); }
+        .glass-panel { background: rgba(28, 27, 27, 0.8); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); }
+        .bg-grid-pattern { background-image: linear-gradient(to right, rgba(255,255,255,0.02) 1px, transparent 1px), linear-gradient(to bottom, rgba(255,255,255,0.02) 1px, transparent 1px); background-size: 24px 24px; }
+        
+        /* Kinetic Scrollbar */
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: #0e0e0e; }
+        ::-webkit-scrollbar-thumb { background: #353534; border-radius: 0; }
+        ::-webkit-scrollbar-thumb:hover { background: #474746; }
+    </style>
+</head>
+<body class="bg-surface text-on-surface h-screen w-screen overflow-hidden flex flex-col antialiased selection:bg-primary-container selection:text-on-primary-container">
+<!-- TopNavBar -->
+<nav class="docked full-width top-0 h-[64px] bg-[#131313] dark:bg-[#131313] font-['Inter'] tracking-tight antialiased flex justify-between items-center w-full px-6 z-50 bg-zinc-900/40 backdrop-blur-xl border-none flat no shadows border-b ghost-border">
+<div class="flex items-center gap-8 h-full">
+<div class="text-xl font-black tracking-tighter text-[#00ff88] uppercase flex items-center gap-2">
+<span class="w-6 h-6 rounded bg-primary-container text-on-primary-container flex items-center justify-center material-symbols-outlined text-sm font-bold" style="font-variation-settings: 'FILL' 1;">analytics</span>
+                ReportFlow
+            </div>
+<div class="hidden md:flex items-center h-full gap-6">
+<a class="h-full flex items-center text-[#00ff88] font-bold border-b-2 border-[#00ff88] px-1 pt-0.5 text-sm uppercase tracking-wide" href="#">Dashboard</a>
+<a class="h-full flex items-center text-zinc-400 hover:text-zinc-100 transition-colors px-1 text-sm uppercase tracking-wide" href="#">Analytics</a>
+<a class="h-full flex items-center text-zinc-400 hover:text-zinc-100 transition-colors px-1 text-sm uppercase tracking-wide" href="#">Automation</a>
+<a class="h-full flex items-center text-zinc-400 hover:text-zinc-100 transition-colors px-1 text-sm uppercase tracking-wide" href="#">Compliance</a>
+</div>
+</div>
+<div class="flex items-center gap-6">
+<div class="hidden lg:flex items-center gap-3 bg-surface-container-lowest px-4 py-1.5 rounded-full ghost-border">
+<span class="w-2 h-2 rounded-full bg-primary-container animate-pulse"></span>
+<span class="text-xs font-mono text-on-surface-variant">NEXT SYNC: 00:45:12</span>
+</div>
+<div class="flex items-center gap-4 text-on-surface-variant">
+<button class="hover:text-primary-container transition-colors"><span class="material-symbols-outlined">search</span></button>
+<button class="hover:text-primary-container transition-colors relative">
+<span class="material-symbols-outlined">notifications</span>
+<span class="absolute top-0 right-0 w-2 h-2 bg-primary-container rounded-full border-2 border-surface"></span>
+</button>
+<button class="hover:text-primary-container transition-colors"><span class="material-symbols-outlined">settings</span></button>
+<div class="w-8 h-8 rounded bg-surface-container-high border border-outline-variant overflow-hidden ml-2 cursor-pointer">
+<img alt="User avatar" class="w-full h-full object-cover" data-alt="professional headshot of man with subtle lighting for a small ui avatar component" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD3L8GlTWWqKpczaTKlWopnbVOkodt1rHYWrayr9eYezYBXLWvICPSD5AXBts-t-6drDk3GmXTGSpB2vsvCioQScU-CnkQNN3ZQuSnKdAOjsEBhWiqhh8kC0Zty2CQpcua1SyPbaUcI91-0oR2EB5z2Ll-ZQkaM_H3fqFcfMwAZQIuuOCfTxK4k9OjVgrfYoHRnAHmUNVOK-yTprRjDSMKh3RGmEp-XCcqbeeWwb1nsXvxIYlgJ8aWefKJXPChCoVSrcdXYr5Zq-5k"/>
+</div>
+</div>
+</div>
+</nav>
+<div class="flex flex-1 overflow-hidden relative">
+<!-- Left SideNavBar (Library) -->
+<aside class="w-[220px] h-full bg-zinc-900/30 flex flex-col border-r ghost-border flex-shrink-0 z-40 bg-gradient-to-r from-[#131313] to-zinc-900/20 font-['Inter'] text-sm font-medium tracking-wide">
+<div class="p-5 flex-1 overflow-y-auto">
+<div class="mb-8">
+<p class="text-[10px] uppercase tracking-widest text-on-surface-variant mb-4 font-bold">MANAGEMENT</p>
+<h2 class="text-lg font-bold text-on-surface tracking-tight mb-4">Report Library</h2>
+<button class="w-full bg-primary-container text-on-primary-container py-2.5 px-4 rounded text-sm font-bold flex items-center justify-center gap-2 hover:bg-primary-fixed transition-colors shadow-[0_0_15px_rgba(0,255,136,0.15)] mb-6">
+<span class="material-symbols-outlined text-sm">add</span>
+                        Create Report
+                    </button>
+</div>
+<nav class="space-y-1">
+<a class="flex items-center gap-3 text-[#00ff88] border-l-2 border-[#00ff88] bg-[#00ff88]/5 py-2.5 px-4 transition-all duration-200" href="#">
+<span class="material-symbols-outlined text-lg" style="font-variation-settings: 'FILL' 1;">folder_open</span>
+                        Library
+                    </a>
+<a class="flex items-center gap-3 text-zinc-500 py-2.5 px-4 hover:text-zinc-200 hover:bg-zinc-800/40 transition-all duration-200" href="#">
+<span class="material-symbols-outlined text-lg">star</span>
+                        Favorites
+                    </a>
+<a class="flex items-center gap-3 text-zinc-500 py-2.5 px-4 hover:text-zinc-200 hover:bg-zinc-800/40 transition-all duration-200" href="#">
+<span class="material-symbols-outlined text-lg">edit_square</span>
+                        Drafts
+                    </a>
+<a class="flex items-center gap-3 text-zinc-500 py-2.5 px-4 hover:text-zinc-200 hover:bg-zinc-800/40 transition-all duration-200" href="#">
+<span class="material-symbols-outlined text-lg">hub</span>
+                        Shared
+                    </a>
+<a class="flex items-center gap-3 text-zinc-500 py-2.5 px-4 hover:text-zinc-200 hover:bg-zinc-800/40 transition-all duration-200" href="#">
+<span class="material-symbols-outlined text-lg">inventory_2</span>
+                        Archive
+                    </a>
+</nav>
+<div class="mt-8 pt-6 border-t ghost-border">
+<p class="text-[10px] uppercase tracking-widest text-on-surface-variant mb-4 font-bold">ACTIVE REPORTS</p>
+<div class="space-y-3">
+<div class="flex items-center gap-2 group cursor-pointer">
+<div class="w-1.5 h-1.5 rounded-full bg-primary-container"></div>
+<span class="text-xs text-on-surface truncate group-hover:text-primary-container transition-colors">Weekly Sales Summary</span>
+</div>
+<div class="flex items-center gap-2 group cursor-pointer">
+<div class="w-1.5 h-1.5 rounded-full bg-error"></div>
+<span class="text-xs text-on-surface-variant truncate group-hover:text-on-surface transition-colors">Monthly Revenue</span>
+</div>
+<div class="flex items-center gap-2 group cursor-pointer">
+<div class="w-1.5 h-1.5 rounded-full bg-secondary-fixed-dim"></div>
+<span class="text-xs text-on-surface-variant truncate group-hover:text-on-surface transition-colors">Q2 Pipeline Analysis</span>
+</div>
+</div>
+</div>
+</div>
+<div class="p-4 border-t ghost-border space-y-1 bg-surface-container-lowest">
+<a class="flex items-center gap-3 text-zinc-500 py-2 px-3 hover:text-zinc-200 hover:bg-zinc-800/40 rounded transition-all duration-200" href="#">
+<span class="material-symbols-outlined text-lg">help</span>
+                    Support
+                </a>
+<a class="flex items-center gap-3 text-zinc-500 py-2 px-3 hover:text-zinc-200 hover:bg-zinc-800/40 rounded transition-all duration-200" href="#">
+<span class="material-symbols-outlined text-lg">person</span>
+                    Account
+                </a>
+</div>
+</aside>
+<!-- Main Content Area -->
+<main class="flex-1 overflow-y-auto bg-surface relative bg-grid-pattern">
+<!-- Header -->
+<header class="p-8 pb-4 flex flex-col md:flex-row md:items-end justify-between gap-4 z-10 relative">
+<div>
+<div class="flex items-center gap-3 mb-2">
+<span class="px-2 py-0.5 bg-primary-container/10 text-primary-container text-[10px] font-bold tracking-widest uppercase rounded">Validated</span>
+<span class="px-2 py-0.5 bg-surface-container-high text-on-surface-variant text-[10px] font-bold tracking-widest uppercase rounded border ghost-border flex items-center gap-1">
+<span class="material-symbols-outlined text-[10px]">mail</span> Delivered
+                        </span>
+</div>
+<h1 class="text-3xl md:text-4xl font-bold tracking-tighter text-on-surface">Weekly Sales Summary <span class="text-on-surface-variant font-medium">— Week 17 2026</span></h1>
+</div>
+<div class="flex gap-3">
+<button class="px-4 py-2 bg-surface-container text-on-surface text-sm font-medium rounded border ghost-border hover:bg-surface-container-high transition-colors flex items-center gap-2">
+<span class="material-symbols-outlined text-sm">download</span> Export
+                    </button>
+<button class="px-4 py-2 bg-surface-container text-on-surface text-sm font-medium rounded border ghost-border hover:bg-surface-container-high transition-colors flex items-center gap-2">
+<span class="material-symbols-outlined text-sm">share</span> Share
+                    </button>
+</div>
+</header>
+<div class="p-8 pt-4 space-y-6 max-w-[1400px]">
+<!-- KPI Grid -->
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+<!-- Card 1 -->
+<div class="bg-surface-container p-5 rounded border ghost-border relative overflow-hidden group">
+<div class="absolute inset-0 bg-gradient-to-br from-primary-container/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity"></div>
+<div class="flex justify-between items-start mb-4 relative z-10">
+<p class="text-xs font-bold text-on-surface-variant tracking-widest uppercase">Total Revenue</p>
+<span class="material-symbols-outlined text-on-surface-variant text-lg">payments</span>
+</div>
+<div class="flex items-baseline gap-3 relative z-10">
+<h3 class="text-3xl font-black tracking-tighter text-on-surface">2.84 Cr</h3>
+<span class="text-sm font-medium text-primary-container bg-primary-container/10 px-1.5 py-0.5 rounded flex items-center gap-0.5">
+<span class="material-symbols-outlined text-[12px]">trending_up</span> +12.3%
+                            </span>
+</div>
+</div>
+<!-- Card 2 -->
+<div class="bg-surface-container p-5 rounded border ghost-border relative overflow-hidden group">
+<div class="absolute inset-0 bg-gradient-to-br from-primary-container/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity"></div>
+<div class="flex justify-between items-start mb-4 relative z-10">
+<p class="text-xs font-bold text-on-surface-variant tracking-widest uppercase">New Deals</p>
+<span class="material-symbols-outlined text-on-surface-variant text-lg">add_business</span>
+</div>
+<div class="flex items-baseline gap-3 relative z-10">
+<h3 class="text-3xl font-black tracking-tighter text-on-surface">47</h3>
+<span class="text-sm font-medium text-primary-container bg-primary-container/10 px-1.5 py-0.5 rounded flex items-center gap-0.5">
+<span class="material-symbols-outlined text-[12px]">arrow_upward</span> +8
+                            </span>
+</div>
+</div>
+<!-- Card 3 -->
+<div class="bg-surface-container p-5 rounded border ghost-border relative overflow-hidden group">
+<div class="absolute inset-0 bg-gradient-to-br from-primary-container/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity"></div>
+<div class="flex justify-between items-start mb-4 relative z-10">
+<p class="text-xs font-bold text-on-surface-variant tracking-widest uppercase">Win Rate</p>
+<span class="material-symbols-outlined text-on-surface-variant text-lg">emoji_events</span>
+</div>
+<div class="flex items-baseline gap-3 relative z-10">
+<h3 class="text-3xl font-black tracking-tighter text-on-surface">34.2%</h3>
+<span class="text-sm font-medium text-primary-container bg-primary-container/10 px-1.5 py-0.5 rounded flex items-center gap-0.5">
+<span class="material-symbols-outlined text-[12px]">trending_up</span> +2.1%
+                            </span>
+</div>
+</div>
+<!-- Card 4 -->
+<div class="bg-surface-container p-5 rounded border ghost-border relative overflow-hidden group">
+<div class="absolute inset-0 bg-gradient-to-br from-error/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity"></div>
+<div class="flex justify-between items-start mb-4 relative z-10">
+<p class="text-xs font-bold text-on-surface-variant tracking-widest uppercase">Avg Deal Size</p>
+<span class="material-symbols-outlined text-on-surface-variant text-lg">scale</span>
+</div>
+<div class="flex items-baseline gap-3 relative z-10">
+<h3 class="text-3xl font-black tracking-tighter text-on-surface">6.04 L</h3>
+<span class="text-sm font-medium text-error bg-error/10 px-1.5 py-0.5 rounded flex items-center gap-0.5">
+<span class="material-symbols-outlined text-[12px]">trending_down</span> -3.2%
+                            </span>
+</div>
+</div>
+</div>
+<!-- Charts Section -->
+<div class="grid grid-cols-1 lg:grid-cols-10 gap-6">
+<!-- Main Chart Area (60%) -->
+<div class="lg:col-span-6 bg-surface-container rounded border ghost-border flex flex-col h-[380px]">
+<div class="p-5 pb-0 flex justify-between items-center">
+<h3 class="text-sm font-bold text-on-surface tracking-wide">Revenue Trend</h3>
+<div class="flex gap-2">
+<button class="px-2 py-1 text-xs font-medium bg-surface-container-high rounded text-on-surface">Weekly</button>
+<button class="px-2 py-1 text-xs font-medium text-on-surface-variant hover:text-on-surface">Monthly</button>
+</div>
+</div>
+<div class="flex-1 relative p-5 pt-8 w-full">
+<!-- Faux Chart Visualization -->
+<div class="absolute inset-x-5 bottom-5 top-8 border-l border-b border-outline-variant/30 flex items-end">
+<!-- Y Axis Lines -->
+<div class="absolute inset-0 flex flex-col justify-between pointer-events-none">
+<div class="w-full border-t border-outline-variant/10"></div>
+<div class="w-full border-t border-outline-variant/10"></div>
+<div class="w-full border-t border-outline-variant/10"></div>
+<div class="w-full border-t border-outline-variant/10"></div>
+</div>
+<!-- Faux Area Chart SVG -->
+<svg class="w-full h-full text-primary-container preserve-aspect-ratio-none z-10 overflow-visible" preserveaspectratio="none" viewbox="0 0 100 100">
+<defs>
+<lineargradient id="chartGrad" x1="0" x2="0" y1="0" y2="1">
+<stop offset="0%" stop-color="currentColor" stop-opacity="0.4"></stop>
+<stop offset="100%" stop-color="currentColor" stop-opacity="0.0"></stop>
+</lineargradient>
+</defs>
+<path d="M0,80 L10,75 L20,85 L30,60 L40,65 L50,40 L60,45 L70,20 L80,35 L90,15 L100,25 L100,100 L0,100 Z" fill="url(#chartGrad)"></path>
+<path d="M0,80 L10,75 L20,85 L30,60 L40,65 L50,40 L60,45 L70,20 L80,35 L90,15 L100,25" fill="none" stroke="currentColor" stroke-width="2" vector-effect="non-scaling-stroke"></path>
+<!-- Week 8 Spike Annotation -->
+<circle cx="70" cy="20" fill="#131313" r="3" stroke="currentColor" stroke-width="2" vector-effect="non-scaling-stroke"></circle>
+<line stroke="currentColor" stroke-dasharray="2,2" stroke-width="1" vector-effect="non-scaling-stroke" x1="70" x2="70" y1="20" y2="0"></line>
+</svg>
+<div class="absolute top-2 right-[25%] bg-surface-container-highest px-3 py-2 border ghost-border rounded text-xs z-20 shadow-lg flex flex-col gap-1">
+<span class="text-on-surface-variant font-mono">Wk 8 Spike</span>
+<span class="text-primary-container font-bold">1.2 Cr Target Hit</span>
+</div>
+</div>
+<!-- X Axis Labels -->
+<div class="absolute bottom-0 inset-x-5 flex justify-between text-[10px] text-on-surface-variant font-mono pt-2">
+<span>W1</span>
+<span>W4</span>
+<span>W8</span>
+<span>W12</span>
+<span>W17</span>
+</div>
+</div>
+</div>
+<!-- Pipeline Deal Stages (40%) -->
+<div class="lg:col-span-4 bg-surface-container rounded border ghost-border flex flex-col h-[380px]">
+<div class="p-5 pb-4 border-b ghost-border">
+<h3 class="text-sm font-bold text-on-surface tracking-wide">Deal Pipeline</h3>
+</div>
+<div class="p-5 flex-1 flex flex-col justify-center gap-6">
+<!-- Bar 1 -->
+<div>
+<div class="flex justify-between text-xs mb-1.5">
+<span class="text-on-surface font-medium">Qualified</span>
+<span class="font-mono text-on-surface-variant">124</span>
+</div>
+<div class="w-full bg-surface-container-highest h-3 rounded-sm overflow-hidden flex">
+<div class="bg-outline-variant h-full w-[100%] rounded-sm"></div>
+</div>
+</div>
+<!-- Bar 2 -->
+<div>
+<div class="flex justify-between text-xs mb-1.5">
+<span class="text-on-surface font-medium flex items-center gap-2">
+                                        Discovery 
+                                        <span class="text-[9px] bg-surface-container-highest px-1 py-0.5 rounded text-on-surface-variant">78% conv.</span>
+</span>
+<span class="font-mono text-on-surface-variant">96</span>
+</div>
+<div class="w-full bg-surface-container-highest h-3 rounded-sm overflow-hidden flex">
+<div class="bg-secondary-container h-full w-[78%] rounded-sm"></div>
+</div>
+</div>
+<!-- Bar 3 -->
+<div>
+<div class="flex justify-between text-xs mb-1.5">
+<span class="text-on-surface font-medium flex items-center gap-2">
+                                        Proposal 
+                                        <span class="text-[9px] bg-surface-container-highest px-1 py-0.5 rounded text-on-surface-variant">45% conv.</span>
+</span>
+<span class="font-mono text-on-surface-variant">43</span>
+</div>
+<div class="w-full bg-surface-container-highest h-3 rounded-sm overflow-hidden flex">
+<div class="bg-primary-fixed-dim/60 h-full w-[45%] rounded-sm"></div>
+</div>
+</div>
+<!-- Bar 4 -->
+<div>
+<div class="flex justify-between text-xs mb-1.5">
+<span class="text-on-surface font-medium flex items-center gap-2">
+                                        Closed Won 
+                                        <span class="text-[9px] bg-primary-container/10 px-1 py-0.5 rounded text-primary-container">34% win</span>
+</span>
+<span class="font-mono text-primary-container font-bold">15</span>
+</div>
+<div class="w-full bg-surface-container-highest h-3 rounded-sm overflow-hidden flex">
+<div class="bg-primary-container h-full w-[34%] rounded-sm relative">
+<div class="absolute right-0 top-0 bottom-0 w-1 bg-white/50 blur-[2px]"></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- AI Insights Row -->
+<div class="pt-2 border-t ghost-border">
+<div class="flex items-center gap-2 mb-4">
+<span class="material-symbols-outlined text-primary-container text-lg">auto_awesome</span>
+<h3 class="text-sm font-bold text-on-surface uppercase tracking-widest">Kinetic Insights</h3>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+<div class="bg-surface-container-low border ghost-border p-4 rounded hover:bg-surface-container transition-colors group">
+<div class="flex gap-3 items-start">
+<div class="w-8 h-8 rounded bg-primary-container/10 flex items-center justify-center flex-shrink-0">
+<span class="material-symbols-outlined text-primary-container text-sm">explore</span>
+</div>
+<div>
+<h4 class="text-xs font-bold text-on-surface mb-1">North Region Surges</h4>
+<p class="text-xs text-on-surface-variant leading-relaxed">Sales velocity in North region increased <span class="text-primary-container font-mono">+23%</span> WoW, driven by Q2 hardware promotions.</p>
+</div>
+</div>
+</div>
+<div class="bg-surface-container-low border border-error/20 p-4 rounded hover:bg-surface-container transition-colors">
+<div class="flex gap-3 items-start">
+<div class="w-8 h-8 rounded bg-error/10 flex items-center justify-center flex-shrink-0">
+<span class="material-symbols-outlined text-error text-sm">warning</span>
+</div>
+<div>
+<h4 class="text-xs font-bold text-on-surface mb-1">Enterprise Cycle Warning</h4>
+<p class="text-xs text-on-surface-variant leading-relaxed">Average sales cycle for Enterprise deals has extended by 14 days over the last rolling 30-day period.</p>
+</div>
+</div>
+</div>
+<div class="bg-surface-container-low border ghost-border p-4 rounded hover:bg-surface-container transition-colors">
+<div class="flex gap-3 items-start">
+<div class="w-8 h-8 rounded bg-secondary-container/30 flex items-center justify-center flex-shrink-0">
+<span class="material-symbols-outlined text-on-surface-variant text-sm">insights</span>
+</div>
+<div>
+<h4 class="text-xs font-bold text-on-surface mb-1">SMB Win Rate Stable</h4>
+<p class="text-xs text-on-surface-variant leading-relaxed">Mid-market conversion remains consistent at 42%, acting as a stabilizing baseline for overall revenue.</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Pipeline Execution Log -->
+<div class="mt-8 mb-8 bg-[#050505] rounded border ghost-border flex flex-col font-mono text-[11px] overflow-hidden">
+<div class="px-4 py-2 border-b ghost-border bg-surface-container-lowest flex justify-between items-center">
+<span class="text-on-surface-variant font-bold tracking-widest uppercase">Pipeline Execution Log</span>
+<div class="flex gap-1.5">
+<div class="w-2 h-2 rounded-full bg-outline-variant"></div>
+<div class="w-2 h-2 rounded-full bg-outline-variant"></div>
+<div class="w-2 h-2 rounded-full bg-outline-variant"></div>
+</div>
+</div>
+<div class="p-4 space-y-1.5 text-on-surface-variant">
+<div class="flex gap-3">
+<span class="text-secondary-fixed-dim">18:00:01.042</span>
+<span class="text-primary-container">[INFO]</span>
+<span>Initiating sync: Weekly_Sales_Data_Source_A</span>
+</div>
+<div class="flex gap-3">
+<span class="text-secondary-fixed-dim">18:00:04.118</span>
+<span class="text-primary-container">[INFO]</span>
+<span>Validating schema mapping against prod_v4.2... OK</span>
+</div>
+<div class="flex gap-3">
+<span class="text-secondary-fixed-dim">18:00:12.890</span>
+<span class="text-error">[WARN]</span>
+<span>Data anomaly detected in Region_West: Null values in 'deal_size' (14 records ignored)</span>
+</div>
+<div class="flex gap-3">
+<span class="text-secondary-fixed-dim">18:00:45.301</span>
+<span class="text-primary-container">[INFO]</span>
+<span>Aggregation complete. Calculating deltas...</span>
+</div>
+<div class="flex gap-3">
+<span class="text-secondary-fixed-dim">18:01:02.999</span>
+<span class="text-primary-fixed bg-primary-fixed/10 px-1">[SUCCESS]</span>
+<span class="text-on-surface">Report generated: Weekly Sales Summary — Week 17 2026. Render time: 1m 2s.</span>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- Right SideNavBar (Schedule) -->
+<aside class="w-[240px] h-full bg-zinc-900/30 flex flex-col border-l ghost-border flex-shrink-0 z-40 bg-gradient-to-l from-[#131313] to-zinc-900/20 font-['Inter'] text-sm tracking-widest uppercase">
+<div class="p-5 border-b ghost-border bg-surface-container-lowest">
+<p class="text-[10px] text-on-surface-variant mb-1 font-bold">CONFIGURATION</p>
+<h2 class="text-sm font-bold text-on-surface tracking-tight">Automation</h2>
+</div>
+<nav class="flex-1 overflow-y-auto py-2">
+<a class="flex items-center justify-between text-[#00ff88] border-r-2 border-[#00ff88] bg-[#00ff88]/5 py-3 px-4 transition-all duration-200" href="#">
+<span class="text-xs font-bold">Schedule</span>
+<span class="material-symbols-outlined text-lg" style="font-variation-settings: 'FILL' 1;">calendar_today</span>
+</a>
+<a class="flex items-center justify-between text-zinc-500 py-3 px-4 hover:text-zinc-200 hover:bg-zinc-800/40 transition-all duration-200" href="#">
+<span class="text-xs font-bold">Delivery</span>
+<span class="material-symbols-outlined text-lg">forward_to_inbox</span>
+</a>
+<a class="flex items-center justify-between text-zinc-500 py-3 px-4 hover:text-zinc-200 hover:bg-zinc-800/40 transition-all duration-200" href="#">
+<span class="text-xs font-bold">Receipts</span>
+<span class="material-symbols-outlined text-lg">history_edu</span>
+</a>
+<!-- Config Details Section -->
+<div class="mt-6 px-4 pb-4 font-normal normal-case tracking-normal text-sm">
+<div class="bg-surface-container-high rounded p-3 border ghost-border mb-4">
+<p class="text-[10px] uppercase tracking-widest text-on-surface-variant font-bold mb-2">Current Schedule</p>
+<p class="text-on-surface font-medium text-sm">Weekly Sales</p>
+<div class="flex items-center gap-2 mt-1">
+<span class="material-symbols-outlined text-primary-container text-[14px]">event</span>
+<p class="text-primary-container font-mono text-xs">Monday 18:00</p>
+</div>
+</div>
+<div class="space-y-4">
+<div>
+<label class="text-[10px] uppercase tracking-widest text-on-surface-variant font-bold mb-1 block">Recurrence</label>
+<div class="bg-surface-container p-2 border ghost-border rounded text-on-surface text-xs flex justify-between items-center cursor-pointer hover:bg-surface-container-high transition-colors">
+                                Weekly <span class="material-symbols-outlined text-[14px]">expand_more</span>
+</div>
+</div>
+<div>
+<label class="text-[10px] uppercase tracking-widest text-on-surface-variant font-bold mb-1 block">Timezone</label>
+<div class="bg-surface-container p-2 border ghost-border rounded text-on-surface text-xs flex justify-between items-center cursor-pointer hover:bg-surface-container-high transition-colors">
+                                UTC-8 (PST) <span class="material-symbols-outlined text-[14px]">expand_more</span>
+</div>
+</div>
+<div class="pt-4 border-t ghost-border">
+<button class="w-full bg-surface-container-highest text-on-surface py-2 rounded text-xs font-medium border ghost-border hover:bg-surface-container-high transition-colors">Edit Trigger</button>
+</div>
+</div>
+</div>
+</nav>
+</aside>
+</div>
+</body></html>

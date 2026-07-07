@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>InfraForge - Cost Analysis</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&amp;family=JetBrains+Mono:wght@400;500;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-container-low": "#1c1b1b",
+                        "surface-tint": "#00e479",
+                        "on-error": "#690005",
+                        "on-primary": "#003919",
+                        "on-secondary-fixed": "#1b1c1c",
+                        "on-secondary": "#303031",
+                        "surface-container-highest": "#353534",
+                        "outline": "#849585",
+                        "on-tertiary": "#3d2f00",
+                        "background": "#131313",
+                        "primary-container": "#00ff88",
+                        "primary-fixed-dim": "#00e479",
+                        "on-secondary-container": "#b5b5b5",
+                        "secondary-container": "#464747",
+                        "surface": "#131313",
+                        "tertiary-container": "#ffdb79",
+                        "on-surface": "#e5e2e1",
+                        "primary": "#f1ffef",
+                        "inverse-surface": "#e5e2e1",
+                        "surface-container-high": "#2a2a2a",
+                        "on-primary-fixed": "#00210c",
+                        "secondary-fixed-dim": "#c7c6c6",
+                        "surface-bright": "#3a3939",
+                        "surface-dim": "#131313",
+                        "on-error-container": "#ffdad6",
+                        "on-tertiary-container": "#795f01",
+                        "tertiary-fixed-dim": "#e5c364",
+                        "surface-variant": "#353534",
+                        "tertiary": "#fffaf7",
+                        "on-background": "#e5e2e1",
+                        "surface-container-lowest": "#0e0e0e",
+                        "secondary": "#c7c6c6",
+                        "on-primary-fixed-variant": "#005228",
+                        "surface-container": "#201f1f",
+                        "primary-fixed": "#60ff99",
+                        "error": "#ffb4ab",
+                        "on-primary-container": "#007139",
+                        "inverse-primary": "#006d37",
+                        "inverse-on-surface": "#313030",
+                        "error-container": "#93000a",
+                        "outline-variant": "#3b4b3d",
+                        "on-tertiary-fixed": "#241a00",
+                        "on-tertiary-fixed-variant": "#584400",
+                        "secondary-fixed": "#e3e2e2",
+                        "tertiary-fixed": "#ffe08d",
+                        "on-secondary-fixed-variant": "#464747",
+                        "on-surface-variant": "#b9cbb9"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "fontFamily": {
+                        "headline": ["Inter", "sans-serif"],
+                        "body": ["Inter", "sans-serif"],
+                        "label": ["Inter", "sans-serif"],
+                        "mono": ["JetBrains Mono", "monospace"]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .glass-panel {
+            background: rgba(53, 53, 52, 0.8);
+            backdrop-filter: blur(12px);
+        }
+        .laser-gradient {
+            background: linear-gradient(15deg, #00ff88, #007139);
+        }
+        .cloud-shadow {
+            box-shadow: 0px 20px 40px rgba(0, 0, 0, 0.4);
+        }
+        .ghost-border {
+            border: 1px solid rgba(59, 75, 61, 0.2);
+        }
+        .hover-glow:hover {
+            box-shadow: 0px 0px 12px #00e479;
+        }
+        .terminal-input:focus-within {
+            border-bottom: 2px solid #f1ffef;
+        }
+        .node-gutter {
+            border-left: 4px solid #353534;
+        }
+    </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased min-h-screen flex flex-col">
+<!-- TopNavBar -->
+<nav class="bg-[#0d0d0d] docked full-width top-0 z-50 h-16 surface-container-low to surface flex justify-between items-center px-6 w-full flat no shadows with tonal depth">
+<div class="flex items-center gap-8">
+<div class="text-xl font-black text-white Inter font-bold for headlines">InfraForge</div>
+<div class="hidden md:flex gap-6 items-center">
+<a class="text-gray-400 hover:text-white transition-colors hover:bg-[#1c1b1b] hover:text-[#00ff88] scale-98 duration-150 transition-all text-sm font-medium" href="#">Workspaces</a>
+<a class="text-gray-400 hover:text-white transition-colors hover:bg-[#1c1b1b] hover:text-[#00ff88] scale-98 duration-150 transition-all text-sm font-medium" href="#">Runs</a>
+<a class="text-gray-400 hover:text-white transition-colors hover:bg-[#1c1b1b] hover:text-[#00ff88] scale-98 duration-150 transition-all text-sm font-medium" href="#">Registry</a>
+<a class="text-[#00ff88] border-b-2 border-[#00ff88] pb-1 hover:bg-[#1c1b1b] hover:text-[#00ff88] scale-98 duration-150 transition-all text-sm font-bold" href="#">Cost Analysis</a>
+<a class="text-gray-400 hover:text-white transition-colors hover:bg-[#1c1b1b] hover:text-[#00ff88] scale-98 duration-150 transition-all text-sm font-medium" href="#">Security</a>
+<a class="text-gray-400 hover:text-white transition-colors hover:bg-[#1c1b1b] hover:text-[#00ff88] scale-98 duration-150 transition-all text-sm font-medium" href="#">Settings</a>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<div class="hidden md:flex items-center gap-2 bg-surface-container-highest rounded-md px-3 py-1.5 terminal-input transition-all">
+<span class="material-symbols-outlined text-outline text-sm">search</span>
+<input class="bg-transparent border-none focus:ring-0 text-sm text-on-surface font-mono placeholder-outline outline-none w-48" placeholder="Search..." type="text"/>
+</div>
+<div class="flex items-center gap-2 px-3 py-1.5 rounded-md secondary-container ghost-border cursor-pointer hover:bg-surface-container-highest transition-colors">
+<span class="text-sm font-mono text-secondary">infoz-devops</span>
+<img alt="Organization Avatar" class="w-6 h-6 rounded-sm object-cover" data-alt="Abstract geometric dark tech avatar" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCoUf9y5qQ0Olg93yktL8NVc6d-hAfLpAqIJDrYLkZIDtaDqzYj2WdFyU3bkdYNIL2LRD0gejPF_hiiPwBy5WCyiVnK-cwquy5an-T1KjTXEDYfkvzfazzxBfOjxvQdQEPZanJUbe_BGxDNGdRf2ixTcOLYbDDQ6v3FcrtSnWViGFM2im0X7wZIqsjfNU7_evh1WsexCMFiAtUmY3Ngwb3OIZSZrzrzOcaCpNRERKGv9_69yLSRc_00VUQD99QTU73jLezhzI5kwPEh"/>
+</div>
+</div>
+</nav>
+<div class="flex flex-1 overflow-hidden">
+<!-- Main Content -->
+<main class="flex-1 overflow-y-auto p-8 lg:p-12">
+<!-- Page Header -->
+<header class="mb-12">
+<div class="flex items-baseline gap-4 mb-2">
+<span class="text-outline font-mono text-sm uppercase tracking-widest">// COST ENGINEERING</span>
+</div>
+<h1 class="text-4xl font-headline font-extrabold text-on-surface tracking-tight">Infrastructure Spend Analysis.</h1>
+</header>
+<!-- Metrics Row -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-12">
+<div class="bg-surface-container-low rounded-xl p-6 relative overflow-hidden group">
+<div class="absolute top-0 right-0 p-4 opacity-10 group-hover:opacity-20 transition-opacity">
+<span class="material-symbols-outlined text-6xl text-primary-container">account_balance_wallet</span>
+</div>
+<span class="font-mono text-outline text-xs block mb-2 uppercase tracking-wider">Monthly Spend</span>
+<div class="text-4xl font-headline font-bold text-on-surface mb-2">$8,240</div>
+<div class="flex items-center gap-2 mt-4">
+<span class="material-symbols-outlined text-primary-container text-sm">arrow_downward</span>
+<span class="font-mono text-sm text-primary-container">-$1,240 vs Last Month</span>
+</div>
+</div>
+<div class="bg-surface-container-low rounded-xl p-6 relative overflow-hidden group">
+<div class="absolute top-0 right-0 p-4 opacity-10 group-hover:opacity-20 transition-opacity">
+<span class="material-symbols-outlined text-6xl text-primary-container">recycling</span>
+</div>
+<span class="font-mono text-outline text-xs block mb-2 uppercase tracking-wider">Waste Eliminated</span>
+<div class="text-4xl font-headline font-bold text-on-surface mb-2">$2,840</div>
+<div class="flex items-center gap-2 mt-4">
+<span class="w-1.5 h-1.5 rounded-full bg-primary-fixed pulsing"></span>
+<span class="font-mono text-sm text-outline">Active Optimization</span>
+</div>
+</div>
+<div class="bg-surface-container-low rounded-xl p-6 relative overflow-hidden group flex flex-col justify-between">
+<span class="font-mono text-outline text-xs block mb-2 uppercase tracking-wider">Forecast Accuracy</span>
+<div class="flex items-end gap-2">
+<div class="text-4xl font-headline font-bold text-on-surface">98.4%</div>
+</div>
+<div class="w-full bg-surface-container-highest h-1 rounded-full mt-4 overflow-hidden">
+<div class="bg-primary-container h-full rounded-full w-[98.4%]"></div>
+</div>
+</div>
+</div>
+<!-- Bento Grid Main Content -->
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-8">
+<!-- Main Chart Area (Spans 2 cols) -->
+<div class="lg:col-span-2 bg-surface-container-low rounded-xl p-6 relative">
+<div class="flex justify-between items-center mb-8">
+<div>
+<h2 class="text-lg font-headline font-bold text-on-surface">Spend Trend</h2>
+<p class="font-mono text-xs text-outline mt-1">6-Month Historic</p>
+</div>
+<div class="flex gap-2">
+<button class="px-3 py-1 bg-surface-container-highest text-xs font-mono rounded-DEFAULT text-on-surface hover:bg-surface-bright transition-colors">YTD</button>
+<button class="px-3 py-1 bg-surface-container-highest text-xs font-mono rounded-DEFAULT text-on-surface hover:bg-surface-bright transition-colors">6M</button>
+</div>
+</div>
+<!-- Placeholder Chart visualization -->
+<div class="h-64 flex items-end justify-between gap-2 mt-4 relative">
+<!-- Chart Grid lines -->
+<div class="absolute inset-0 flex flex-col justify-between pointer-events-none opacity-20">
+<div class="border-t border-outline-variant w-full"></div>
+<div class="border-t border-outline-variant w-full"></div>
+<div class="border-t border-outline-variant w-full"></div>
+<div class="border-t border-outline-variant w-full"></div>
+</div>
+<!-- Bars -->
+<div class="w-full bg-surface-container-highest h-[85%] rounded-t-sm relative group">
+<div class="absolute -top-6 left-1/2 -translate-x-1/2 opacity-0 group-hover:opacity-100 transition-opacity font-mono text-xs text-outline">$13k</div>
+</div>
+<div class="w-full bg-surface-container-highest h-[75%] rounded-t-sm relative group">
+<div class="absolute -top-6 left-1/2 -translate-x-1/2 opacity-0 group-hover:opacity-100 transition-opacity font-mono text-xs text-outline">$11k</div>
+</div>
+<div class="w-full bg-surface-container-highest h-[80%] rounded-t-sm relative group">
+<div class="absolute -top-6 left-1/2 -translate-x-1/2 opacity-0 group-hover:opacity-100 transition-opacity font-mono text-xs text-outline">$12k</div>
+</div>
+<!-- Right-sizing point -->
+<div class="w-full bg-primary-container/20 h-[65%] rounded-t-sm relative border-t-2 border-primary-container group">
+<!-- Annotation -->
+<div class="absolute -top-16 left-1/2 -translate-x-1/2 glass-panel px-3 py-2 rounded-lg whitespace-nowrap z-10 ghost-border flex flex-col items-center">
+<span class="font-mono text-xs text-primary-container">Right-sizing applied</span>
+<div class="w-2 h-2 bg-surface-container-highest rotate-45 absolute -bottom-1 border-b border-r border-outline-variant opacity-20"></div>
+</div>
+</div>
+<div class="w-full bg-surface-container-highest h-[55%] rounded-t-sm relative group">
+<div class="absolute -top-6 left-1/2 -translate-x-1/2 opacity-0 group-hover:opacity-100 transition-opacity font-mono text-xs text-outline">$8.5k</div>
+</div>
+<div class="w-full bg-surface-container-highest h-[50%] rounded-t-sm relative group">
+<div class="absolute -top-6 left-1/2 -translate-x-1/2 opacity-0 group-hover:opacity-100 transition-opacity font-mono text-xs text-outline">$8.2k</div>
+</div>
+</div>
+<!-- X Axis Labels -->
+<div class="flex justify-between mt-4 font-mono text-xs text-outline">
+<span>Jan</span>
+<span>Feb</span>
+<span>Mar</span>
+<span class="text-primary-container">Apr</span>
+<span>May</span>
+<span>Jun</span>
+</div>
+</div>
+<!-- Right Panel: Auto-Scaling Schedule -->
+<div class="bg-surface-container-low rounded-xl p-6 flex flex-col">
+<h2 class="text-lg font-headline font-bold text-on-surface mb-1">Auto-Scaling Schedule</h2>
+<p class="font-mono text-xs text-outline mb-6">Active Policy Rules</p>
+<div class="flex-1 node-gutter pl-4 flex flex-col gap-6">
+<div class="relative">
+<div class="absolute -left-[21px] top-1 w-2.5 h-2.5 rounded-full bg-outline"></div>
+<div class="flex justify-between items-start mb-1">
+<span class="font-headline font-semibold text-sm text-on-surface">Scale Up</span>
+<span class="font-mono text-xs text-primary-container">08:00 AM</span>
+</div>
+<p class="font-mono text-xs text-outline">Business Hours Start</p>
+<div class="mt-2 bg-surface-container-lowest px-3 py-2 rounded-DEFAULT ghost-border flex items-center gap-2">
+<span class="material-symbols-outlined text-xs text-outline">add_circle</span>
+<span class="font-mono text-xs text-secondary">Min Nodes: 12</span>
+</div>
+</div>
+<div class="relative">
+<div class="absolute -left-[21px] top-1 w-2.5 h-2.5 rounded-full bg-outline"></div>
+<div class="flex justify-between items-start mb-1">
+<span class="font-headline font-semibold text-sm text-on-surface">Scale Down</span>
+<span class="font-mono text-xs text-secondary">18:00 PM</span>
+</div>
+<p class="font-mono text-xs text-outline">Off-Peak Hours</p>
+<div class="mt-2 bg-surface-container-lowest px-3 py-2 rounded-DEFAULT ghost-border flex items-center gap-2">
+<span class="material-symbols-outlined text-xs text-outline">remove_circle</span>
+<span class="font-mono text-xs text-secondary">Min Nodes: 3</span>
+</div>
+</div>
+<div class="relative">
+<div class="absolute -left-[21px] top-1 w-2.5 h-2.5 rounded-full bg-surface-container-highest border border-outline"></div>
+<div class="flex justify-between items-start mb-1">
+<span class="font-headline font-semibold text-sm text-outline">Weekend Mode</span>
+<span class="font-mono text-xs text-outline">Sat-Sun</span>
+</div>
+<p class="font-mono text-xs text-outline-variant">Baseline maintenance only</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Bottom Row: Waste Analysis & Environment Status -->
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+<!-- Waste Analysis Table (Spans 2 cols) -->
+<div class="lg:col-span-2 bg-surface-container-low rounded-xl overflow-hidden flex flex-col">
+<div class="p-6 pb-4 border-b border-outline-variant/20 flex justify-between items-center">
+<div>
+<h2 class="text-lg font-headline font-bold text-on-surface">Waste Analysis</h2>
+<p class="font-mono text-xs text-outline mt-1">Instance Right-Sizing</p>
+</div>
+<div class="font-mono text-sm text-primary-container font-bold bg-primary-container/10 px-3 py-1 rounded-DEFAULT">
+                            Total: -$894/month
+                        </div>
+</div>
+<div class="flex-1 overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-surface-container-lowest border-b border-outline-variant/20">
+<th class="px-6 py-3 font-mono text-xs text-outline font-normal">Instance ID</th>
+<th class="px-6 py-3 font-mono text-xs text-outline font-normal">Previous Size</th>
+<th class="px-6 py-3 font-mono text-xs text-outline font-normal">Current Size</th>
+<th class="px-6 py-3 font-mono text-xs text-outline font-normal text-right">Monthly Savings</th>
+</tr>
+</thead>
+<tbody class="font-mono text-sm">
+<tr class="border-b border-outline-variant/10 hover:bg-surface-container-highest transition-colors">
+<td class="px-6 py-4 text-on-surface">i-0a1b2c3d4e</td>
+<td class="px-6 py-4 text-error">t3.xlarge</td>
+<td class="px-6 py-4 text-primary-container flex items-center gap-2">
+<span class="material-symbols-outlined text-[16px]">arrow_right_alt</span> t3.medium
+                                    </td>
+<td class="px-6 py-4 text-primary-container text-right">-$310.00</td>
+</tr>
+<tr class="bg-surface-container-lowest border-b border-outline-variant/10 hover:bg-surface-container-highest transition-colors">
+<td class="px-6 py-4 text-on-surface">i-0f5g6h7i8j</td>
+<td class="px-6 py-4 text-error">m5.2xlarge</td>
+<td class="px-6 py-4 text-primary-container flex items-center gap-2">
+<span class="material-symbols-outlined text-[16px]">arrow_right_alt</span> m5.large
+                                    </td>
+<td class="px-6 py-4 text-primary-container text-right">-$420.00</td>
+</tr>
+<tr class="hover:bg-surface-container-highest transition-colors">
+<td class="px-6 py-4 text-on-surface">i-0k9l8m7n6o</td>
+<td class="px-6 py-4 text-error">c5.large</td>
+<td class="px-6 py-4 text-primary-container flex items-center gap-2">
+<span class="material-symbols-outlined text-[16px]">arrow_right_alt</span> c5.medium
+                                    </td>
+<td class="px-6 py-4 text-primary-container text-right">-$164.00</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<!-- Environment Parity Status -->
+<div class="bg-surface-container-low rounded-xl p-6 flex flex-col justify-between">
+<div>
+<h2 class="text-lg font-headline font-bold text-on-surface mb-1">Environment Parity</h2>
+<p class="font-mono text-xs text-outline mb-6">Configuration Drift Monitor</p>
+<div class="flex flex-col gap-4">
+<div class="flex items-center justify-between bg-surface-container-lowest p-3 rounded-lg ghost-border">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-primary-container" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+<span class="font-headline text-sm font-medium text-on-surface">Production</span>
+</div>
+<span class="font-mono text-xs text-outline">Aligned</span>
+</div>
+<div class="flex items-center justify-between bg-surface-container-lowest p-3 rounded-lg ghost-border">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-primary-container" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+<span class="font-headline text-sm font-medium text-on-surface">Staging</span>
+</div>
+<span class="font-mono text-xs text-outline">Aligned</span>
+</div>
+<div class="flex items-center justify-between bg-surface-container-lowest p-3 rounded-lg ghost-border">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-primary-container" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+<span class="font-headline text-sm font-medium text-on-surface">Development</span>
+</div>
+<span class="font-mono text-xs text-outline">Aligned</span>
+</div>
+</div>
+</div>
+<div class="mt-8 pt-4 border-t border-outline-variant/20 flex items-center justify-between">
+<span class="font-mono text-sm text-on-surface">Zero Drift Streak</span>
+<div class="flex items-baseline gap-1">
+<span class="text-2xl font-headline font-bold text-primary-container">47</span>
+<span class="font-mono text-xs text-outline">days</span>
+</div>
+</div>
+</div>
+</div>
+</main>
+</div>
+</body></html>

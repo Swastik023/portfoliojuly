@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>DataHarvest - Pipeline Monitor</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Space+Grotesk:wght@400;500;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "surface-container-lowest": "#0e0e0e",
+                      "secondary": "#c9c6c5",
+                      "surface-tint": "#00e479",
+                      "on-secondary-fixed-variant": "#474646",
+                      "secondary-fixed-dim": "#c9c6c5",
+                      "surface-variant": "#353534",
+                      "primary": "#f1ffef",
+                      "primary-fixed-dim": "#00e479",
+                      "inverse-primary": "#006d37",
+                      "on-secondary-fixed": "#1c1b1b",
+                      "tertiary-fixed": "#ffe08d",
+                      "tertiary-fixed-dim": "#e5c364",
+                      "on-error-container": "#ffdad6",
+                      "error-container": "#93000a",
+                      "surface": "#131313",
+                      "on-tertiary-fixed-variant": "#584400",
+                      "primary-fixed": "#60ff99",
+                      "surface-dim": "#131313",
+                      "on-background": "#e5e2e1",
+                      "secondary-fixed": "#e5e2e1",
+                      "on-tertiary-container": "#795f01",
+                      "on-secondary": "#313030",
+                      "background": "#131313",
+                      "secondary-container": "#4a4949",
+                      "outline-variant": "#3b4b3d",
+                      "surface-bright": "#3a3939",
+                      "on-error": "#690005",
+                      "surface-container-high": "#2a2a2a",
+                      "on-tertiary-fixed": "#241a00",
+                      "on-primary-fixed-variant": "#005228",
+                      "surface-container": "#201f1f",
+                      "on-primary-container": "#007139",
+                      "tertiary-container": "#ffdb79",
+                      "error": "#ffb4ab",
+                      "primary-container": "#00ff88",
+                      "tertiary": "#fffaf7",
+                      "on-surface-variant": "#b9cbb9",
+                      "on-tertiary": "#3d2f00",
+                      "on-secondary-container": "#bab8b7",
+                      "outline": "#849585",
+                      "on-surface": "#e5e2e1",
+                      "inverse-on-surface": "#313030",
+                      "on-primary": "#003919",
+                      "surface-container-highest": "#353534",
+                      "inverse-surface": "#e5e2e1",
+                      "surface-container-low": "#1c1b1b",
+                      "on-primary-fixed": "#00210c"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.125rem",
+                      "lg": "0.25rem",
+                      "xl": "0.5rem",
+                      "full": "0.75rem"
+              },
+              "spacing": {},
+              "fontFamily": {
+                      "headline": [
+                              "Space Grotesk"
+                      ],
+                      "body": [
+                              "Inter"
+                      ],
+                      "label": [
+                              "Inter"
+                      ]
+              }
+      },
+          },
+        }
+      </script>
+<style>
+        .font-mono-data { font-family: 'JetBrains Mono', monospace; }
+        /* Tonal stack baseline */
+        body { background-color: #0a0a0a; /* Specific request override from base theme surface #131313 */ }
+    </style>
+</head>
+<body class="text-on-surface font-body antialiased selection:bg-primary-container/30 selection:text-primary-container min-h-screen flex flex-col">
+<!-- TopAppBar -->
+<nav class="bg-[#0d0d0d] dark:bg-zinc-950 docked full-width top-0 h-16 bg-zinc-900/40 border-b border-zinc-800/20 flat no-shadows tonal-stacking flex justify-between items-center px-8 w-full max-w-full shrink-0">
+<div class="flex items-center gap-12">
+<div class="text-xl font-bold tracking-tighter text-[#00ff88] font-['Space_Grotesk']">
+                DataHarvest
+            </div>
+<div class="hidden md:flex items-center gap-6 mt-1">
+<a class="text-[#00ff88] border-b-2 border-[#00ff88] pb-1 font-['Space_Grotesk'] tracking-tight text-sm uppercase font-medium hover:bg-emerald-400/10 hover:text-[#00ff88] transition-all opacity-80 scale-95 transition-transform" href="#">Overview</a>
+<a class="text-zinc-400 hover:text-zinc-100 transition-colors font-['Space_Grotesk'] tracking-tight text-sm uppercase font-medium hover:bg-emerald-400/10 hover:text-[#00ff88] transition-all" href="#">Spiders</a>
+<a class="text-zinc-400 hover:text-zinc-100 transition-colors font-['Space_Grotesk'] tracking-tight text-sm uppercase font-medium hover:bg-emerald-400/10 hover:text-[#00ff88] transition-all" href="#">Jobs</a>
+<a class="text-zinc-400 hover:text-zinc-100 transition-colors font-['Space_Grotesk'] tracking-tight text-sm uppercase font-medium hover:bg-emerald-400/10 hover:text-[#00ff88] transition-all" href="#">Data Quality</a>
+<a class="text-zinc-400 hover:text-zinc-100 transition-colors font-['Space_Grotesk'] tracking-tight text-sm uppercase font-medium hover:bg-emerald-400/10 hover:text-[#00ff88] transition-all" href="#">Alerts</a>
+<a class="text-zinc-400 hover:text-zinc-100 transition-colors font-['Space_Grotesk'] tracking-tight text-sm uppercase font-medium hover:bg-emerald-400/10 hover:text-[#00ff88] transition-all" href="#">Config Center</a>
+</div>
+</div>
+<div class="flex items-center gap-6">
+<div class="flex items-center gap-2 font-['Space_Grotesk'] text-sm tracking-tight text-[#00ff88]">
+<span class="w-2 h-2 rounded-full bg-[#00ff88] shadow-[0_0_8px_rgba(0,255,136,0.6)] animate-pulse"></span>
+<span>PIPELINE ACTIVE</span>
+<span class="text-zinc-500 font-mono-data text-xs ml-2">14:32:00 UTC</span>
+</div>
+<div class="flex items-center gap-4 text-zinc-400">
+<button class="hover:text-zinc-100 hover:bg-emerald-400/10 transition-all rounded p-1"><span class="material-symbols-outlined text-[20px]">terminal</span></button>
+<button class="hover:text-zinc-100 hover:bg-emerald-400/10 transition-all rounded p-1"><span class="material-symbols-outlined text-[20px]">settings</span></button>
+<button class="hover:text-zinc-100 hover:bg-emerald-400/10 transition-all rounded p-1"><span class="material-symbols-outlined text-[20px]">account_circle</span></button>
+</div>
+</div>
+</nav>
+<main class="flex-1 p-8 max-w-[1440px] mx-auto w-full flex flex-col gap-6">
+<!-- Top Metrics -->
+<section class="grid grid-cols-5 gap-6">
+<div class="bg-surface-container-low rounded-lg p-5 flex flex-col justify-between min-h-[100px]">
+<div class="text-on-surface-variant font-body text-xs font-medium uppercase tracking-wider">Products Tracked</div>
+<div class="flex items-end justify-between mt-2">
+<div class="font-headline text-3xl text-on-surface">10,284</div>
+<div class="text-primary-container font-mono-data text-xs flex items-center gap-1 bg-primary-container/10 px-2 py-1 rounded">
+<span class="material-symbols-outlined text-[12px]">arrow_upward</span> +127 today
+                    </div>
+</div>
+</div>
+<div class="bg-surface-container-low rounded-lg p-5 flex flex-col justify-between min-h-[100px]">
+<div class="text-on-surface-variant font-body text-xs font-medium uppercase tracking-wider">Active Spiders</div>
+<div class="flex flex-col mt-2">
+<div class="font-headline text-3xl text-on-surface">12</div>
+<div class="text-secondary font-mono-data text-xs mt-1">8 Scrapy + 4 Selenium</div>
+</div>
+</div>
+<div class="bg-surface-container-low rounded-lg p-5 flex flex-col justify-between min-h-[100px]">
+<div class="text-on-surface-variant font-body text-xs font-medium uppercase tracking-wider">Schema Valid</div>
+<div class="flex flex-col mt-2">
+<div class="font-headline text-3xl text-on-surface">99.7%</div>
+<div class="text-secondary font-mono-data text-xs mt-1 flex items-center gap-1">
+                        847 validated today <span class="text-primary-container">✓</span>
+</div>
+</div>
+</div>
+<div class="bg-surface-container-low rounded-lg p-5 flex flex-col justify-between min-h-[100px]">
+<div class="text-on-surface-variant font-body text-xs font-medium uppercase tracking-wider">Jobs Completed</div>
+<div class="flex flex-col mt-2">
+<div class="font-headline text-3xl text-on-surface">847</div>
+<div class="text-secondary font-mono-data text-xs mt-1">avg 2.3min runtime</div>
+</div>
+</div>
+<div class="bg-surface-container-low rounded-lg p-5 flex flex-col justify-between min-h-[100px]">
+<div class="text-on-surface-variant font-body text-xs font-medium uppercase tracking-wider">Silent Failures</div>
+<div class="flex flex-col mt-2">
+<div class="font-headline text-3xl text-on-surface">0</div>
+<div class="text-secondary font-mono-data text-xs mt-1 flex items-center gap-1">
+                        fail-loud active <span class="text-primary-container">✓</span>
+</div>
+</div>
+</div>
+</section>
+<!-- Main Layout (3 Columns) -->
+<section class="grid grid-cols-12 gap-6 h-[500px]">
+<!-- LEFT: Active Spiders (35% roughly col-span-4) -->
+<div class="col-span-4 bg-surface-container rounded-lg flex flex-col overflow-hidden">
+<div class="p-5 pb-3 border-b border-surface-container-highest">
+<h2 class="font-headline text-lg font-medium text-on-surface flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px] text-primary-container">bug_report</span> Active Spiders
+                    </h2>
+</div>
+<div class="flex-1 overflow-y-auto p-5 space-y-6">
+<!-- Scrapy Section -->
+<div>
+<h3 class="text-on-surface-variant font-mono-data text-xs mb-3 border-b border-surface-container-highest pb-1">SCRAPY SPIDERS</h3>
+<div class="space-y-4">
+<!-- Item -->
+<div class="flex flex-col gap-2">
+<div class="flex justify-between items-center text-sm">
+<div class="font-medium text-on-surface">amazon.in</div>
+<div class="flex items-center gap-2">
+<span class="text-xs font-mono-data text-secondary">1.2k rec</span>
+<span class="text-[10px] font-mono-data px-1.5 py-0.5 rounded bg-primary-container/20 text-primary-container uppercase">Running</span>
+</div>
+</div>
+<div class="w-full bg-surface-container-highest rounded-full h-1">
+<div class="bg-gradient-to-r from-primary-container to-primary-fixed-dim h-1 rounded-full" style="width: 84%"></div>
+</div>
+</div>
+<!-- Item -->
+<div class="flex flex-col gap-2">
+<div class="flex justify-between items-center text-sm">
+<div class="font-medium text-on-surface">flipkart</div>
+<div class="flex items-center gap-2">
+<span class="text-xs font-mono-data text-secondary">840 rec</span>
+<span class="text-[10px] font-mono-data px-1.5 py-0.5 rounded bg-primary-container/20 text-primary-container uppercase">Running</span>
+</div>
+</div>
+<div class="w-full bg-surface-container-highest rounded-full h-1">
+<div class="bg-gradient-to-r from-primary-container to-primary-fixed-dim h-1 rounded-full" style="width: 61%"></div>
+</div>
+</div>
+<!-- Item -->
+<div class="flex flex-col gap-2">
+<div class="flex justify-between items-center text-sm">
+<div class="font-medium text-on-surface">snapdeal</div>
+<div class="flex items-center gap-2">
+<span class="text-xs font-mono-data text-secondary">312 rec</span>
+<span class="text-[10px] font-mono-data px-1.5 py-0.5 rounded bg-surface-variant text-on-surface-variant uppercase">Done</span>
+</div>
+</div>
+<div class="w-full bg-surface-container-highest rounded-full h-1">
+<div class="bg-surface-variant h-1 rounded-full" style="width: 100%"></div>
+</div>
+</div>
+<!-- Item -->
+<div class="flex flex-col gap-2">
+<div class="flex justify-between items-center text-sm">
+<div class="font-medium text-on-surface">meesho</div>
+<div class="flex items-center gap-2">
+<span class="text-xs font-mono-data text-secondary">2.1k rec</span>
+<span class="text-[10px] font-mono-data px-1.5 py-0.5 rounded bg-primary-container/20 text-primary-container uppercase">Running</span>
+</div>
+</div>
+<div class="w-full bg-surface-container-highest rounded-full h-1">
+<div class="bg-gradient-to-r from-primary-container to-primary-fixed-dim h-1 rounded-full" style="width: 92%"></div>
+</div>
+</div>
+</div>
+</div>
+<!-- Selenium Section -->
+<div>
+<h3 class="text-on-surface-variant font-mono-data text-xs mb-3 border-b border-surface-container-highest pb-1">SELENIUM SPIDERS</h3>
+<div class="space-y-4">
+<!-- Item -->
+<div class="flex flex-col gap-2">
+<div class="flex justify-between items-center text-sm">
+<div class="font-medium text-on-surface">myntra</div>
+<div class="flex items-center gap-2">
+<span class="text-xs font-mono-data text-secondary">450 rec</span>
+<span class="text-[10px] font-mono-data px-1.5 py-0.5 rounded bg-primary-container/20 text-primary-container uppercase">Running</span>
+</div>
+</div>
+<div class="w-full bg-surface-container-highest rounded-full h-1">
+<div class="bg-gradient-to-r from-primary-container to-primary-fixed-dim h-1 rounded-full" style="width: 45%"></div>
+</div>
+</div>
+<!-- Item -->
+<div class="flex flex-col gap-2">
+<div class="flex justify-between items-center text-sm">
+<div class="font-medium text-on-surface">nykaa</div>
+<div class="flex items-center gap-2">
+<span class="text-xs font-mono-data text-secondary">180 rec</span>
+<span class="text-[10px] font-mono-data px-1.5 py-0.5 rounded bg-surface-variant text-on-surface-variant uppercase">Done</span>
+</div>
+</div>
+<div class="w-full bg-surface-container-highest rounded-full h-1">
+<div class="bg-surface-variant h-1 rounded-full" style="width: 100%"></div>
+</div>
+</div>
+<!-- Item -->
+<div class="flex flex-col gap-2">
+<div class="flex justify-between items-center text-sm">
+<div class="font-medium text-on-surface">ajio</div>
+<div class="flex items-center gap-2">
+<span class="text-xs font-mono-data text-secondary">89 rec</span>
+<span class="text-[10px] font-mono-data px-1.5 py-0.5 rounded bg-primary-container/20 text-primary-container uppercase">Running</span>
+</div>
+</div>
+<div class="w-full bg-surface-container-highest rounded-full h-1">
+<div class="bg-gradient-to-r from-primary-container to-primary-fixed-dim h-1 rounded-full" style="width: 15%"></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- CENTER: Router Decision Log (40% roughly col-span-5) -->
+<div class="col-span-5 bg-[#050505] rounded-lg p-5 flex flex-col overflow-hidden relative border border-surface-container-low shadow-[inset_0_0_20px_rgba(0,0,0,0.5)]">
+<div class="absolute top-0 left-0 w-full h-4 bg-gradient-to-b from-[#050505] to-transparent z-10 pointer-events-none"></div>
+<div class="flex items-center gap-2 mb-4">
+<span class="material-symbols-outlined text-[16px] text-surface-variant">terminal</span>
+<span class="font-mono-data text-xs text-on-surface-variant uppercase tracking-wider">Router Decision Log</span>
+</div>
+<div class="flex-1 overflow-y-auto font-mono-data text-[11px] leading-relaxed space-y-1.5 text-secondary z-0 pb-4">
+<div><span class="text-surface-variant">[14:31:55]</span> <span class="text-primary-container">[INFO]</span> Core: Initialize job #848 (amazon.in_daily)</div>
+<div><span class="text-surface-variant">[14:31:56]</span> <span class="text-secondary-fixed">[DEBUG]</span> Router: DOM fingerprinting initiated...</div>
+<div><span class="text-surface-variant">[14:31:56]</span> <span class="text-primary-container">[INFO]</span> Router: Match found. Selecting method <span class="text-secondary-fixed">DOM_XPATH_V3</span></div>
+<div><span class="text-surface-variant">[14:31:57]</span> <span class="text-secondary-fixed">[DEBUG]</span> Schema Validator: Attempting strict cast for prices.</div>
+<div class="bg-tertiary-fixed/10 p-1 -mx-1 rounded"><span class="text-surface-variant">[14:31:58]</span> <span class="text-tertiary-fixed">[WARN]</span> Pipeline: Price delta detected. Product ID [ASIN:B09G9F55SY]. <span class="text-tertiary-fixed">Delta: -4.4% (89,900 -&gt; 85,900)</span></div>
+<div><span class="text-surface-variant">[14:31:59]</span> <span class="text-primary-container">[SUCCESS]</span> Schema Validator: 14/14 fields passed.</div>
+<div><span class="text-surface-variant">[14:32:00]</span> <span class="text-secondary-fixed">[DEBUG]</span> Router: DOM fingerprinting initiated (myntra_shoes)...</div>
+<div><span class="text-surface-variant">[14:32:00]</span> <span class="text-secondary-fixed">[DEBUG]</span> Selenium: Navigating to category tree /men-shoes</div>
+<div><span class="text-surface-variant">[14:32:02]</span> <span class="text-primary-container">[INFO]</span> Selenium: Capturing AJAX payload...</div>
+<div class="bg-tertiary-fixed/10 p-1 -mx-1 rounded"><span class="text-surface-variant">[14:32:03]</span> <span class="text-tertiary-fixed">[WARN]</span> Pipeline: Price delta detected. Product ID [PID:12849]. <span class="text-tertiary-fixed">Delta: +3.8% (4,999 -&gt; 5,190)</span></div>
+<div><span class="text-surface-variant">[14:32:04]</span> <span class="text-primary-container">[SUCCESS]</span> Schema Validator: 12/12 fields passed.</div>
+<div><span class="text-surface-variant">[14:32:05]</span> <span class="text-secondary-fixed">[DEBUG]</span> Scrapy: Yielding 50 items to DB pipeline.</div>
+<div><span class="text-surface-variant">[14:32:06]</span> <span class="text-secondary-fixed">[DEBUG]</span> Router: DOM fingerprinting initiated (flipkart_mobiles)...</div>
+<div class="flex items-center gap-2 mt-2 text-primary-container animate-pulse">
+<span>_</span>
+</div>
+</div>
+</div>
+<!-- RIGHT: Data Quality & Config (25% roughly col-span-3) -->
+<div class="col-span-3 flex flex-col gap-6 h-full">
+<!-- Data Quality -->
+<div class="bg-surface-container rounded-lg p-5 flex items-center gap-4 relative overflow-hidden">
+<div class="w-12 h-12 rounded-full bg-primary-container/10 flex items-center justify-center shrink-0 shadow-[0_0_15px_rgba(0,255,136,0.15)]">
+<span class="material-symbols-outlined text-[28px] text-primary-container">check_circle</span>
+</div>
+<div>
+<div class="font-headline text-lg text-on-surface">Data Quality</div>
+<div class="text-xs font-mono-data text-secondary mt-0.5">Pipeline operating at nominal accuracy.</div>
+</div>
+</div>
+<!-- Price Changes Today -->
+<div class="bg-surface-container rounded-lg p-5 flex-1 overflow-hidden flex flex-col">
+<h2 class="font-headline text-sm font-medium text-on-surface mb-4">Price Changes Today</h2>
+<div class="flex-1 overflow-y-auto space-y-3 pr-2">
+<!-- Item Red -->
+<div class="flex justify-between items-center text-sm">
+<span class="text-secondary">Samsung 55 TV</span>
+<span class="text-error font-mono-data bg-error/10 px-1.5 py-0.5 rounded text-[11px]">-4.4%</span>
+</div>
+<!-- Item Green -->
+<div class="flex justify-between items-center text-sm">
+<span class="text-secondary">iPhone 15 Pro</span>
+<span class="text-primary-container font-mono-data bg-primary-container/10 px-1.5 py-0.5 rounded text-[11px]">+3.8%</span>
+</div>
+<!-- Item Green -->
+<div class="flex justify-between items-center text-sm">
+<span class="text-secondary">Sony WH-1000XM5</span>
+<span class="text-primary-container font-mono-data bg-primary-container/10 px-1.5 py-0.5 rounded text-[11px]">+1.2%</span>
+</div>
+<!-- Item Red -->
+<div class="flex justify-between items-center text-sm">
+<span class="text-secondary">Nike Air Force 1</span>
+<span class="text-error font-mono-data bg-error/10 px-1.5 py-0.5 rounded text-[11px]">-2.0%</span>
+</div>
+<!-- Item Red -->
+<div class="flex justify-between items-center text-sm">
+<span class="text-secondary">LG Washing Mach..</span>
+<span class="text-error font-mono-data bg-error/10 px-1.5 py-0.5 rounded text-[11px]">-5.1%</span>
+</div>
+</div>
+</div>
+<!-- Config Status -->
+<div class="bg-surface-container rounded-lg p-5">
+<h2 class="font-headline text-sm font-medium text-on-surface mb-3">Config Status</h2>
+<div class="space-y-2">
+<div class="flex items-center gap-2 text-xs font-mono-data text-secondary">
+<span class="material-symbols-outlined text-[14px] text-surface-variant">description</span>
+<span>amazon_selectors.yaml</span>
+<span class="ml-auto text-primary-container">✓</span>
+</div>
+<div class="flex items-center gap-2 text-xs font-mono-data text-secondary">
+<span class="material-symbols-outlined text-[14px] text-surface-variant">description</span>
+<span>myntra_auth.yaml</span>
+<span class="ml-auto text-primary-container">✓</span>
+</div>
+<div class="flex items-center gap-2 text-xs font-mono-data text-secondary">
+<span class="material-symbols-outlined text-[14px] text-surface-variant">description</span>
+<span>global_proxy.yaml</span>
+<span class="ml-auto text-primary-container">✓</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Bottom: Performance Timeline -->
+<section class="bg-surface-container-low rounded-lg p-6 h-48 flex flex-col relative">
+<div class="flex justify-between items-start mb-4">
+<h2 class="font-headline text-lg font-medium text-on-surface">Performance Timeline</h2>
+<div class="text-xs font-mono-data text-secondary">Jobs per hour (24h)</div>
+</div>
+<div class="flex-1 w-full relative">
+<!-- Abstract Graph Lines -->
+<div class="absolute inset-0 flex flex-col justify-between">
+<div class="border-b border-surface-container-highest w-full h-[1px]"></div>
+<div class="border-b border-surface-container-highest w-full h-[1px]"></div>
+<div class="border-b border-surface-container-highest w-full h-[1px]"></div>
+<div class="border-b border-surface-container-highest w-full h-[1px]"></div>
+</div>
+<!-- Graph Line SVG -->
+<svg class="absolute inset-0 w-full h-full" preserveaspectratio="none" viewbox="0 0 1000 100">
+<path class="drop-shadow-[0_4px_6px_rgba(0,255,136,0.2)]" d="M0,80 Q50,75 100,60 T200,40 T300,50 T400,30 T500,20 T600,45 T700,10 T800,25 T900,15 T1000,5" fill="none" stroke="#00ff88" stroke-width="2" vector-effect="non-scaling-stroke"></path>
+<circle class="animate-pulse" cx="700" cy="10" fill="#00ff88" r="4"></circle>
+</svg>
+<!-- Annotation -->
+<div class="absolute left-[70%] top-[20px] flex flex-col items-center pointer-events-none">
+<div class="bg-surface-container-highest text-primary-container font-mono-data text-[10px] px-2 py-1 rounded shadow-lg border border-outline-variant/20 whitespace-nowrap">
+                        Selenium pool +2 workers
+                    </div>
+<div class="w-[1px] h-8 bg-primary-container/50"></div>
+</div>
+</div>
+</section>
+</main>
+</body></html>

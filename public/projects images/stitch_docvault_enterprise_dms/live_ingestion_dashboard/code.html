@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>DocVault - Live Ingestion Dashboard</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "primary-dim": "#00ed7e",
+                        "surface-container-highest": "#262626",
+                        "tertiary-fixed": "#00dcff",
+                        "primary": "#a4ffb9",
+                        "on-secondary": "#005e3e",
+                        "tertiary-fixed-dim": "#00cdee",
+                        "on-error-container": "#ffa8a3",
+                        "on-secondary-fixed-variant": "#006946",
+                        "primary-container": "#00fd87",
+                        "on-tertiary": "#005361",
+                        "on-tertiary-container": "#004956",
+                        "on-tertiary-fixed-variant": "#005361",
+                        "surface-tint": "#a4ffb9",
+                        "on-primary-fixed-variant": "#006632",
+                        "on-primary-container": "#005b2c",
+                        "on-secondary-fixed": "#004930",
+                        "surface-variant": "#262626",
+                        "tertiary-dim": "#00cdee",
+                        "on-primary-fixed": "#004621",
+                        "surface-container-high": "#201f1f",
+                        "secondary-fixed-dim": "#63ecaf",
+                        "secondary-fixed": "#72fbbd",
+                        "primary-fixed-dim": "#00ed7e",
+                        "on-background": "#ffffff",
+                        "tertiary-container": "#00dcff",
+                        "primary-fixed": "#00fd87",
+                        "secondary": "#72fbbd",
+                        "error-dim": "#d7383b",
+                        "surface": "#0e0e0e",
+                        "error": "#ff716c",
+                        "inverse-on-surface": "#565554",
+                        "on-tertiary-fixed": "#00333d",
+                        "on-primary": "#006532",
+                        "on-surface-variant": "#adaaaa",
+                        "secondary-container": "#006c49",
+                        "surface-dim": "#0e0e0e",
+                        "surface-container-lowest": "#000000",
+                        "outline-variant": "#494847",
+                        "surface-container": "#1a1919",
+                        "inverse-surface": "#fcf8f8",
+                        "on-secondary-container": "#e1ffeb",
+                        "outline": "#777575",
+                        "background": "#0e0e0e",
+                        "tertiary": "#7ee6ff",
+                        "error-container": "#9f0519",
+                        "inverse-primary": "#006e37",
+                        "surface-container-low": "#131313",
+                        "surface-bright": "#2c2c2c",
+                        "on-error": "#490006",
+                        "on-surface": "#ffffff",
+                        "secondary-dim": "#63ecaf"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "fontFamily": {
+                        "headline": ["Space Grotesk", "sans-serif"],
+                        "body": ["Inter", "sans-serif"],
+                        "label": ["Inter", "sans-serif"]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .ghost-border { outline: 1px solid rgba(73, 72, 71, 0.2); }
+        .glass-panel { background: rgba(26, 25, 25, 0.7); backdrop-filter: blur(20px); }
+        .btn-primary { background: linear-gradient(135deg, #a4ffb9, #00fd87); color: #004621; }
+    </style>
+</head>
+<body class="bg-surface text-on-surface font-body min-h-screen flex flex-col">
+<!-- TopNavBar -->
+<nav class="bg-[#0e0e0e] docked full-width top-0 bg-[#131313] flat no shadows flex items-center justify-between px-6 h-16 w-full z-50">
+<div class="flex items-center gap-8">
+<div class="text-2xl font-black tracking-tighter text-[#00ff88] font-headline">DocVault</div>
+<div class="hidden md:flex gap-6">
+<a class="font-['Space_Grotesk'] tracking-tight text-[#00ff88] border-b-2 border-[#00ff88] pb-1 uppercase text-sm font-bold" href="#">Dashboard</a>
+<a class="font-['Space_Grotesk'] tracking-tight text-[#adaaaa] hover:text-[#ffffff] transition-colors hover:bg-[#201f1f] transition-all duration-200 uppercase text-sm font-bold px-2 py-1 rounded" href="#">Inbox</a>
+<a class="font-['Space_Grotesk'] tracking-tight text-[#adaaaa] hover:text-[#ffffff] transition-colors hover:bg-[#201f1f] transition-all duration-200 uppercase text-sm font-bold px-2 py-1 rounded" href="#">Categories</a>
+<a class="font-['Space_Grotesk'] tracking-tight text-[#adaaaa] hover:text-[#ffffff] transition-colors hover:bg-[#201f1f] transition-all duration-200 uppercase text-sm font-bold px-2 py-1 rounded" href="#">Duplicates</a>
+<a class="font-['Space_Grotesk'] tracking-tight text-[#adaaaa] hover:text-[#ffffff] transition-colors hover:bg-[#201f1f] transition-all duration-200 uppercase text-sm font-bold px-2 py-1 rounded" href="#">Audit Log</a>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-[#00ff88] cursor-pointer hover:bg-[#201f1f] p-1 rounded transition-all duration-200" data-icon="search">search</span>
+<span class="material-symbols-outlined text-[#00ff88] cursor-pointer hover:bg-[#201f1f] p-1 rounded transition-all duration-200" data-icon="settings">settings</span>
+<span class="material-symbols-outlined text-[#00ff88] cursor-pointer hover:bg-[#201f1f] p-1 rounded transition-all duration-200" data-icon="notifications">notifications</span>
+<img alt="System Administrator Profile" class="w-8 h-8 rounded-full border border-outline-variant" data-alt="close-up of a professional male system administrator in a dark server room setting with subtle green lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDsrmddEnMyeBFWvnSLqOrIsp7xHU7jPw3Y8IVd0Pa3D7wPyGVtp_NvE44FiOJDmVic3NHuDkTdcCAwdPvVKM7sH0AjFptjUumDldYXhbAZFplS9i5M3Dzdu0vtNN8oh82XqJwRULJ66SCnYOUTykym_jnz7BW9iGafMMKHkwuK_PT6BGLNdYm2VyiIdddkKcCxzSh6s_Xrp10F6t8JlVqLmuii01R667LdNOePC5BscMIe3v3xF775C3ZS_9rOFFy_F1_rJvZtnC3g"/>
+</div>
+</nav>
+<main class="flex-1 p-6 flex flex-col gap-6">
+<!-- Metrics Cards -->
+<div class="grid grid-cols-1 md:grid-cols-5 gap-4">
+<div class="bg-surface-container-low p-4 rounded-md ghost-border flex flex-col justify-between">
+<span class="text-on-surface-variant font-label text-xs uppercase tracking-widest">Documents Managed</span>
+<div class="mt-2">
+<span class="font-headline text-2xl font-bold tracking-tight text-on-surface">48,291</span>
+<span class="text-primary text-xs ml-2 font-mono">+127 today</span>
+</div>
+</div>
+<div class="bg-surface-container-low p-4 rounded-md ghost-border flex flex-col justify-between">
+<span class="text-on-surface-variant font-label text-xs uppercase tracking-widest">Auto-categorized</span>
+<div class="mt-2">
+<span class="font-headline text-2xl font-bold tracking-tight text-on-surface">99.1%</span>
+<span class="text-on-surface-variant text-xs ml-2">accuracy</span>
+</div>
+</div>
+<div class="bg-surface-container-low p-4 rounded-md ghost-border flex flex-col justify-between">
+<span class="text-on-surface-variant font-label text-xs uppercase tracking-widest">Duplicates Caught</span>
+<div class="mt-2">
+<span class="font-headline text-2xl font-bold tracking-tight text-on-surface">341</span>
+<span class="text-on-surface-variant text-xs ml-2 font-mono">(SHA-256 hash)</span>
+</div>
+</div>
+<div class="bg-surface-container-low p-4 rounded-md ghost-border border-l-2 border-yellow-500 flex flex-col justify-between">
+<span class="text-yellow-500 font-label text-xs uppercase tracking-widest">In Review Queue</span>
+<div class="mt-2">
+<span class="font-headline text-2xl font-bold tracking-tight text-on-surface">8</span>
+<span class="text-on-surface-variant text-xs ml-2">needs human review</span>
+</div>
+</div>
+<div class="bg-surface-container-low p-4 rounded-md ghost-border flex flex-col justify-between">
+<span class="text-on-surface-variant font-label text-xs uppercase tracking-widest">Storage Saved</span>
+<div class="mt-2">
+<span class="font-headline text-2xl font-bold tracking-tight text-on-surface">12.4GB</span>
+<span class="text-on-surface-variant text-xs ml-2">deduplication</span>
+</div>
+</div>
+</div>
+<!-- Main Layout -->
+<div class="flex flex-col lg:flex-row gap-6 flex-1">
+<!-- Left Column: Live Feed -->
+<div class="w-full lg:w-[45%] flex flex-col gap-4">
+<div class="flex items-center gap-2">
+<h2 class="font-headline text-base font-bold text-on-surface">Live Ingestion Pipeline</h2>
+<div class="w-2 h-2 rounded-full bg-primary animate-pulse"></div>
+<span class="text-primary font-label text-[10px] font-bold uppercase tracking-widest">LIVE</span>
+</div>
+<div class="bg-surface-container-lowest p-4 rounded-md ghost-border flex-1 font-mono text-sm overflow-y-auto">
+<div class="flex flex-col gap-2">
+<div class="flex items-start gap-4">
+<span class="text-tertiary">[14:32:11]</span>
+<span class="text-on-surface flex-1">invoice_2024_0891.pdf</span>
+<span class="text-primary">DONE</span>
+</div>
+<div class="flex items-start gap-4">
+<span class="text-tertiary">[14:32:10]</span>
+<span class="text-on-surface flex-1">contract_ClientCo_v3.pdf</span>
+<span class="text-primary">DONE</span>
+</div>
+<div class="flex items-start gap-4">
+<span class="text-tertiary">[14:32:09]</span>
+<span class="text-on-surface flex-1">report_Q1_2024.xlsx</span>
+<div class="flex flex-col items-end">
+<span class="text-error">DUPLICATE FOUND</span>
+<span class="text-error-dim text-xs">Action: FLAGGED FOR REVIEW</span>
+</div>
+</div>
+<div class="flex items-start gap-4">
+<span class="text-tertiary">[14:32:08]</span>
+<span class="text-on-surface flex-1">scan_page_0023.pdf</span>
+<div class="flex flex-col items-end">
+<span class="text-yellow-500">NO MATCH</span>
+<span class="text-yellow-600 text-xs">Action: REVIEW QUEUE</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Right Column: Browser & Queue -->
+<div class="w-full lg:w-[55%] flex flex-col gap-6">
+<!-- Category Browser -->
+<div class="flex flex-col gap-4 bg-surface-container-low p-6 rounded-md ghost-border flex-1">
+<h2 class="font-headline text-base font-bold text-on-surface">Document Library</h2>
+<div class="relative">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant" data-icon="search">search</span>
+<input class="w-full bg-surface-container border-b-2 border-transparent focus:border-primary focus:ring-0 text-on-surface pl-10 py-2 rounded-t-md outline-none transition-colors font-body text-sm" placeholder="Search 48,291 documents..." type="text"/>
+</div>
+<div class="flex gap-2 text-xs font-label text-on-surface-variant">
+<span>Recent:</span>
+<a class="hover:text-primary" href="#">invoice_2024</a>,
+                        <a class="hover:text-primary" href="#">contract_client</a>,
+                        <a class="hover:text-primary" href="#">Q1_report</a>
+</div>
+<div class="flex flex-col mt-4 font-body text-sm">
+<!-- Finance -->
+<div class="flex flex-col">
+<div class="flex items-center gap-2 py-2 hover:bg-surface-container-high px-2 rounded cursor-pointer transition-colors group">
+<span class="material-symbols-outlined text-secondary text-sm" data-icon="folder">folder</span>
+<span class="text-on-surface">Finance</span>
+<span class="text-xs text-on-surface-variant ml-auto group-hover:text-primary">12,441 docs</span>
+<div class="w-2 h-2 rounded-full bg-primary ml-2"></div>
+</div>
+<div class="flex flex-col pl-6 border-l border-outline-variant/20 ml-2 mt-1 gap-1">
+<div class="flex items-center gap-2 py-1 hover:bg-surface-container-high px-2 rounded cursor-pointer transition-colors">
+<span class="material-symbols-outlined text-secondary text-sm" data-icon="folder_open">folder_open</span>
+<span class="text-on-surface-variant">Invoices</span>
+</div>
+<div class="flex items-center gap-2 py-1 hover:bg-surface-container-high px-2 rounded cursor-pointer transition-colors">
+<span class="material-symbols-outlined text-secondary text-sm" data-icon="folder_open">folder_open</span>
+<span class="text-on-surface-variant">Receipts</span>
+</div>
+<div class="flex items-center gap-2 py-1 hover:bg-surface-container-high px-2 rounded cursor-pointer transition-colors">
+<span class="material-symbols-outlined text-secondary text-sm" data-icon="folder_open">folder_open</span>
+<span class="text-on-surface-variant">Contracts</span>
+</div>
+</div>
+</div>
+<!-- Legal -->
+<div class="flex items-center gap-2 py-2 hover:bg-surface-container-high px-2 rounded cursor-pointer transition-colors mt-2">
+<span class="material-symbols-outlined text-secondary text-sm" data-icon="folder">folder</span>
+<span class="text-on-surface">Legal</span>
+<span class="text-xs text-on-surface-variant ml-auto">3,892 docs</span>
+</div>
+<!-- Reports -->
+<div class="flex items-center gap-2 py-2 hover:bg-surface-container-high px-2 rounded cursor-pointer transition-colors mt-1">
+<span class="material-symbols-outlined text-secondary text-sm" data-icon="folder">folder</span>
+<span class="text-on-surface">Reports</span>
+<span class="text-xs text-on-surface-variant ml-auto">8,341 docs</span>
+</div>
+<!-- HR -->
+<div class="flex items-center gap-2 py-2 hover:bg-surface-container-high px-2 rounded cursor-pointer transition-colors mt-1">
+<span class="material-symbols-outlined text-secondary text-sm" data-icon="folder">folder</span>
+<span class="text-on-surface">HR</span>
+<span class="text-xs text-on-surface-variant ml-auto">4,221 docs</span>
+</div>
+<!-- Review Queue -->
+<div class="flex items-center gap-2 py-2 hover:bg-surface-container-high px-2 rounded cursor-pointer transition-colors mt-1">
+<span class="material-symbols-outlined text-yellow-500 text-sm" data-icon="warning">warning</span>
+<span class="text-yellow-500 font-medium">Review Queue</span>
+<div class="bg-yellow-500/20 text-yellow-500 text-[10px] font-bold px-2 py-0.5 rounded ml-auto">8</div>
+</div>
+</div>
+</div>
+<!-- Review Queue Bottom Panel -->
+<div class="bg-surface-container glass-panel p-4 rounded-md ghost-border flex flex-col gap-3">
+<h3 class="font-headline text-sm font-bold text-yellow-500 uppercase tracking-wider">Needs Human Review — 8 items</h3>
+<div class="flex flex-col gap-2">
+<!-- Item 1 -->
+<div class="bg-surface-container-low p-3 rounded-md ghost-border flex items-center justify-between group hover:bg-surface-container-highest transition-colors">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-on-surface-variant text-lg" data-icon="description">description</span>
+<span class="font-mono text-sm text-on-surface">scan_0023.pdf</span>
+</div>
+<div class="flex gap-2 opacity-0 group-hover:opacity-100 transition-opacity">
+<button class="btn-primary px-3 py-1 text-xs font-bold rounded">Categorize</button>
+<button class="bg-transparent border border-outline-variant text-on-surface hover:border-on-surface-variant px-3 py-1 text-xs font-bold rounded transition-colors">Skip</button>
+</div>
+</div>
+<!-- Item 2 -->
+<div class="bg-surface-container-low p-3 rounded-md ghost-border flex items-center justify-between group hover:bg-surface-container-highest transition-colors">
+<div class="flex flex-col">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-on-surface-variant text-lg" data-icon="description">description</span>
+<span class="font-mono text-sm text-on-surface">document_final.docx</span>
+</div>
+<span class="text-error text-xs ml-8 mt-1 font-mono">DUPLICATE DETECTED</span>
+</div>
+<div class="flex gap-2 opacity-0 group-hover:opacity-100 transition-opacity">
+<button class="bg-transparent border border-outline-variant text-on-surface hover:border-on-surface-variant px-3 py-1 text-xs font-bold rounded transition-colors">Keep Both</button>
+<button class="bg-error-container text-on-error-container px-3 py-1 text-xs font-bold rounded">Remove</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+</body></html>

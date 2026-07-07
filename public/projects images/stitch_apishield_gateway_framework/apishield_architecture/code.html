@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>APIShield Error Normalization &amp; Adapter Pattern</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&amp;family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "primary-fixed-dim": "#00ed7e",
+                        "primary-fixed": "#00fd87",
+                        "on-secondary": "#525151",
+                        "surface-container-high": "#201f1f",
+                        "tertiary-fixed": "#70b5ff",
+                        "error-dim": "#d7383b",
+                        "on-secondary-fixed": "#403f3f",
+                        "on-primary-fixed-variant": "#006632",
+                        "tertiary-dim": "#3aa2ff",
+                        "outline-variant": "#494847",
+                        "on-surface-variant": "#adaaaa",
+                        "inverse-surface": "#fcf8f8",
+                        "on-primary": "#006532",
+                        "surface-variant": "#262626",
+                        "on-primary-fixed": "#004621",
+                        "on-error-container": "#ffa8a3",
+                        "inverse-on-surface": "#565554",
+                        "secondary-fixed-dim": "#d7d4d3",
+                        "error-container": "#9f0519",
+                        "tertiary-container": "#2498f5",
+                        "inverse-primary": "#006e37",
+                        "surface-container": "#1a1919",
+                        "on-tertiary-fixed-variant": "#003b67",
+                        "surface-tint": "#a4ffb9",
+                        "surface-dim": "#0e0e0e",
+                        "on-surface": "#ffffff",
+                        "on-tertiary": "#002442",
+                        "surface-container-low": "#131313",
+                        "surface-bright": "#2c2c2c",
+                        "on-background": "#ffffff",
+                        "on-tertiary-fixed": "#001930",
+                        "primary": "#a4ffb9",
+                        "surface": "#0e0e0e",
+                        "on-primary-container": "#005b2c",
+                        "primary-dim": "#00ed7e",
+                        "secondary-container": "#474646",
+                        "surface-container-lowest": "#000000",
+                        "surface-container-highest": "#262626",
+                        "tertiary": "#44a5ff",
+                        "background": "#0e0e0e",
+                        "tertiary-fixed-dim": "#4ca8ff",
+                        "on-error": "#490006",
+                        "secondary-fixed": "#e5e2e1",
+                        "on-secondary-container": "#d2d0cf",
+                        "outline": "#777575",
+                        "error": "#ff716c",
+                        "on-tertiary-container": "#001429",
+                        "secondary-dim": "#d7d4d3",
+                        "on-secondary-fixed-variant": "#5c5b5b",
+                        "primary-container": "#00fd87",
+                        "secondary": "#e5e2e1"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "fontFamily": {
+                        "headline": ["Space Grotesk", "sans-serif"],
+                        "body": ["Inter", "sans-serif"],
+                        "label": ["Inter", "sans-serif"],
+                        "mono": ["JetBrains Mono", "monospace"]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        body { font-family: 'Inter', sans-serif; background-color: #0e0e0e; color: #ffffff; }
+        h1, h2, h3, .font-headline { font-family: 'Space Grotesk', sans-serif; letter-spacing: -0.02em; }
+        .font-mono { font-family: 'JetBrains Mono', monospace; }
+        
+        /* Glassmorphism utilities */
+        .glass-panel {
+            background-color: rgba(19, 19, 19, 0.8);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+        }
+        
+        .glow-primary {
+            filter: drop-shadow(0 0 4px rgba(164, 255, 185, 0.5));
+        }
+        
+        .glow-error {
+            filter: drop-shadow(0 0 4px rgba(255, 113, 108, 0.5));
+        }
+        
+        .ambient-shadow {
+            box-shadow: 0 0 60px rgba(164, 255, 185, 0.04);
+        }
+        
+        /* Custom Scrollbar for code blocks */
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: #494847; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #777575; }
+    </style>
+</head>
+<body class="bg-surface text-on-surface min-h-screen flex flex-col antialiased">
+<!-- TopNavBar (Shared Component) -->
+<nav class="bg-neutral-950/80 backdrop-blur-md fixed top-0 w-full z-50 bg-neutral-900 shadow-[0_0_60px_rgba(0,255,136,0.04)] flex items-center justify-between px-6 h-16 w-full">
+<div class="flex items-center gap-8">
+<span class="text-2xl font-bold tracking-tighter text-emerald-400 font-headline">APIShield</span>
+<div class="hidden md:flex gap-6 items-center">
+<a class="font-['Space_Grotesk'] tracking-tight text-neutral-400 hover:text-neutral-200 transition-colors hover:bg-neutral-800/50 transition-all duration-200 active:scale-95 transition-transform px-2 py-1 rounded" href="#">Integrations</a>
+<a class="font-['Space_Grotesk'] tracking-tight text-neutral-400 hover:text-neutral-200 transition-colors hover:bg-neutral-800/50 transition-all duration-200 active:scale-95 transition-transform px-2 py-1 rounded" href="#">Health</a>
+<a class="font-['Space_Grotesk'] tracking-tight text-neutral-400 hover:text-neutral-200 transition-colors hover:bg-neutral-800/50 transition-all duration-200 active:scale-95 transition-transform px-2 py-1 rounded" href="#">Logs</a>
+<a class="font-['Space_Grotesk'] tracking-tight text-neutral-400 hover:text-neutral-200 transition-colors hover:bg-neutral-800/50 transition-all duration-200 active:scale-95 transition-transform px-2 py-1 rounded" href="#">Retry Queue</a>
+<a class="font-['Space_Grotesk'] tracking-tight text-neutral-400 hover:text-neutral-200 transition-colors hover:bg-neutral-800/50 transition-all duration-200 active:scale-95 transition-transform px-2 py-1 rounded" href="#">Config</a>
+<a class="font-['Space_Grotesk'] tracking-tight text-emerald-400 border-b-2 border-emerald-400 pb-1 hover:bg-neutral-800/50 transition-all duration-200 active:scale-95 transition-transform px-2 py-1" href="#">Docs</a>
+</div>
+</div>
+<div class="flex items-center gap-4 text-emerald-400">
+<span class="material-symbols-outlined cursor-pointer hover:bg-neutral-800/50 p-2 rounded transition-all">notifications</span>
+<span class="material-symbols-outlined cursor-pointer hover:bg-neutral-800/50 p-2 rounded transition-all">account_circle</span>
+</div>
+</nav>
+<!-- Main Content Canvas -->
+<main class="flex-1 mt-16 p-8 max-w-[1440px] mx-auto w-full flex flex-col gap-8">
+<!-- Header Section -->
+<header class="flex flex-col gap-2 mb-4">
+<span class="text-primary font-mono text-sm uppercase tracking-wider">// ADAPTER PATTERN</span>
+<h1 class="text-4xl md:text-5xl font-headline font-bold text-on-surface">How the Framework Works</h1>
+<p class="text-on-surface-variant text-lg max-w-2xl">Write one adapter — get retries, error handling, and parsing for free</p>
+</header>
+<!-- Three Column Layout -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+<!-- LEFT (30%): Adapter Architecture -->
+<section class="lg:col-span-4 flex flex-col gap-4">
+<div class="bg-surface-container-low rounded-xl p-6 flex flex-col gap-6 ambient-shadow">
+<h2 class="font-headline text-xl text-primary">Architecture</h2>
+<!-- Diagram Flow -->
+<div class="flex flex-col gap-4 items-center relative">
+<!-- Base Class -->
+<div class="bg-surface-container-highest border border-outline-variant/15 rounded-md p-4 w-full text-center z-10 relative">
+<span class="font-mono text-on-surface font-medium">APIAdapter (Base)</span>
+</div>
+<!-- Connectors -->
+<div class="w-full flex justify-between px-8 -my-2 opacity-50">
+<div class="h-8 border-l border-outline-variant/30"></div>
+<div class="h-8 border-l border-outline-variant/30"></div>
+<div class="h-8 border-l border-outline-variant/30"></div>
+</div>
+<!-- Implementations -->
+<div class="grid grid-cols-2 gap-3 w-full z-10">
+<div class="bg-surface-container py-2 px-3 rounded-md border border-outline-variant/15 text-center flex items-center justify-center gap-2 text-sm">
+<span class="material-symbols-outlined text-[16px] text-tertiary">payment</span> Stripe
+                            </div>
+<div class="bg-surface-container py-2 px-3 rounded-md border border-outline-variant/15 text-center flex items-center justify-center gap-2 text-sm">
+<span class="material-symbols-outlined text-[16px] text-tertiary">payments</span> Razorpay
+                            </div>
+<div class="bg-surface-container py-2 px-3 rounded-md border border-outline-variant/15 text-center flex items-center justify-center gap-2 text-sm">
+<span class="material-symbols-outlined text-[16px] text-tertiary">local_shipping</span> Shiprocket
+                            </div>
+<div class="bg-surface-container py-2 px-3 rounded-md border border-outline-variant/15 text-center flex items-center justify-center gap-2 text-sm">
+<span class="material-symbols-outlined text-[16px] text-tertiary">account_balance</span> GSTPortal
+                            </div>
+<div class="col-span-2 bg-surface-container-highest/50 border border-primary/30 border-dashed py-2 px-3 rounded-md text-center text-primary-dim text-sm mt-1">
+                                + [New API]
+                            </div>
+</div>
+</div>
+<!-- Features List -->
+<div class="mt-4 flex flex-col gap-2">
+<span class="text-on-surface-variant text-sm font-medium uppercase tracking-widest mb-1">Inherited Capabilities</span>
+<div class="flex items-center gap-3 bg-surface hover:bg-surface-container-highest/50 transition-colors p-2 rounded-md">
+<span class="material-symbols-outlined text-primary text-[18px]">sync</span>
+<span class="text-sm font-mono text-secondary">fetch_raw()</span>
+</div>
+<div class="flex items-center gap-3 bg-surface hover:bg-surface-container-highest/50 transition-colors p-2 rounded-md">
+<span class="material-symbols-outlined text-primary text-[18px]">replay</span>
+<span class="text-sm text-secondary">Intelligent Retry</span>
+</div>
+<div class="flex items-center gap-3 bg-surface hover:bg-surface-container-highest/50 transition-colors p-2 rounded-md">
+<span class="material-symbols-outlined text-primary text-[18px]">transform</span>
+<span class="text-sm text-secondary">Response Parsing</span>
+</div>
+<div class="flex items-center gap-3 bg-surface hover:bg-surface-container-highest/50 transition-colors p-2 rounded-md">
+<span class="material-symbols-outlined text-primary text-[18px]">balance</span>
+<span class="text-sm text-secondary">Error Normalization</span>
+</div>
+</div>
+</div>
+</section>
+<!-- CENTER (40%): Code View -->
+<section class="lg:col-span-5 flex flex-col gap-4">
+<div class="bg-surface-container-lowest rounded-xl flex flex-col overflow-hidden border border-outline-variant/15 h-full">
+<div class="bg-surface-container-low px-4 py-3 flex items-center justify-between border-b border-outline-variant/15">
+<span class="font-mono text-sm text-on-surface-variant">Base Class Implementation</span>
+<div class="flex gap-2">
+<div class="w-3 h-3 rounded-full bg-outline-variant/50"></div>
+<div class="w-3 h-3 rounded-full bg-outline-variant/50"></div>
+<div class="w-3 h-3 rounded-full bg-outline-variant/50"></div>
+</div>
+</div>
+<div class="p-4 overflow-x-auto h-full flex-1">
+<pre class="font-mono text-[13px] leading-relaxed text-secondary"><code class="language-python"><span class="text-tertiary">from</span> abc <span class="text-tertiary">import</span> ABC, abstractmethod
+<span class="text-tertiary">from</span> .models <span class="text-tertiary">import</span> StandardError, APIResponse
+
+<span class="text-tertiary">class</span> <span class="text-primary-dim">APIAdapter</span>(ABC):
+    <span class="text-outline-variant italic">"""Base adapter providing standard framework features"""</span>
+    
+    <span class="text-tertiary">def</span> <span class="text-tertiary-fixed">__init__</span>(<span class="text-secondary">self</span>, config):
+        <span class="text-secondary">self</span>.timeout = config.get(<span class="text-surface-tint">'timeout'</span>, <span class="text-error-dim">30</span>)
+        <span class="text-secondary">self</span>.retries = config.get(<span class="text-surface-tint">'max_retries'</span>, <span class="text-error-dim">3</span>)
+
+    <span class="text-tertiary-fixed">@abstractmethod</span>
+    <span class="text-tertiary">def</span> <span class="text-tertiary-fixed">parse_error</span>(<span class="text-secondary">self</span>, raw_response) -&gt; StandardError:
+        <span class="text-outline-variant italic"># Implement specific parsing logic per API</span>
+        <span class="text-tertiary">pass</span>
+
+    <span class="text-tertiary">def</span> <span class="text-tertiary-fixed">execute</span>(<span class="text-secondary">self</span>, payload):
+        <span class="text-outline-variant italic"># Framework handles retries, logging, etc.</span>
+        <span class="text-tertiary">try</span>:
+            raw = <span class="text-secondary">self</span>._fetch(payload)
+            <span class="text-tertiary">return</span> APIResponse(data=raw)
+        <span class="text-tertiary">except</span> <span class="text-error">Exception</span> <span class="text-tertiary">as</span> e:
+            <span class="text-tertiary">return</span> <span class="text-secondary">self</span>.parse_error(e)
+
+<span class="text-outline-variant italic"># Example Implementation</span>
+<span class="text-tertiary">class</span> <span class="text-primary-dim">GSTPortalAdapter</span>(APIAdapter):
+    <span class="text-tertiary">def</span> <span class="text-tertiary-fixed">parse_error</span>(<span class="text-secondary">self</span>, err):
+        <span class="text-tertiary">if</span> err.code == <span class="text-surface-tint">'GST_401'</span>:
+            <span class="text-tertiary">return</span> StandardError(
+                code=<span class="text-surface-tint">'AUTH_FAILED'</span>,
+                message=<span class="text-surface-tint">'Invalid Token'</span>
+            )
+        <span class="text-outline-variant italic"># ... handling specific GST portal quirks</span></code></pre>
+</div>
+</div>
+</section>
+<!-- RIGHT (30%): Error Normalization -->
+<section class="lg:col-span-3 flex flex-col gap-4">
+<h2 class="font-headline text-xl text-primary mb-2">Error Normalization</h2>
+<p class="text-sm text-on-surface-variant font-medium mb-4">Callers see ONE error type always</p>
+<div class="flex flex-col gap-6">
+<!-- BEFORE Card -->
+<div class="bg-surface-container-low rounded-xl border-l-2 border-error overflow-hidden shadow-lg shadow-error/5 relative">
+<div class="absolute top-0 right-0 bg-error/10 text-error text-[10px] font-mono px-2 py-1 rounded-bl-md">BEFORE</div>
+<div class="px-4 py-3 border-b border-outline-variant/10">
+<span class="text-sm text-on-surface font-medium flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-error glow-error"></span>
+                                Raw GST API Error
+                            </span>
+</div>
+<div class="p-4 bg-surface-container-lowest/50">
+<pre class="font-mono text-xs text-secondary-dim"><code>{
+  <span class="text-error-dim">"error_cd"</span>: "GST_SYS_ERR_901",
+  <span class="text-error-dim">"desc"</span>: "Token validation failed for given GSTR",
+  <span class="text-error-dim">"timestamp"</span>: 1698765432,
+  <span class="text-error-dim">"trace_id"</span>: "tx_99812a"
+}</code></pre>
+</div>
+</div>
+<!-- Arrow icon -->
+<div class="flex justify-center -my-2 text-outline-variant">
+<span class="material-symbols-outlined">arrow_downward</span>
+</div>
+<!-- AFTER Card -->
+<div class="bg-surface-container-high rounded-xl border-l-2 border-primary overflow-hidden shadow-lg shadow-primary/5 relative transform translate-y-1 transition-transform hover:-translate-y-1 duration-300">
+<div class="absolute top-0 right-0 bg-primary/10 text-primary text-[10px] font-mono px-2 py-1 rounded-bl-md">AFTER</div>
+<div class="px-4 py-3 border-b border-outline-variant/10">
+<span class="text-sm text-on-surface font-medium flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-primary glow-primary"></span>
+                                Standardized APIShield Error
+                            </span>
+</div>
+<div class="p-4 bg-surface-container-lowest/80">
+<pre class="font-mono text-xs text-primary-dim"><code>{
+  <span class="text-tertiary">"status"</span>: "error",
+  <span class="text-tertiary">"shield_code"</span>: "AUTH_EXPIRED",
+  <span class="text-tertiary">"message"</span>: "Authentication token has expired.",
+  <span class="text-tertiary">"retryable"</span>: false,
+  <span class="text-tertiary">"original_error"</span>: { ... }
+}</code></pre>
+</div>
+</div>
+</div>
+</section>
+</div>
+</main>
+</body></html>
